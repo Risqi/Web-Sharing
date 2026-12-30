@@ -43,13 +43,13 @@ label.kolom{display:grid;gap:6px;font-weight:600}
 #menu .bawah{margin-top:auto;padding-top:12px;border-top:1px solid var(--deep2);display:grid;gap:4px}
 #tirai{display:none}
 #atas{display:none}
-main{padding:28px 32px 48px;display:grid;gap:22px;align-content:start;min-width:0}
+main{padding:28px 32px 110px;display:grid;gap:22px;align-content:start;min-width:0}
 .kepala{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .kepala>div:first-child{min-width:0;flex:1 1 220px}
 .kepala h1{font-size:28px;line-height:1.2;overflow-wrap:anywhere}
 .alat{display:flex;flex-wrap:wrap;gap:8px}
 #cari{width:220px;min-height:44px}
-.dua{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:24px;align-items:start}
+.dua{display:grid;gap:24px;align-items:start}
 section{display:grid;gap:12px;min-width:0}
 .baris-judul{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 h2{font-size:17px}
@@ -110,12 +110,30 @@ input[type=checkbox]{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:
 label.kolom,.isian{min-width:0}
 .angka{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:#FCE3BD;color:#6F3B00;font-size:12px;font-weight:700;text-align:center}
 #menu .ada-angka{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tab2{display:flex;border-bottom:1px solid var(--line);min-height:44px}
-.tab2 button{flex:1;border:0;border-bottom:3px solid transparent;background:none;font-size:17px;font-weight:700;color:var(--muted)}
-.tab2 button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
-.kotak-chat{display:grid;gap:12px}
-.pesan-chat{height:calc(100vh - 330px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;overscroll-behavior:contain}
+.pojok{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-12px 0 -14px;color:var(--muted);font-size:13px}
+.segar{width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--accent)}
+.segar svg{display:block;margin:auto}
+.segar.putar svg{animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.titik{display:inline-block;width:10px;height:10px;border-radius:50%;background:#A9B8B2;flex-shrink:0}
+.titik.on{background:#1E9E63}
+#tombolChat{position:fixed;right:24px;bottom:24px;z-index:7;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(15,59,49,.35)}
+#tombolChat svg{display:block;margin:auto}
+#tombolChat .angka{position:absolute;top:-4px;right:-4px}
+#panelChat{position:fixed;right:24px;bottom:96px;z-index:8;width:380px;height:min(600px,calc(100vh - 120px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 10px 34px rgba(15,59,49,.28)}
+.kepala-chat{background:var(--deep);color:#fff;padding:12px 8px 12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.kepala-chat strong{font-size:17px}
+.kepala-chat button{border:0;background:none;color:#fff;min-height:44px}
+.kepala-chat .tutup{width:44px;padding:0}.kepala-chat .tutup svg{display:block;margin:auto}
+.kepala-chat .siapa{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:32px;padding:0;text-align:left;font-size:13px;color:#D5E8E2}
+.kepala-chat .siapa span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kepala-chat .siapa u{padding-right:8px}
+.daftar-online{grid-column:1/-1;max-height:180px;overflow-y:auto;display:grid;gap:8px;padding:6px 8px 4px 0;font-size:14px}
+.daftar-online div{display:flex;align-items:center;gap:8px}
+.daftar-online small{margin-left:auto;color:#D5E8E2;font-size:12px}
+.pesan-chat{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;overscroll-behavior:contain}
 .pesan-chat>:first-child{margin-top:auto}
+#panelChat .tulis{padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
 .pesan{align-self:flex-start;max-width:86%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;gap:4px;overflow-wrap:anywhere}
 .pesan.saya{align-self:flex-end;background:var(--tint);border-color:var(--tint)}
 .pesan .isi-pesan{white-space:pre-wrap}
@@ -173,11 +191,15 @@ legend{font-weight:600;padding:0 6px}
   .tab button{flex:1;min-height:50px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--muted)}
   .tab button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:700}
   .dua{display:block}
-  .dua[data-tab=file] .sek-tugas,.dua[data-tab=tugas] .sek-file,.dua[data-tab=chat] .sek-file{display:none}
-  .tab2{display:none}
-  main[data-tab=chat]{padding-bottom:16px}
-  main[data-tab=chat] .kepala.folder{display:none}
-  .pesan-chat{height:calc(100dvh - 230px);min-height:200px}
+  .pojok{display:none}
+  #atas strong{flex:1;min-width:0}
+  #atas .segar{color:#fff}
+  main{padding-bottom:180px}
+  #tombolChat{right:16px;bottom:calc(92px + env(safe-area-inset-bottom))}
+  body:has(.bilah) #tombolChat{display:none}
+  #panelChat{left:0;right:0;top:var(--vt,0);bottom:auto;width:auto;height:var(--vh,100dvh);border:0;border-radius:0;z-index:20}
+  .kepala-chat{padding-top:max(12px,env(safe-area-inset-top))}
+  #panelChat .tulis{padding-bottom:max(10px,env(safe-area-inset-bottom))}
   .saring{grid-template-columns:repeat(2,minmax(0,1fr))}
   .catatan{grid-template-columns:minmax(0,1fr) auto}
   .catatan.kepala-log{display:none}
@@ -186,7 +208,6 @@ legend{font-weight:600;padding:0 6px}
   #jatuh{display:none}
   .mengapung{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
   .mengapung .btn{width:100%;min-height:50px}
-  .dua[data-tab=file] ~ .tugas-baru,.dua[data-tab=tugas] ~ .file-baru,.dua[data-tab=chat] ~ .mengapung{display:none}
   .hanya-besar{display:none}
   .panel #jatuh{display:block}
   .dua.rata{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
@@ -195,8 +216,7 @@ legend{font-weight:600;padding:0 6px}
   main:has(.bilah){padding-bottom:210px}
 }
 @media (min-width:821px){.mengapung{display:none}}
-@media (min-width:821px) and (max-width:1080px){.dua:not(.rata){grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -210,12 +230,14 @@ legend{font-weight:600;padding:0 6px}
   </form>
 </div>
 <div id="app" hidden>
-  <header id="atas"><button id="bukaMenu" aria-label="Buka menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><strong id="judulAtas"></strong></header>
+  <header id="atas"><button id="bukaMenu" aria-label="Buka menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><strong id="judulAtas"></strong><button class="segar" aria-label="Muat data terbaru"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button></header>
   <button id="tirai" aria-label="Tutup menu"></button>
   <nav id="menu" aria-label="Menu utama"></nav>
   <main id="isi"></main>
 </div>
 <input id="pilihFile" type="file" multiple hidden>
+<button id="tombolChat" aria-label="Buka chat tim" aria-expanded="false" aria-controls="panelChat" hidden><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></button>
+<section id="panelChat" role="dialog" aria-label="Chat tim" hidden></section>
 <dialog id="dlg"></dialog>
 <div id="kabar" role="status" popover="manual"></div>
 
@@ -227,7 +249,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbwFppm6WTGhkMTw7tk2WN_r
 
 const STATUS = ["Belum mulai", "Dikerjakan", "Selesai"];
 const $ = (s) => document.querySelector(s);
-const S = { token: null, data: null, layar: "folder", folderId: null, tab: "file", kanan: "tugas", cari: "", nomor: 0, sibuk: 0,
+const S = { token: null, data: null, layar: "folder", folderId: null, cari: "", nomor: 0, sibuk: 0,
   db: null, asli: null, waktu: 0, online: true, antre: [], mengirim: false,
   offline: {}, salinan: new Map(), disk: null, izin: true, salah: "", menyalin: false,
   laptop: [], jalur: [], isiLaptop: null, pilih: new Set() };
@@ -308,9 +330,9 @@ function db(toko, cara, ...a) {
 const kunciTab = (n, fn) => navigator.locks ? navigator.locks.request(n, { ifAvailable: true }, (k) => (k ? fn() : null)) : fn();
 
 /* ---------- Komunikasi dengan server ---------- */
-const LATAR = ["data", "unduh", "unduhBagian", "mulaiUnggah", "bagian", "hadir", "sinyal", "pergi", "jalur", "pakaiPerantara", "statusPerantara", "chat", "riwayat", "catatAktivitas"];
+const LATAR = ["data", "unduh", "unduhBagian", "mulaiUnggah", "bagian", "hadir", "sinyal", "pergi", "jalur", "pakaiPerantara", "statusPerantara", "chat", "riwayat", "catatAktivitas", "keluar"];
 async function panggil(aksi, isi, langsung) {
-  if (aksi === "unggah" && !langsung && isi.file.size > BAGIAN && S.asli && S.asli.versi >= 3) return unggahBertahap(isi);
+  if (aksi === "unggah" && !langsung) return isi.file.size > 2 * MB && S.asli && S.asli.versi >= 3 ? unggahBertahap(isi) : unggahSekali(isi);
   const latar = LATAR.includes(aksi);
   const nomor = latar ? S.nomor : ++S.nomor;
   const token = S.token;
@@ -365,12 +387,23 @@ function batangMaju(judul) {
   batang.value = 0;
   const teks = h("strong", {}, judul);
   const el = h("div", { class: "maju" }, h("div", {}, teks, persen), batang, ket);
-  return { el, atur: (x) => { batang.value = x; persen.textContent = Math.floor(x * 100) + "%"; }, judul: (t) => { teks.textContent = t; }, ket: (t) => { ket.textContent = t || ""; ket.hidden = !t; } };
+  return { el, bergerak: () => { batang.removeAttribute("value"); persen.textContent = "Sebentar..."; ket.hidden = true; }, atur: (x) => { batang.value = x; persen.textContent = Math.floor(x * 100) + "%"; }, judul: (t) => { teks.textContent = t; }, ket: (t) => { ket.textContent = t || ""; ket.hidden = !t; } };
 }
 const bolehUlang = (e) => e.jaringan || e.kode === "SIBUK" || e.kode === "ULANG";
+// Browser tidak bisa mengukur kemajuan sekali kirim ke Apps Script, jadi file kecil memakai bar bergerak.
+async function unggahSekali(isi) {
+  const b = batangMaju("Mengunggah " + isi.nama + " (" + ukuran(isi.file.size) + ")");
+  b.bergerak();
+  kotakMaju.append(b.el); jumlahMaju++;
+  try { return await panggil("unggah", isi, true); }
+  finally { b.el.remove(); jumlahMaju--; }
+}
+// Sekitar 10 langkah per file supaya persentasenya terlihat berjalan. Google mewajibkan kelipatan 256 KB.
+const besarBagian = (n) => Math.min(BAGIAN, Math.max(MB, Math.ceil(n / 10 / 262144) * 262144));
 async function unggahBertahap(isi) {
   const { file, ...info } = isi;
   info.ukuran = file.size;
+  const satu = besarBagian(file.size);
   const b = batangMaju("Mengunggah " + info.nama + " (" + ukuran(file.size) + ")");
   b.ket("Kalau internet putus, pengiriman dilanjutkan dari bagian terakhir.");
   kotakMaju.append(b.el); jumlahMaju++;
@@ -378,13 +411,13 @@ async function unggahBertahap(isi) {
   try {
     for (;;) {
       try {
-        const r = ke === null ? await panggil("mulaiUnggah", info) : await panggil("bagian", { idBaru: info.idBaru, ke, isi: await kePangkalan64(file.slice(ke, ke + BAGIAN)) });
+        const r = ke === null ? await panggil("mulaiUnggah", info) : await panggil("bagian", { idBaru: info.idBaru, ke, isi: await kePangkalan64(file.slice(ke, ke + satu)) });
         if (r.selesai) break;
         if (ke !== null) coba = 0;
         ke = r.ke;
         b.atur(ke / file.size);
       } catch (e) {
-        if (e.kode === "API" && file.size <= 20 * MB) return await panggil("unggah", isi, true);
+        if (e.kode === "API" && file.size <= 20 * MB) { b.bergerak(); b.ket(""); return await panggil("unggah", isi, true); }
         if (!bolehUlang(e) || ++coba > 4 || !S.token) throw e;
         ke = null; // tanya server sampai bagian mana yang sudah diterima
         await tidur(1000 * 2 ** coba);
@@ -694,7 +727,7 @@ function pita() {
   if (!S.online) p.push(h("div", { class: "pita", role: "status" }, h("span", {}, h("strong", {}, "Sedang offline. "), "Data terakhir diperbarui " + tanggal(S.waktu, true) + "."), n > 0 && lihat(n + " perubahan menunggu dikirim")));
   else if (gagal) p.push(h("div", { class: "pita gagal", role: "status" }, gagal + " perubahan ditolak server", lihat("Lihat")));
   else if (n) p.push(h("div", { class: "pita info", role: "status" }, (S.mengirim ? "Mengirim " : "Menunggu mengirim ") + n + " perubahan", lihat("Lihat")));
-  if (S.online && admin() && !(S.asli.versi >= 5)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
+  if (S.online && admin() && !(S.asli.versi >= 6)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
   const aktif = K.jalan.filter((t) => t.aktif).length;
   if (aktif && S.layar !== "kirim") p.push(h("div", { class: "pita info", role: "status" }, "Kirim cepat sedang berjalan", h("button", { onclick: () => pindah("kirim") }, "Lihat")));
   if (Object.keys(S.offline).length) {
@@ -756,7 +789,7 @@ function layarLaptop() {
     const q = S.cari.trim().toLowerCase(), cocok = (x) => x.nama.toLowerCase().includes(q);
     const baris = isi.folder.filter(cocok).map((f) => h("div", { class: "berkas" }, h("button", { class: "nama", onclick: denganKabar(() => masukSub(S.jalur.concat(f))) }, f.nama), h("span", { class: "redup kecil", style: "padding-right:12px" }, "Subfolder")))
       .concat(isi.file.filter(cocok).map((f) => h("div", { class: "berkas cek" + (S.pilih.has(f.nama) ? " terpilih" : "") }, centang(f.nama, f.nama),
-        h("div", { style: "min-width:0" }, h("button", { class: "nama", onclick: denganKabar(() => bukaLokal(f)) }, f.nama), h("div", { class: "redup kecil" }, tanggal(f.waktu) + ", " + ukuran(f.ukuran))),
+        h("div", { style: "min-width:0" }, h("button", { class: "nama", onclick: denganKabar(() => bukaLokal(f)) }, f.nama), h("div", { class: "redup kecil" }, waktuLengkap(f.waktu) + ", " + ukuran(f.ukuran))),
         h("span", { style: "padding-right:12px" }, chipBagi(akarLaptop(), f)))));
     const tampil = isi.file.filter(cocok);
     if (tampil.length) baris.unshift(centangSemua(tampil.map((f) => f.nama)));
@@ -1246,13 +1279,14 @@ function layarMasuk(pesan) {
   g.hidden = !pesan;
 }
 function keluar(pesan) {
+  if (S.token && S.online && S.asli && S.asli.versi >= 6 && !pesan) panggil("keluar").catch(() => {});
   for (const t of [...K.jalan]) akhiri(t, "Dibatalkan.");
   if (S.layar === "kirim") tinggalkanKirim();
   Object.assign(K, { alat: [], file: [], tujuan: null, masuk: [], jalan: [], hasil: [], siap: false });
   S.pilih.clear();
   S.token = null; S.data = null; S.asli = null; S.antre = []; S.jalur = []; S.isiLaptop = null; S.layar = "folder"; S.folderId = null; S.cari = "";
   simpanLokal("ft_token", null);
-  if (S.db) for (const k of ["data", "chat"]) db("kv", "delete", k).catch(() => {});
+  if (S.db) for (const k of ["data", "chat", "chat2"]) db("kv", "delete", k).catch(() => {});
   resetChat(); R.isi = null; R.oleh = R.jenis = R.dari = R.sampai = "";
   if ($("#dlg").open) $("#dlg").close();
   layarMasuk(pesan);
@@ -1284,10 +1318,28 @@ function bukaMenu(ya) {
 }
 $("#bukaMenu").onclick = () => bukaMenu(true);
 $("#tirai").onclick = () => bukaMenu(false);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") bukaMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { bukaMenu(false); if (C.buka && !$("#dlg").open) tutupChat(); } });
+
+const jamMenit = (t) => new Date(t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+const waktuLengkap = (t) => new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(", ", " ");
+const ikonSegar = () => $("#atas .segar svg").cloneNode(true);
+let menyegarkan = false;
+async function muatUlang() {
+  if (menyegarkan || !S.token) return;
+  menyegarkan = true;
+  const putar = (ya) => document.querySelectorAll(".segar").forEach((b) => b.classList.toggle("putar", ya));
+  putar(true);
+  try {
+    await panggil("data");
+    await Promise.all([S.layar === "laptop" && muatLaptop(), S.layar === "riwayat" && muatRiwayat(), S.asli.versi >= 6 && muatChat(true)]);
+    if (S.data) { gambar(); kabar("Data sudah terbaru"); }
+    kirimAntrean(); sinkron(); sinkronBagi();
+  } catch (e) { if (S.data) gambar(); kabar(e.message, true); }
+  menyegarkan = false; putar(false);
+}
+$("#atas .segar").onclick = muatUlang;
 
 function pindah(layar, folderId) {
-  if (document.activeElement) document.activeElement.blur();
   if (S.layar === "kirim" && layar !== "kirim" && !K.jalan.some((t) => t.aktif)) tinggalkanKirim();
   S.layar = layar; S.cari = ""; S.pilih.clear();
   if (folderId) S.folderId = folderId;
@@ -1297,10 +1349,7 @@ function pindah(layar, folderId) {
 }
 function gambar() {
   if (!S.data) return;
-  // Jangan menggambar ulang saat orang sedang mengetik pesan: keyboard HP akan tertutup.
-  if (sedangMengetik()) { C.tunda = true; gambarChat(); return; }
-  C.tunda = false;
-  const turun = C.daftar && C.daftar.isConnected ? jarakBawah() : null;
+  $("#tombolChat").hidden = !(S.asli.versi >= 6) || C.buka;
   const d = S.data;
   const daftar = semuaFolder();
   if (!daftar.some((f) => f.id === S.folderId)) S.folderId = daftar[0] ? daftar[0].id : null;
@@ -1311,7 +1360,7 @@ function gambar() {
     h("div", { class: "merek" }, "Folder Tim"),
     ...(BISA_KIRIM ? [h("button", { "aria-current": String(S.layar === "kirim"), onclick: () => pindah("kirim") }, "Kirim cepat")] : []),
     h("div", { class: "judul" }, BISA_DISK ? "Folder tim (online)" : "Folder"),
-    ...daftar.map((f) => h("button", { "aria-current": String(S.layar === "folder" && f.id === S.folderId), onclick: () => pindah("folder", f.id) }, h("div", { class: "ada-angka" }, f.nama, angkaChat(f.id)),
+    ...daftar.map((f) => h("button", { "aria-current": String(S.layar === "folder" && f.id === S.folderId), onclick: () => pindah("folder", f.id) }, f.nama,
       S.offline[f.id] && h("div", { style: "font-size:12px;font-weight:500;opacity:.85" }, f.hilang ? "Sudah dihapus dari tim" : "Simpan offline aktif"))),
     ...(S.online ? [h("button", { class: "baru", onclick: () => { bukaMenu(false); dialogFolder(); } }, "+ Folder baru")] : []),
     ...(BISA_DISK && S.db ? [h("div", { class: "judul" }, "Folder"),
@@ -1335,13 +1384,14 @@ function gambar() {
   $("#judulAtas").textContent = S.layar === "anggota" ? "Anggota" : S.layar === "riwayat" ? "Riwayat" : S.layar === "kirim" ? "Kirim cepat" : S.layar === "laptop" ? S.jalur[0].nama : folder ? folder.nama : "Folder Tim";
   $("#isi").replaceChildren(...pita(), ...(S.layar === "anggota" ? layarAnggota() : S.layar === "riwayat" ? layarRiwayat() : S.layar === "kirim" ? layarKirim() : S.layar === "laptop" ? layarLaptop() : folder ? layarFolder(folder) : [
     h("div", { class: "kotak kosong" }, h("h1", { style: "font-size:20px;color:var(--ink);margin-bottom:6px" }, "Belum ada folder"),
-      h("p", { style: "margin-bottom:18px" }, "Buat folder pertama untuk mulai berbagi file dan tugas."),
+      h("p", { style: "margin-bottom:18px" }, "Buat folder pertama untuk mulai berbagi file."),
       h("button", { class: "btn utama", onclick: () => dialogFolder() }, "Buat folder"))
   ]));
   if (kursor !== null && $("#cari")) { $("#cari").focus(); $("#cari").setSelectionRange(kursor, kursor); }
   else if (fokus) { const e = document.querySelector('[data-f="' + CSS.escape(fokus) + '"]'); if (e) e.focus({ preventScroll: true }); }
-  $("#isi").dataset.tab = S.layar === "folder" && folder && !folder.hilang ? S.tab : "";
-  if (chatTampil()) { gambarChat(); if (turun !== null) C.daftar.scrollTop = C.daftar.scrollHeight - C.daftar.clientHeight - turun; denyutChat(); }
+  $("#isi").prepend(h("div", { class: "pojok" }, h("span", { id: "jamSegar" }, "Diperbarui " + jamMenit(S.waktu)), h("button", { class: "segar", "data-f": "segar", "aria-label": "Muat data terbaru", title: "Muat data terbaru", onclick: muatUlang }, ikonSegar())));
+  denyutChat();
+  if (C.buka) gambarChat();
   if (S.layar === "kirim") { denyutKirim(); if (!K.perantara) muatPerantara(); }
 }
 
@@ -1349,18 +1399,15 @@ function layarFolder(folder) {
   const d = S.data;
   const jumlah = d.anggota.filter((a) => a.aktif).length;
   let tampil = [];
-  const daftarFile = h("div", { class: "kotak" }), daftarTugas = h("div", { style: "display:grid;gap:12px" });
+  const daftarFile = h("div", { class: "kotak" });
   const isiDaftar = () => {
     const q = S.cari.trim().toLowerCase();
     const cocok = (t) => t.toLowerCase().includes(q);
     const file = d.file.filter((f) => f.folderId === folder.id && cocok(f.nama))
       .concat([...S.salinan.values()].filter((r) => r.folderId === folder.id && cocok(r.nama) && !d.file.some((f) => f.id === r.id)).map((r) => Object.assign({ hilang: true }, r)))
       .sort((a, b) => b.waktu.localeCompare(a.waktu));
-    const tugas = d.tugas.filter((t) => t.folderId === folder.id && cocok(t.judul + " " + (t.pj ? nama(t.pj) : "")))
-      .sort((a, b) => (a.status === "Selesai") - (b.status === "Selesai") || (a.tenggat || "9").localeCompare(b.tenggat || "9"));
     tampil = file.filter((f) => !f.tunggu);
     daftarFile.replaceChildren(...(file.length ? [tampil.length > 0 && centangSemua(tampil.map((f) => f.id)), ...file.map(barisFile)].filter(Boolean) : [h("p", { class: "kosong" }, q ? "Tidak ada file yang cocok." : "Belum ada file di folder ini.")]));
-    daftarTugas.replaceChildren(...(tugas.length ? tugas.map(kartuTugas) : [h("p", { class: "kotak kosong" }, q ? "Tidak ada tugas yang cocok." : "Belum ada tugas di folder ini.")]));
   };
   isiDaftar();
   const punyaFile = d.file.filter((f) => f.folderId === folder.id && !f.tunggu);
@@ -1369,26 +1416,18 @@ function layarFolder(folder) {
   if (folder.hilang) return [
     h("div", { class: "kepala folder" }, h("div", {}, h("h1", {}, folder.nama), h("p", { class: "redup" }, "Folder ini sudah dihapus dari tim. Yang tampil adalah salinan di " + PERANGKAT + ".")), h("div", { class: "alat" }, sakelar)),
     bilahTim(folder), daftarFile].filter(Boolean);
-  const dua = h("div", { class: "dua", "data-tab": S.tab },
-    h("section", { class: "sek-file" }, h("div", { class: "baris-judul" }, h("h2", {}, "File")), kotakMaju, bilahTim(folder), daftarFile, zonaJatuh()),
-    h("section", { class: "sek-tugas" },
-      h("div", { class: "tab2" }, ...["tugas", "chat"].map((x) => h("button", { "aria-pressed": String(S.kanan === x), "data-f": "k2:" + x, onclick: () => pilihTab(x) }, x === "tugas" ? "Tugas" : "Chat ", x === "chat" && angkaChat(folder.id)))),
-      S.kanan === "chat" ? wadahChat(folder)
-        : h("div", { style: "display:grid;gap:12px" }, h("button", { class: "btn polos hanya-besar", style: "justify-self:end;margin:-6px 0", onclick: () => dialogTugas(null) }, "+ Tugas"), daftarTugas)));
-  const tombolTab = (id, label) => h("button", { "aria-pressed": String(S.tab === id), "data-f": "t:" + id, onclick: () => pilihTab(id) }, label, id === "chat" && angkaChat(folder.id));
+  const dua = h("section", { class: "sek-file" }, h("div", { class: "baris-judul" }, h("h2", {}, "File")), kotakMaju, bilahTim(folder), daftarFile, zonaJatuh());
   return [
     h("div", { class: "kepala folder" },
       h("div", {}, h("h1", {}, folder.nama), h("p", { class: "redup" }, "Bisa dibuka oleh " + jumlah + " anggota"),
         S.offline[folder.id] && h("p", { class: "redup kecil" }, tersalin + " dari " + punyaFile.length + " file tersalin ke " + (S.disk ? "laptop: " + S.disk.name + " / " + amankan(folder.nama) : PERANGKAT + " (di dalam browser)"))),
       h("div", { class: "alat" },
-        h("input", { id: "cari", class: "isian", type: "search", placeholder: "Cari file atau tugas", "aria-label": "Cari file atau tugas", value: S.cari, oninput: (e) => { S.cari = e.target.value; isiDaftar(); } }),
+        h("input", { id: "cari", class: "isian", type: "search", placeholder: "Cari file", "aria-label": "Cari file", value: S.cari, oninput: (e) => { S.cari = e.target.value; isiDaftar(); } }),
         h("button", { class: "btn utama hanya-besar", onclick: () => $("#pilihFile").click() }, "Unggah file"),
         sakelar,
         admin() && S.online && h("button", { class: "btn", onclick: () => dialogFolder(folder) }, "Atur folder"))),
-    h("div", { class: "tab" }, tombolTab("file", "File"), tombolTab("tugas", "Tugas"), tombolTab("chat", "Chat ")),
     dua,
-    h("div", { class: "mengapung file-baru" }, h("button", { class: "btn utama", onclick: () => $("#pilihFile").click() }, "Unggah file atau foto")),
-    h("div", { class: "mengapung tugas-baru" }, h("button", { class: "btn utama", onclick: () => dialogTugas(null) }, "Tambah tugas"))
+    h("div", { class: "mengapung file-baru" }, h("button", { class: "btn utama", onclick: () => $("#pilihFile").click() }, "Unggah file atau foto"))
   ];
 }
 const chip = (k, t) => h("span", { class: "chip " + k }, t);
@@ -1405,7 +1444,7 @@ function barisFile(f) {
   return h("div", { class: "berkas cek" + (S.pilih.has(f.id) ? " terpilih" : "") }, it ? h("span", { style: "width:20px" }) : centang(f.id, f.nama),
     h("div", { style: "min-width:0" },
       h("button", { class: "nama", onclick: denganKabar(() => bukaFile(f)) }, f.nama),
-      h("div", { class: "redup kecil", style: "display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center" }, nama(f.oleh) + ", " + tanggal(f.waktu) + ", " + ukuran(f.ukuran), chipFile(f))),
+      h("div", { class: "redup kecil", style: "display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center" }, nama(f.oleh) + ", " + waktuLengkap(f.waktu) + ", " + ukuran(f.ukuran), chipFile(f))),
     h("div", { style: "display:flex" },
       it ? h("button", { class: "btn polos", onclick: dialogAntre }, "Lihat") : h("button", { class: "btn polos hanya-besar", "aria-label": "Unduh " + f.nama, onclick: denganKabar(() => unduh(f)) }, "Unduh"),
       f.hilang ? h("button", {
@@ -1531,7 +1570,7 @@ function layarAnggota() {
     h("div", { class: "kepala" }, h("div", {}, h("h1", {}, "Anggota"), h("p", { class: "redup" }, "Semua anggota aktif bisa membuka semua folder")),
       h("div", { class: "alat" }, h("button", { class: "btn utama", onclick: dialogAnggota }, "Tambah anggota"))),
     h("div", { class: "kotak" }, S.data.anggota.map((a) => h("div", { class: "orang" },
-      h("div", {}, h("strong", {}, a.nama), h("div", { class: "redup kecil" }, a.username + (a.peran === "admin" ? ", admin" : "") + (a.aktif ? "" : ", nonaktif"))),
+      h("div", {}, h("div", { style: "display:flex;align-items:center;gap:8px" }, titik(a.username), h("strong", {}, a.nama)), h("div", { class: "redup kecil" }, a.username + (a.peran === "admin" ? ", admin" : "") + (a.aktif ? ", " + terakhir(a.username) : ", nonaktif"))),
       a.username !== S.data.saya.username && a.username !== "admin" && h("div", {},
         S.asli.versi >= 5 && a.aktif && h("button", {
           class: "btn polos", onclick: () => a.peran === "admin"
@@ -1541,7 +1580,7 @@ function layarAnggota() {
         h("button", { class: "btn polos", onclick: () => dialogReset(a) }, "Reset PIN"),
         h("button", {
           class: "btn polos" + (a.aktif ? " bahaya" : ""), onclick: () => a.aktif
-            ? dialogYakin("Nonaktifkan " + a.nama + "?", "Anggota ini langsung keluar dan tidak bisa masuk lagi. File dan tugasnya tetap ada.", "Nonaktifkan", () => kerjakan("aturAktif", { username: a.username, aktif: false }, "Anggota dinonaktifkan"))
+            ? dialogYakin("Nonaktifkan " + a.nama + "?", "Anggota ini langsung keluar dan tidak bisa masuk lagi. File yang diunggahnya tetap ada.", "Nonaktifkan", () => kerjakan("aturAktif", { username: a.username, aktif: false }, "Anggota dinonaktifkan"))
             : denganKabar(() => kerjakan("aturAktif", { username: a.username, aktif: true }, "Anggota diaktifkan"))()
         }, a.aktif ? "Nonaktifkan" : "Aktifkan")))))
   ];
@@ -1581,7 +1620,7 @@ async function unggah(files) {
     if (!S.token) break;
     if (!f.size) { gagal.push(f.name + ": file kosong atau berupa folder"); continue; }
     if (f.size > S.data.maksMB * 1048576) { gagal.push(f.name + ": lebih dari " + S.data.maksMB + " MB"); continue; }
-    kabar("Mengunggah " + (i + 1) + " dari " + files.length + ": " + f.name, false, true);
+    if (files.length > 1) kabar("Mengunggah " + (i + 1) + " dari " + files.length + ": " + f.name, false, true);
     try { const r = await ubahData("unggah", { folderId, nama: f.name, mime: f.type, idBaru: crypto.randomUUID(), file: f }); berhasil++; if (r.antre && !S.online) antre++; }
     catch (e) { gagal.push(f.name + ": " + e.message); }
   }
@@ -1677,7 +1716,7 @@ function dialogFolder(f) {
     const r = await kerjakan(f ? "ubahFolder" : "buatFolder", { id: f && f.id, nama: e.nama.value }, "Folder disimpan");
     if (r.id) pindah("folder", r.id);
   }, f && h("button", {
-    class: "btn bahaya kiri", type: "button", onclick: () => dialogYakin("Hapus folder?", "\"" + f.nama + "\" beserta semua file, tugas, dan komentarnya akan dihapus untuk semua anggota.", "Hapus folder", () => kerjakan("hapusFolder", { id: f.id }, "Folder dihapus"))
+    class: "btn bahaya kiri", type: "button", onclick: () => dialogYakin("Hapus folder?", "\"" + f.nama + "\" beserta semua filenya akan dihapus untuk semua anggota.", "Hapus folder", () => kerjakan("hapusFolder", { id: f.id }, "Folder dihapus"))
   }, "Hapus folder"));
 }
 function dialogPin() {
@@ -1739,110 +1778,170 @@ function detailTugas(id) {
 
 $("#dlg").addEventListener("close", () => { if (!$("#dlg").open) for (const m of document.querySelectorAll("#dlg video,#dlg audio")) m.pause(); });
 
-/* ---------- Chat per folder ---------- */
-const C = { folderId: null, pesan: [], lagi: false, cap: "", simpanan: {}, lampiran: [], daftar: null, wadah: null, berdenyut: false, tunda: false };
+/* ---------- Siapa yang online ---------- */
+const hadirnya = (u) => (S.data.online || {})[u];
+const sedangOnline = (u) => u === S.data.saya.username ? S.online : !!(S.online && hadirnya(u) && hadirnya(u).on);
+const titik = (u) => h("span", { class: "titik" + (sedangOnline(u) ? " on" : ""), "aria-hidden": "true" });
+function terakhir(u) {
+  if (sedangOnline(u)) return "online";
+  const x = hadirnya(u);
+  if (!x) return "belum tercatat";
+  const t = tanggal(x.t);
+  return "terakhir aktif " + (t === "hari ini" ? "" : t + " ") + jamMenit(x.t);
+}
+
+/* ---------- Chat umum ---------- */
+const C = { buka: false, pesan: [], lagi: false, cap: "", baca: null, siap: false, lampiran: [], daftar: null, berdenyut: false, gulung: true, rinci: false, bangun: null };
 const LEBAR = matchMedia("(min-width:821px)");
-LEBAR.addEventListener("change", () => gambar());
-const chatTampil = () => !!S.data && S.layar === "folder" && S.kanan === "chat" && (LEBAR.matches || S.tab === "chat") && S.data.folder.some((f) => f.id === S.folderId);
-const sedangMengetik = () => { const e = document.activeElement; return !!(e && e.closest(".tulis") && e.tagName === "TEXTAREA" && C.folderId === S.folderId && chatTampil() && !$("#dlg").open); };
 const jarakBawah = () => C.daftar.scrollHeight - C.daftar.clientHeight - C.daftar.scrollTop;
-function angkaChat(folderId) {
-  const n = (S.data.chat || {})[folderId];
-  return n ? h("span", { class: "angka", "aria-label": n + " pesan belum dibaca" }, n > 99 ? "99+" : n) : null;
+const belumDibaca = () => C.siap ? C.pesan.filter((p) => p.oleh !== S.data.saya.username && !p.hapus && p.waktu > (C.baca || "")).length : 0;
+function resetChat() {
+  Object.assign(C, { buka: false, pesan: [], lagi: false, cap: "", baca: null, siap: false, lampiran: [], daftar: null, gulung: true, rinci: false, capKepala: "" });
+  $("#panelChat").hidden = $("#tombolChat").hidden = true;
+  $("#panelChat").replaceChildren();
+  document.title = "Folder Tim";
 }
-function pilihTab(x) {
-  if (document.activeElement) document.activeElement.blur();
-  S.tab = x;
-  if (x !== "file") S.kanan = x;
-  gambar();
+function gambarAngka() {
+  const n = C.buka ? 0 : belumDibaca(), t = $("#tombolChat");
+  t.querySelectorAll(".angka").forEach((x) => x.remove());
+  if (n) t.append(h("span", { class: "angka" }, n >= 50 ? "50+" : n));
+  t.setAttribute("aria-label", "Buka chat tim" + (n ? ", " + n + " pesan belum dibaca" : ""));
+  document.title = (n ? "(" + (n >= 50 ? "50+" : n) + ") " : "") + "Folder Tim";
 }
-function resetChat() { Object.assign(C, { folderId: null, pesan: [], lagi: false, cap: "", simpanan: {}, lampiran: [], daftar: null, wadah: null }); }
-function wadahChat(folder) {
-  if (!(S.asli.versi >= 5)) return h("p", { class: "kotak kosong" }, "Chat belum aktif. " + VERSI_LAMA);
-  if (C.folderId === folder.id && C.wadah) return C.wadah;
-  Object.assign(C, { folderId: folder.id, pesan: C.simpanan[folder.id] || [], lagi: false, cap: "", lampiran: [], siap: false });
-  C.daftar = h("div", { class: "pesan-chat", tabindex: 0, role: "log", "aria-label": "Pesan di " + folder.nama });
+$("#tombolChat").onclick = () => bukaChat();
+function bukaChat() {
+  bukaMenu(false);
+  C.buka = true; C.gulung = true;
+  if (!C.daftar) susunChat();
+  $("#panelChat").hidden = false;
+  $("#tombolChat").hidden = true;
+  $("#tombolChat").setAttribute("aria-expanded", "true");
+  gambarChat(); gambarAngka();
+  if (LEBAR.matches) $("#panelChat textarea").focus(); else $("#panelChat .tutup").focus();
+  if (C.bangun) C.bangun();
+  muatChat().catch(() => {});
+}
+function tutupChat() {
+  C.buka = false;
+  $("#panelChat").hidden = true;
+  $("#tombolChat").hidden = false;
+  $("#tombolChat").setAttribute("aria-expanded", "false");
+  $("#tombolChat").focus();
+  gambarAngka();
+}
+// Di HP, tinggi panel mengikuti layar yang tersisa saat keyboard muncul.
+if (window.visualViewport) for (const x of ["resize", "scroll"]) visualViewport.addEventListener(x, () => {
+  const g = $("#panelChat").style;
+  g.setProperty("--vh", visualViewport.height + "px"); g.setProperty("--vt", visualViewport.offsetTop + "px");
+  if (C.buka && C.daftar && x === "resize" && !LEBAR.matches) C.daftar.scrollTop = C.daftar.scrollHeight;
+});
+const SILANG = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const KLIP = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>';
+function susunChat() {
+  C.kepala = h("div", { class: "kepala-chat" });
+  C.daftar = h("div", { class: "pesan-chat", tabindex: 0, role: "log", "aria-label": "Pesan" });
   const isi = h("textarea", {
     class: "isian", rows: 1, maxlength: 2000, placeholder: "Tulis pesan", "aria-label": "Tulis pesan",
     oninput: () => { isi.style.height = "auto"; isi.style.height = isi.scrollHeight + 2 + "px"; },
-    onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && PERANGKAT === "laptop") { e.preventDefault(); kirim(); } },
-    onblur: () => setTimeout(() => { if (C.tunda && S.data && !sedangMengetik()) gambar(); }, 150)
+    onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && PERANGKAT === "laptop") { e.preventDefault(); kirim(); } }
   });
   const kirim = denganKabar(async () => {
     const teks = isi.value.trim(), lampiran = C.lampiran;
     if (!teks && !lampiran.length) return;
     isi.value = ""; isi.style.height = "auto"; C.lampiran = []; gambarLampiran();
-    try { await kirimPesan(folder.id, teks, lampiran); }
+    try { await kirimPesan(teks, lampiran); }
     catch (e) { if (!isi.value) isi.value = teks; C.lampiran = lampiran; gambarLampiran(); throw e; }
   });
   C.dilampirkan = h("div", { class: "dilampirkan", hidden: true });
-  const klip = h("button", { class: "btn klip", type: "button", "aria-label": "Lampirkan file dari folder ini", onclick: dialogLampiran });
-  klip.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>';
-  C.wadah = h("div", { class: "kotak-chat" }, C.daftar, h("form", { class: "tulis", onsubmit: (e) => { e.preventDefault(); kirim(); } }, C.dilampirkan, klip, isi,
-    // pointerdown dicegah supaya fokus tetap di kotak tulis dan keyboard HP tidak turun naik.
+  const klip = h("button", { class: "btn klip", type: "button", "aria-label": "Lampirkan file dari folder tim", onclick: dialogLampiran });
+  klip.innerHTML = KLIP;
+  $("#panelChat").replaceChildren(C.kepala, C.daftar, h("form", { class: "tulis", onsubmit: (e) => { e.preventDefault(); kirim(); } }, C.dilampirkan, klip, isi,
+    // Fokus dipertahankan di kotak tulis supaya keyboard HP tidak turun naik.
     h("button", { class: "btn utama", onpointerdown: (e) => e.preventDefault(), onmousedown: (e) => e.preventDefault() }, "Kirim")));
-  C.gulung = true;
-  return C.wadah;
 }
 function gambarLampiran() {
   C.dilampirkan.hidden = !C.lampiran.length;
   C.dilampirkan.replaceChildren(h("span", { class: "kecil" }, C.lampiran.length + " file dilampirkan"), h("button", { class: "btn polos", type: "button", onclick: () => { C.lampiran = []; gambarLampiran(); } }, "Batalkan"));
 }
 function dialogLampiran() {
-  const file = S.data.file.filter((f) => f.folderId === C.folderId).sort((a, b) => b.waktu.localeCompare(a.waktu));
-  if (!file.length) return kabar("Belum ada file di folder ini. Unggah dulu lewat bagian File.", true);
-  formDialog("Lampirkan file", h("fieldset", { style: "max-height:50vh" }, h("legend", {}, "File di folder ini, maksimal 10"),
-    file.map((f) => h("label", { class: "pilih" }, h("input", { type: "checkbox", class: "lamp", value: f.id, checked: C.lampiran.includes(f.id) }), f.nama))), "Lampirkan", async () => {
-    const p = [...document.querySelectorAll("#dlg .lamp:checked")].map((x) => x.value);
-    if (p.length > 10) throw new Error("Maksimal 10 file per pesan.");
-    C.lampiran = p; gambarLampiran();
+  const folder = S.data.folder.filter((x) => S.data.file.some((f) => f.folderId === x.id && !f.tunggu));
+  if (!folder.length) return kabar("Belum ada file di folder tim.", true);
+  const pilih = new Set(C.lampiran), daftar = h("fieldset", { style: "max-height:44vh" });
+  const awal = folder.some((x) => x.id === S.folderId) ? S.folderId : folder[0].id;
+  const isi = (id) => daftar.replaceChildren(h("legend", {}, "File, maksimal 10"), ...S.data.file.filter((f) => f.folderId === id && !f.tunggu).sort((a, b) => b.waktu.localeCompare(a.waktu))
+    .map((f) => h("label", { class: "pilih" }, h("input", { type: "checkbox", class: "lamp", checked: pilih.has(f.id), onchange: (e) => { if (e.target.checked) pilih.add(f.id); else pilih.delete(f.id); } }), f.nama)));
+  isi(awal);
+  formDialog("Lampirkan file", [h("label", { class: "kolom" }, "Folder", h("select", { class: "isian", onchange: (e) => isi(e.target.value) }, folder.map((x) => h("option", { value: x.id, selected: x.id === awal }, x.nama)))), daftar], "Lampirkan", async () => {
+    if (pilih.size > 10) throw new Error("Maksimal 10 file per pesan.");
+    C.lampiran = [...pilih]; gambarLampiran();
   });
 }
-async function kirimPesan(folderId, isi, lampiran) {
-  const d = { folderId, isi, lampiran, idBaru: crypto.randomUUID() };
+async function kirimPesan(isi, lampiran) {
+  const d = { isi, lampiran, idBaru: crypto.randomUUID() };
   C.gulung = true;
   if (S.db) { await antrekan("kirimChat", d); kirimAntrean(); }
   else { await kerjakan("kirimChat", d); await muatChat(true); }
 }
-const urutanFetch = { n: 0 };
+let urutChat = 0;
 async function muatChat(paksa) {
-  if (!(S.asli.versi >= 5) || !C.folderId) return;
-  const id = C.folderId, n = ++urutanFetch.n, akhir = C.pesan[C.pesan.length - 1];
-  const r = await panggil("chat", { folderId: id, cap: paksa ? "" : C.cap, baca: C.siap && akhir && chatTampil() && !document.hidden ? akhir.waktu : undefined });
-  if (id !== C.folderId || n !== urutanFetch.n || !S.data) return;
-  if (chatTampil() && S.data.chat && S.data.chat[id]) { delete S.data.chat[id]; delete S.asli.chat[id]; C.siap = true; if (r.sama && !sedangMengetik()) gambar(); }
-  if (r.sama) return;
-  const pertama = r.pesan[0], ke = pertama ? C.pesan.findIndex((p) => p.id === pertama.id) : -1;
-  // Pesan lama yang sudah dimuat dipertahankan selama masih bersambung.
-  if (ke > 0 && C.siap) C.pesan = C.pesan.slice(0, ke).concat(r.pesan); else { C.pesan = r.pesan; C.lagi = r.lagi; }
-  C.cap = r.cap; C.siap = true;
-  C.simpanan[id] = r.pesan;
-  if (S.db) db("kv", "put", C.simpanan, "chat").catch(() => {});
-  if (chatTampil()) gambar();
+  if (!S.asli || !(S.asli.versi >= 6)) return;
+  const n = ++urutChat, akhir = C.pesan[C.pesan.length - 1];
+  const baca = C.siap && C.buka && !document.hidden && akhir && akhir.waktu > (C.baca || "") ? akhir.waktu : undefined;
+  const r = await panggil("chat", { cap: paksa ? "" : C.cap, baca });
+  if (!S.data) return;
+  if (r.online) S.data.online = S.asli.online = r.online;
+  if (baca) C.baca = baca;
+  if (n !== urutChat) return;
+  if (!r.sama) {
+    const dulu = C.siap ? new Set(C.pesan.map((p) => p.id)) : null, pertama = r.pesan[0];
+    const ke = pertama && C.siap ? C.pesan.findIndex((p) => p.id === pertama.id) : -1;
+    // Pesan lama yang sudah dimuat dipertahankan selama masih bersambung.
+    if (ke > 0) C.pesan = C.pesan.slice(0, ke).concat(r.pesan); else { C.pesan = r.pesan; C.lagi = r.lagi; }
+    C.cap = r.cap; C.siap = true;
+    if (!C.baca || r.baca > C.baca) C.baca = r.baca;
+    if (S.db) db("kv", "put", r.pesan, "chat2").catch(() => {});
+    const baru = dulu && r.pesan.filter((p) => !dulu.has(p.id) && p.oleh !== S.data.saya.username).pop();
+    if (baru && !C.buka) kabar(nama(baru.oleh) + ": " + (baru.isi || "mengirim file").slice(0, 80));
+  }
+  gambarAngka();
+  if (C.buka) gambarChat(r.sama);
 }
 async function muatLama() {
-  const id = C.folderId, r = await panggil("chat", { folderId: id, sebelum: C.pesan[0].id });
-  if (id !== C.folderId) return;
-  const j = jarakBawah();
+  const r = await panggil("chat", { sebelum: C.pesan[0].id }), j = jarakBawah();
   C.pesan = r.pesan.concat(C.pesan); C.lagi = r.lagi;
   gambarChat();
   C.daftar.scrollTop = C.daftar.scrollHeight - C.daftar.clientHeight - j;
 }
+// Saat chat terbuka dicek terus-menerus, saat tertutup cukup tiap 10 detik.
 async function denyutChat() {
-  if (C.berdenyut) return;
+  if (C.berdenyut || !S.asli || !(S.asli.versi >= 6)) return;
   C.berdenyut = true;
   try {
-    while (S.token && S.data && S.online && !document.hidden && S.asli.versi >= 5 && chatTampil()) {
-      const id = C.folderId;
+    while (S.token && S.data && S.online && !document.hidden) {
       try { await muatChat(); } catch (e) { if (e.jaringan) { if (S.data) gambar(); break; } }
-      for (let i = 0; i < 16 && id === C.folderId && chatTampil(); i++) await tidur(250);
+      await Promise.race([tidur(C.buka ? 1200 : 10000), new Promise((ok) => { C.bangun = ok; })]);
     }
   } finally { C.berdenyut = false; }
 }
-function gambarChat() {
-  if (!C.daftar) return;
+function gambarKepala() {
+  const orang = S.data.anggota.filter((a) => a.aktif).sort((a, b) => sedangOnline(b.username) - sedangOnline(a.username) || a.nama.localeCompare(b.nama, "id"));
+  const on = orang.filter((a) => sedangOnline(a.username));
+  const tutup = h("button", { class: "tutup", type: "button", "aria-label": "Tutup chat", "data-f": "x", onclick: tutupChat });
+  tutup.innerHTML = SILANG;
+  const fokus = C.kepala.contains(document.activeElement) && document.activeElement.dataset.f;
+  C.kepala.replaceChildren(h("strong", {}, "Chat tim"), tutup,
+    h("button", { class: "siapa", type: "button", "data-f": "o", "aria-expanded": String(C.rinci), onclick: () => { C.rinci = !C.rinci; gambarKepala(); } },
+      h("span", { class: "titik" + (on.length ? " on" : "") }), h("span", {}, on.length + " online: " + on.map((a) => a.username === S.data.saya.username ? "Anda" : a.nama).join(", ")), h("u", {}, C.rinci ? "Tutup" : "Semua")),
+    C.rinci ? h("div", { class: "daftar-online" }, orang.map((a) => h("div", {}, titik(a.username), a.nama, h("small", {}, terakhir(a.username))))) : "");
+  if (fokus) { const e = C.kepala.querySelector('[data-f="' + fokus + '"]'); if (e) e.focus(); }
+}
+function gambarChat(hanyaKepala) {
+  if (!C.daftar || !S.data) return;
+  const cap = JSON.stringify([S.data.online, S.online, C.rinci, S.data.anggota]);
+  if (cap !== C.capKepala) { C.capKepala = cap; gambarKepala(); }
+  if (hanyaKepala) return;
   const bawah = C.gulung || jarakBawah() < 80, lama = C.daftar.scrollTop, aku = S.data.saya.username;
-  const antre = S.antre.filter((x) => x.aksi === "kirimChat" && x.isi.folderId === C.folderId && !C.pesan.some((p) => p.id === x.isi.idBaru))
+  const antre = S.antre.filter((x) => x.aksi === "kirimChat" && !C.pesan.some((p) => p.id === x.isi.idBaru))
     .map((x) => ({ id: x.isi.idBaru, isi: x.isi.isi, lampiran: x.isi.lampiran, oleh: aku, waktu: x.waktu, tunggu: x.gagal ? "gagal" : "antre" }));
   const el = [];
   if (C.lagi && S.online) el.push(h("button", { class: "btn polos", style: "align-self:center;flex-shrink:0", onclick: denganKabar(muatLama) }, "Muat pesan sebelumnya"));
@@ -1852,13 +1951,13 @@ function gambarChat() {
     if (t !== hari) { hari = t; el.push(h("div", { class: "hari" }, t[0].toUpperCase() + t.slice(1))); }
     el.push(h("div", { class: "pesan" + (p.oleh === aku ? " saya" : "") },
       p.oleh !== aku && h("strong", { style: "font-size:13px;color:#084C3E" }, nama(p.oleh)),
+      p.asal && h("div", { class: "redup", style: "font-size:12px" }, "Dari folder " + p.asal),
       p.hapus ? h("em", { class: "redup" }, "Pesan dihapus") : p.isi && h("div", { class: "isi-pesan" }, p.isi),
       ...(p.lampiran || []).map((id) => {
         const f = S.data.file.find((x) => x.id === id);
         return f ? h("button", { class: "lampiran", type: "button", onclick: denganKabar(() => bukaFile(f)) }, f.nama, h("span", {}, ukuran(f.ukuran))) : h("em", { class: "redup kecil" }, "File sudah dihapus");
       }),
-      h("div", { class: "bawah-pesan" }, p.tunggu && (p.tunggu === "gagal" || !S.online ? chipTunggu(p) : h("span", {}, "Mengirim...")),
-        new Date(p.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+      h("div", { class: "bawah-pesan" }, p.tunggu && (p.tunggu === "gagal" || !S.online ? chipTunggu(p) : h("span", {}, "Mengirim...")), jamMenit(p.waktu),
         !p.tunggu && !p.hapus && S.online && (p.oleh === aku || admin()) && h("button", {
           type: "button", "aria-label": "Hapus pesan", onclick: () => dialogYakin("Hapus pesan?", "Pesan akan diganti tulisan \"Pesan dihapus\" untuk semua anggota.", "Hapus pesan", async () => {
             await kerjakan("hapusChat", { id: p.id });
@@ -1867,14 +1966,14 @@ function gambarChat() {
           })
         }, "Hapus"))));
   }
-  if (!C.pesan.length && !antre.length) el.push(h("p", { class: "kosong", style: "margin:auto" }, C.siap ? "Belum ada pesan. Mulai percakapan tentang folder ini." : S.online ? "Memuat pesan..." : "Pesan belum tersimpan di " + PERANGKAT + ". Perlu internet."));
+  if (!C.pesan.length && !antre.length) el.push(h("p", { class: "kosong", style: "margin:auto" }, C.siap ? "Belum ada pesan. Sapa tim Anda." : S.online ? "Memuat pesan..." : "Pesan belum tersimpan di " + PERANGKAT + ". Perlu internet."));
   C.daftar.replaceChildren(...el);
-  if (bawah) { C.daftar.scrollTop = C.daftar.scrollHeight; if (C.siap && C.daftar.isConnected) C.gulung = false; } else C.daftar.scrollTop = lama;
+  if (bawah) { C.daftar.scrollTop = C.daftar.scrollHeight; if (C.siap) C.gulung = false; } else C.daftar.scrollTop = lama;
 }
 
 /* ---------- Riwayat aktivitas ---------- */
 const R = { isi: null, lagi: false, baris: 0, oleh: "", jenis: "", dari: "", sampai: "", n: 0 };
-const JENIS_LOG = ["File", "Folder", "Tugas", "Chat", "Kirim cepat", "Akun"];
+const JENIS_LOG = ["File", "Folder", "Chat", "Kirim cepat", "Akun"];
 function laporAktivitas(d) { if (S.token && S.online && S.asli && S.asli.versi >= 5) panggil("catatAktivitas", d).catch(() => {}); }
 const catatUnduh = (file) => laporAktivitas({ jenis: "unduh", ids: file.map((f) => f.id) });
 const saringan = () => ({ oleh: R.oleh, jenis: R.jenis, dari: R.dari, sampai: R.sampai });
@@ -1921,10 +2020,13 @@ function layarRiwayat() {
 /* ---------- Mulai ---------- */
 async function segarkan() {
   if (!S.token || !S.data || document.hidden || S.sibuk || S.mengirim) return;
-  const lama = JSON.stringify(S.asli), online = S.online;
+  // Jam aktif anggota selalu berubah, jadi tidak dihitung sebagai data baru.
+  const sidik = () => JSON.stringify(Object.assign({}, S.asli, { online: S.layar === "anggota" ? S.asli.online : 0 }));
+  const lama = sidik(), online = S.online;
   try { await panggil("data"); } catch (e) { if (online !== S.online) gambar(); return; }
   if (!S.data) return;
-  if (!S.sibuk && !$("#dlg").open && JSON.stringify(S.asli) !== lama) gambar();
+  if (!S.sibuk && !$("#dlg").open && sidik() !== lama) gambar();
+  if ($("#jamSegar")) $("#jamSegar").textContent = "Diperbarui " + jamMenit(S.waktu);
   kirimAntrean();
   sinkron();
   sinkronBagi();
@@ -1933,7 +2035,7 @@ setInterval(segarkan, 30000);
 document.addEventListener("visibilitychange", () => {
   segarkan();
   if (!document.hidden && S.layar === "kirim") denyutKirim();
-  if (!document.hidden && S.data && chatTampil()) denyutChat();
+  if (!document.hidden && S.data) denyutChat();
   if (!document.hidden && S.layar === "laptop" && S.isiLaptop && S.isiLaptop.file) muatLaptop();
 });
 addEventListener("online", segarkan);
@@ -1952,7 +2054,7 @@ addEventListener("offline", () => { S.online = false; if (S.data) gambar(); });
     await muatSalinan();
     await periksaSalinan();
     simpanan = await db("kv", "get", "data");
-    C.simpanan = await db("kv", "get", "chat") || {};
+    C.pesan = await db("kv", "get", "chat2") || [];
     bersihkanSementara();
   } catch (e) { console.warn("Penyimpanan offline tidak tersedia", e); }
   if (!S.token) return layarMasuk();
