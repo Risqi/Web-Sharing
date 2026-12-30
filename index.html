@@ -1,0 +1,1970 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Folder Tim</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#14241F;--muted:#55655F;--line:#DCE3E0;--edge:#A9B8B2;--bg:#F3F6F5;--accent:#0B6B57;--deep:#0F3B31;--deep2:#1D5246;--tint:#DDEFE9;--red:#A3261B}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #E39A2D;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--edge);border-radius:8px;background:#fff;font-weight:700}
+.btn.utama{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.bahaya{color:var(--red)}
+.btn.polos{border-color:transparent;background:transparent;color:var(--accent);padding:0 12px}
+.btn.polos.bahaya{color:var(--red)}
+.isian{display:block;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--edge);border-radius:8px;background:#fff;font-size:16px}
+label.kolom{display:grid;gap:6px;font-weight:600}
+.redup{color:var(--muted)}
+.kecil{font-size:13px}
+.galat{color:var(--red);font-weight:600}
+
+/* Masuk */
+#masuk{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--deep)}
+#masuk form{width:100%;max-width:380px;padding:28px;border-radius:12px;background:#fff;display:grid;gap:18px}
+
+/* Kerangka */
+#app{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr)}
+#menu{background:var(--deep);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+#menu .merek{font-size:18px;font-weight:700;padding:0 12px 16px}
+#menu .judul{font-size:12px;font-weight:600;color:#B5D3CA;padding:6px 12px}
+#menu button{min-height:44px;flex-shrink:0;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#fff;text-align:left;overflow-wrap:anywhere}
+#menu button[aria-current=true]{background:#fff;color:var(--deep);font-weight:700}
+#menu .baru{border:1px dashed #7FB0A2;margin:6px 0 20px}
+#menu .bawah{margin-top:auto;padding-top:12px;border-top:1px solid var(--deep2);display:grid;gap:4px}
+#tirai{display:none}
+#atas{display:none}
+main{padding:28px 32px 48px;display:grid;gap:22px;align-content:start;min-width:0}
+.kepala{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.kepala>div:first-child{min-width:0;flex:1 1 220px}
+.kepala h1{font-size:28px;line-height:1.2;overflow-wrap:anywhere}
+.alat{display:flex;flex-wrap:wrap;gap:8px}
+#cari{width:220px;min-height:44px}
+.dua{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:24px;align-items:start}
+section{display:grid;gap:12px;min-width:0}
+.baris-judul{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+h2{font-size:17px}
+.kotak{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.berkas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line)}
+.berkas:last-child{border-bottom:0}
+.berkas .nama{border:0;background:none;padding:4px 0;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.berkas .nama:hover{color:var(--accent);text-decoration:underline}
+.kosong{padding:32px 20px;text-align:center;color:var(--muted)}
+#jatuh{padding:26px 20px;text-align:center;border:2px dashed var(--edge);border-radius:10px;color:var(--muted)}
+#jatuh.aktif{border-color:var(--accent);background:var(--tint);color:var(--ink)}
+.tugas{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;justify-items:start}
+.tugas .buka{border:0;background:none;padding:4px 0;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.tugas .buka:hover{color:var(--accent);text-decoration:underline}
+.status{min-height:36px;padding:4px 8px;border:0;border-radius:6px;font-size:13px;font-weight:700}
+.s0{background:#E4E9E7;color:#33433D}.s1{background:#FCE3BD;color:#6F3B00}.s2{background:var(--accent);color:#fff}
+.status option{background:#fff;color:var(--ink)}
+.tab{display:none}
+.orang{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.orang:last-child{border-bottom:0}
+
+.chip{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700}
+.chip.ada{background:var(--tint);color:#084C3E}.chip.tidak{background:#E4E9E7;color:#33433D}.chip.antre{background:#FCE3BD;color:#6F3B00}.chip.gagal{background:#F9DEDA;color:#7A1A12}
+.pita{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:10px;background:#FCE3BD;color:#5A3000;min-height:48px}
+.pita.info{background:var(--tint);color:var(--deep)}
+.pita.gagal{background:#F9DEDA;color:#7A1A12}
+.pita button{min-height:44px;margin:-6px 0;padding:0 10px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline}
+.sakelar{display:flex;align-items:center;gap:10px;padding:0 14px}
+.sakelar i{width:40px;height:24px;padding:3px;border-radius:12px;background:#7C8B85;display:flex}
+.sakelar i::after{content:"";width:18px;height:18px;border-radius:9px;background:#fff}
+.sakelar[aria-checked=true] i{background:var(--accent);justify-content:flex-end}
+.jalur{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;overflow-wrap:anywhere}
+.jalur button{min-height:36px;padding:0 4px;border:0;background:none;color:var(--accent);font-weight:600;text-decoration:underline}
+
+input[type=checkbox]{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--accent)}
+.berkas.cek{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px}
+.berkas.cek>label,.pilih-semua{display:flex;align-items:center;min-height:44px;cursor:pointer}
+.berkas.terpilih{background:var(--tint)}.berkas.terpilih .redup{color:#33433D}
+.pilih-semua{gap:14px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.bilah{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;border-radius:10px;background:var(--deep);color:#fff}
+.bilah strong{margin-right:auto}
+.bilah button{min-height:44px;padding:0 14px;border:1px solid #7FB0A2;border-radius:8px;background:transparent;font-weight:700}
+.bilah button.utama{background:#fff;color:var(--deep);border-color:#fff}
+.bilah button.hapus{color:#FFD9D3}
+.maju{padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;gap:8px}
+.maju>div:first-child{display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+.maju progress{width:100%;height:10px;accent-color:var(--accent)}
+#kemajuan{display:grid;gap:10px}#kemajuan:empty{display:none}
+.dua.rata{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px;align-content:start}
+.panel.masuk{border:2px solid var(--accent)}
+.alat-tujuan{min-height:60px;padding:10px 16px;border:1px solid var(--edge);border-radius:10px;background:#fff;text-align:left;font-weight:700;overflow-wrap:anywhere}
+.alat-tujuan[aria-pressed=true]{border:2px solid var(--accent);background:var(--tint)}
+.alat-tujuan span{display:block;font-size:13px;font-weight:500;color:#33433D}
+.baris-kirim{display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer}
+.baris-kirim span:nth-child(2){flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
+
+label.kolom,.isian{min-width:0}
+.angka{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:#FCE3BD;color:#6F3B00;font-size:12px;font-weight:700;text-align:center}
+#menu .ada-angka{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tab2{display:flex;border-bottom:1px solid var(--line);min-height:44px}
+.tab2 button{flex:1;border:0;border-bottom:3px solid transparent;background:none;font-size:17px;font-weight:700;color:var(--muted)}
+.tab2 button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.kotak-chat{display:grid;gap:12px}
+.pesan-chat{height:calc(100vh - 330px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;overscroll-behavior:contain}
+.pesan-chat>:first-child{margin-top:auto}
+.pesan{align-self:flex-start;max-width:86%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;gap:4px;overflow-wrap:anywhere}
+.pesan.saya{align-self:flex-end;background:var(--tint);border-color:var(--tint)}
+.pesan .isi-pesan{white-space:pre-wrap}
+.pesan .bawah-pesan{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:12px;color:#4A5A54}
+.pesan .bawah-pesan button{min-height:28px;padding:0 4px;border:0;background:none;color:var(--red);font-weight:600}
+.lampiran{min-height:44px;padding:8px 12px;border:1px solid var(--edge);border-radius:8px;background:#fff;color:var(--accent);font-weight:700;text-align:left}
+.lampiran span{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.hari{align-self:center;font-size:12px;font-weight:600;color:var(--muted)}
+.tulis{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.tulis textarea{resize:none;max-height:140px;line-height:1.4}
+.tulis .klip{width:46px;padding:0}.tulis .klip svg{display:block;margin:auto}
+.tulis .dilampirkan{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.catatan{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr) minmax(0,2.4fr);gap:4px 16px;padding:12px 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.catatan:last-child{border-bottom:0}
+.catatan.kepala-log{font-size:12px;font-weight:700;color:var(--muted)}
+
+/* Dialog */
+dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:24px;border:0;border-radius:12px;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(10,30,24,.55)}
+dialog .isi{display:grid;gap:16px}
+dialog h2{font-size:20px;overflow-wrap:anywhere}
+dialog.lebar{width:min(960px,calc(100vw - 24px))}
+.aksi{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.aksi .kiri{margin-right:auto}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0;padding:8px 14px;max-height:180px;overflow:auto}
+legend{font-weight:600;padding:0 6px}
+.pilih{display:flex;gap:10px;align-items:center;min-height:40px;overflow-wrap:anywhere}
+.pilih input{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
+.komentar{padding:10px 0;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.pratinjau img{display:block;max-width:100%;max-height:70vh;margin:auto}
+.pratinjau video{display:block;width:100%;max-height:70vh}.pratinjau audio{width:100%}
+.pratinjau iframe{width:100%;height:70vh;border:1px solid var(--line)}
+#kabar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:12px 18px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;margin:0;inset:auto auto 24px 50%}
+#kabar.salah{background:var(--red)}
+
+@media (max-width:820px){
+  #app{display:block}
+  #atas{display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:5;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:var(--deep);color:#fff}
+  #atas button{width:44px;height:44px;border:0;border-radius:8px;background:var(--deep2);color:#fff;padding:0;flex-shrink:0}
+  #atas svg{display:block;margin:auto}
+  #atas strong{font-size:18px;overflow-wrap:anywhere}
+  #menu{position:fixed;inset:0 auto 0 0;width:min(290px,84vw);height:auto;z-index:10;visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+  #app.terbuka #menu{transform:none;visibility:visible}
+  #app.terbuka #tirai{display:block;position:fixed;inset:0;z-index:9;background:rgba(10,30,24,.55);border:0;width:100%}
+  main{padding:0 16px 110px;gap:16px}
+  .kepala{padding-top:16px}
+  .kepala.folder h1{display:none}
+  .kepala>div:first-child{flex-basis:100%}
+  .alat{width:100%}
+  #cari{width:100%}
+  .pita{margin:12px 0 0}
+  .sakelar{width:100%;justify-content:space-between}
+  .tab{display:flex;margin:0 -16px;background:#fff;border-bottom:1px solid var(--line)}
+  .tab button{flex:1;min-height:50px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;color:var(--muted)}
+  .tab button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:700}
+  .dua{display:block}
+  .dua[data-tab=file] .sek-tugas,.dua[data-tab=tugas] .sek-file,.dua[data-tab=chat] .sek-file{display:none}
+  .tab2{display:none}
+  main[data-tab=chat]{padding-bottom:16px}
+  main[data-tab=chat] .kepala.folder{display:none}
+  .pesan-chat{height:calc(100dvh - 230px);min-height:200px}
+  .saring{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catatan{grid-template-columns:minmax(0,1fr) auto}
+  .catatan.kepala-log{display:none}
+  .catatan>:nth-child(1){order:2;text-align:right}.catatan>:nth-child(2){order:1}
+  .catatan>:nth-child(3){order:3;grid-column:1/-1;font-weight:600}.catatan>:nth-child(4){order:4;grid-column:1/-1}
+  #jatuh{display:none}
+  .mengapung{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 16px;padding-bottom:max(16px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .mengapung .btn{width:100%;min-height:50px}
+  .dua[data-tab=file] ~ .tugas-baru,.dua[data-tab=tugas] ~ .file-baru,.dua[data-tab=chat] ~ .mengapung{display:none}
+  .hanya-besar{display:none}
+  .panel #jatuh{display:block}
+  .dua.rata{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .bilah{position:fixed;left:0;right:0;bottom:0;z-index:6;border-radius:0;display:grid;grid-template-columns:1fr 1fr;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .bilah strong{grid-column:1/-1}
+  main:has(.bilah){padding-bottom:210px}
+}
+@media (min-width:821px){.mengapung{display:none}}
+@media (min-width:821px) and (max-width:1080px){.dua:not(.rata){grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="masuk" hidden>
+  <form id="formMasuk">
+    <div><h1 style="font-size:24px">Folder Tim</h1><p class="redup">Masuk dengan akun dari admin</p></div>
+    <label class="kolom">Username<input class="isian" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="kolom">PIN<input class="isian" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></label>
+    <p class="galat" role="alert" hidden></p>
+    <button class="btn utama">Masuk</button>
+  </form>
+</div>
+<div id="app" hidden>
+  <header id="atas"><button id="bukaMenu" aria-label="Buka menu" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><strong id="judulAtas"></strong></header>
+  <button id="tirai" aria-label="Tutup menu"></button>
+  <nav id="menu" aria-label="Menu utama"></nav>
+  <main id="isi"></main>
+</div>
+<input id="pilihFile" type="file" multiple hidden>
+<dialog id="dlg"></dialog>
+<div id="kabar" role="status" popover="manual"></div>
+
+<script>
+"use strict";
+/* ====== GANTI BARIS INI dengan URL Web app dari Apps Script ====== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwFppm6WTGhkMTw7tk2WN_rgPU131mMcqpNfvezshkqaydzt4KUb0PwsCbzN5bVTBdK/exec";
+/* ================================================================= */
+
+const STATUS = ["Belum mulai", "Dikerjakan", "Selesai"];
+const $ = (s) => document.querySelector(s);
+const S = { token: null, data: null, layar: "folder", folderId: null, tab: "file", kanan: "tugas", cari: "", nomor: 0, sibuk: 0,
+  db: null, asli: null, waktu: 0, online: true, antre: [], mengirim: false,
+  offline: {}, salinan: new Map(), disk: null, izin: true, salah: "", menyalin: false,
+  laptop: [], jalur: [], isiLaptop: null, pilih: new Set() };
+const BISA_DISK = "showDirectoryPicker" in window;
+const PERANGKAT = /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) ? "HP" : "laptop";
+const BAGIAN = 8 * 1048576, MB = 1048576;
+const BISA_KIRIM = "RTCPeerConnection" in window;
+const tidur = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const VERSI_LAMA = "Perbarui dulu Code.gs di Apps Script. Lihat PANDUAN.md bagian Memperbarui.";
+
+/* ---------- Alat bantu ---------- */
+function h(tag, attr, ...anak) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value" || k === "checked") e[k] = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...anak.flat().filter((x) => x !== null && x !== undefined && x !== false));
+  return e;
+}
+const simpanLokal = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const bacaLokal = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const nama = (u) => (S.data.anggota.find((a) => a.username === u) || { nama: u }).nama;
+const admin = () => S.data.saya.peran === "admin";
+const milikku = (x) => admin() || x.oleh === S.data.saya.username;
+function ukuran(b) {
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return Math.round(b / 1024) + " KB";
+  return (b / 1048576).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " MB";
+}
+function tanggal(t, jam) {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(t) ? new Date(t + "T00:00:00") : new Date(t);
+  if (isNaN(d)) return "";
+  const selisih = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  const o = { day: "numeric", month: "short" };
+  if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+  const hari = selisih === 0 ? "hari ini" : selisih === 1 ? "kemarin" : selisih === -1 ? "besok" : d.toLocaleDateString("id-ID", o);
+  return jam ? hari + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) : hari;
+}
+let jedaKabar;
+function kabar(pesan, salah, tetap) {
+  const k = $("#kabar");
+  clearTimeout(jedaKabar);
+  k.textContent = pesan;
+  k.classList.toggle("salah", !!salah);
+  // Dibuka ulang supaya selalu berada di atas dialog.
+  if (k.showPopover) { if (k.matches(":popover-open")) k.hidePopover(); k.showPopover(); }
+  if (!tetap) jedaKabar = setTimeout(() => { if (k.hidePopover && k.matches(":popover-open")) k.hidePopover(); }, salah ? 6000 : 3000);
+}
+
+const denganKabar = (fn) => async (...a) => { try { await fn(...a); } catch (e) { kabar(e.message, true); } };
+
+/* ---------- Penyimpanan di dalam browser (IndexedDB) ---------- */
+function bukaDb() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open("foldertim", 1);
+    r.onupgradeneeded = () => {
+      r.result.createObjectStore("kv");
+      r.result.createObjectStore("salinan", { keyPath: "id" });
+      r.result.createObjectStore("isi");
+      r.result.createObjectStore("antre", { keyPath: "k", autoIncrement: true });
+    };
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => no(r.error);
+  });
+}
+function db(toko, cara, ...a) {
+  return new Promise((ok, no) => {
+    const t = S.db.transaction(toko, cara.startsWith("get") ? "readonly" : "readwrite");
+    const r = t.objectStore(toko)[cara](...a);
+    t.oncomplete = () => ok(r.result);
+    t.onerror = t.onabort = () => no(t.error || r.error);
+  });
+}
+// Mencegah dua tab mengerjakan hal yang sama bersamaan.
+const kunciTab = (n, fn) => navigator.locks ? navigator.locks.request(n, { ifAvailable: true }, (k) => (k ? fn() : null)) : fn();
+
+/* ---------- Komunikasi dengan server ---------- */
+const LATAR = ["data", "unduh", "unduhBagian", "mulaiUnggah", "bagian", "hadir", "sinyal", "pergi", "jalur", "pakaiPerantara", "statusPerantara", "chat", "riwayat", "catatAktivitas"];
+async function panggil(aksi, isi, langsung) {
+  if (aksi === "unggah" && !langsung && isi.file.size > BAGIAN && S.asli && S.asli.versi >= 3) return unggahBertahap(isi);
+  const latar = LATAR.includes(aksi);
+  const nomor = latar ? S.nomor : ++S.nomor;
+  const token = S.token;
+  let r;
+  const kirim = Object.assign({}, isi, { aksi, token });
+  if (kirim.file) { kirim.isi = await kePangkalan64(kirim.file); delete kirim.file; }
+  try {
+    // text/plain supaya browser tidak mengirim preflight yang tidak didukung Apps Script.
+    const res = await fetch(API_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(kirim),
+      signal: (aksi === "data" || aksi === "hadir") && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined
+    });
+    r = await res.json();
+  } catch (e) {
+    S.online = false;
+    throw Object.assign(new Error("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi."), { jaringan: true });
+  }
+  if (!S.online) { S.online = true; setTimeout(pulih); }
+  if (!r.ok) {
+    if (r.kode === "LOGIN" && S.token === token) keluar(r.pesan);
+    throw Object.assign(new Error(r.pesan), { kode: r.kode });
+  }
+  if (r.token) { S.token = r.token; simpanLokal("ft_token", r.token); }
+  if (r.data && S.token && nomor === S.nomor) pakaiData(r.data);
+  return r;
+}
+async function kerjakan(aksi, isi, pesan) {
+  S.sibuk++;
+  try {
+    const r = await panggil(aksi, isi);
+    gambar();
+    if (pesan) kabar(pesan);
+    sinkron();
+    return r;
+  } catch (e) {
+    if (e.jaringan) gambar();
+    throw e;
+  } finally { S.sibuk--; }
+}
+function pakaiData(data) {
+  S.asli = data; S.waktu = Date.now();
+  S.data = gabung();
+  if (S.db) db("kv", "put", { data, waktu: S.waktu }, "data").catch(() => {});
+}
+
+/* ---------- File besar: dikirim dan diambil sepotong demi sepotong ---------- */
+const kotakMaju = h("div", { id: "kemajuan" });
+let jumlahMaju = 0;
+function batangMaju(judul) {
+  const persen = h("span", {}, "0%"), batang = h("progress", { max: 1, "aria-label": judul }), ket = h("div", { class: "redup kecil" });
+  batang.value = 0;
+  const teks = h("strong", {}, judul);
+  const el = h("div", { class: "maju" }, h("div", {}, teks, persen), batang, ket);
+  return { el, atur: (x) => { batang.value = x; persen.textContent = Math.floor(x * 100) + "%"; }, judul: (t) => { teks.textContent = t; }, ket: (t) => { ket.textContent = t || ""; ket.hidden = !t; } };
+}
+const bolehUlang = (e) => e.jaringan || e.kode === "SIBUK" || e.kode === "ULANG";
+async function unggahBertahap(isi) {
+  const { file, ...info } = isi;
+  info.ukuran = file.size;
+  const b = batangMaju("Mengunggah " + info.nama + " (" + ukuran(file.size) + ")");
+  b.ket("Kalau internet putus, pengiriman dilanjutkan dari bagian terakhir.");
+  kotakMaju.append(b.el); jumlahMaju++;
+  let ke = null, coba = 0;
+  try {
+    for (;;) {
+      try {
+        const r = ke === null ? await panggil("mulaiUnggah", info) : await panggil("bagian", { idBaru: info.idBaru, ke, isi: await kePangkalan64(file.slice(ke, ke + BAGIAN)) });
+        if (r.selesai) break;
+        if (ke !== null) coba = 0;
+        ke = r.ke;
+        b.atur(ke / file.size);
+      } catch (e) {
+        if (e.kode === "API" && file.size <= 20 * MB) return await panggil("unggah", isi, true);
+        if (!bolehUlang(e) || ++coba > 4 || !S.token) throw e;
+        ke = null; // tanya server sampai bagian mana yang sudah diterima
+        await tidur(1000 * 2 ** coba);
+      }
+    }
+  } finally { b.el.remove(); jumlahMaju--; }
+  return panggil("data");
+}
+async function unduhBertahap(f, maju) {
+  const bagian = [];
+  let ke = 0, coba = 0;
+  while (ke < f.ukuran) {
+    try {
+      const r = await panggil("unduhBagian", { id: f.id, ke });
+      if (r.waktu !== f.waktu) throw new Error("File ini baru saja diperbarui. Coba lagi.");
+      const b = dariPangkalan64(r.isi);
+      if (!b.length) throw new Error("File tidak bisa dibaca.");
+      bagian.push(new Blob([b])); ke += b.length; coba = 0;
+      if (maju) maju(ke / f.ukuran);
+    } catch (e) {
+      if (!bolehUlang(e) || ++coba > 4 || !S.token) throw e;
+      await tidur(1000 * 2 ** coba);
+    }
+  }
+  return new Blob(bagian, { type: jenis(f.nama) || "application/octet-stream" });
+}
+function dariPangkalan64(t) {
+  const b = atob(t), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+}
+addEventListener("beforeunload", (e) => { if (jumlahMaju || K.jalan.some((t) => t.aktif)) e.preventDefault(); });
+
+const pemakai = () => (S.token || "").split(".")[0];
+
+/* ---------- Antrean perubahan saat offline ---------- */
+// Menampilkan perubahan yang belum terkirim di atas data terakhir dari server.
+function gabung() {
+  const d = structuredClone(S.asli);
+  for (const { aksi, isi, waktu, gagal } of S.antre) {
+    const tunggu = gagal ? "gagal" : "antre", oleh = d.saya.username;
+    if (aksi === "unggah" && !d.file.some((f) => f.id === isi.idBaru)) d.file.push({ id: isi.idBaru, folderId: isi.folderId, nama: isi.nama, ukuran: isi.file.size, oleh, waktu, tunggu });
+    if (aksi === "komentar" && !d.komentar.some((k) => k.id === isi.idBaru)) d.komentar.push({ id: isi.idBaru, tugasId: isi.id, isi: isi.isi, oleh, waktu, tunggu });
+    if (aksi === "ubahStatus" || aksi === "simpanTugas") {
+      let t = d.tugas.find((x) => x.id === (isi.id || isi.idBaru));
+      if (!t && aksi === "simpanTugas" && !isi.id) d.tugas.push(t = { id: isi.idBaru, folderId: isi.folderId, oleh, waktu });
+      if (t) {
+        const { judul, pj, tenggat, status, lampiran } = isi;
+        Object.assign(t, aksi === "ubahStatus" ? { status } : { judul, pj, tenggat, status, lampiran }, { tunggu });
+      }
+    }
+  }
+  return d;
+}
+async function muatAntre() {
+  S.antre = S.db ? (await db("antre", "getAll")).filter((x) => x.username === pemakai()) : [];
+  if (S.asli) S.data = gabung();
+}
+async function antrekan(aksi, isi) {
+  const it = { username: pemakai(), aksi, isi: Object.assign({}, isi), waktu: new Date().toISOString() };
+  if (isi.file && isi.file.size < 50 * MB) it.isi.file = new Blob([await isi.file.arrayBuffer()], { type: isi.file.type });
+  try { it.k = await db("antre", "add", it); }
+  catch (e) { throw new Error("Penyimpanan browser penuh. Perubahan tidak tersimpan."); }
+  S.antre.push(it);
+  S.data = gabung();
+  gambar();
+}
+async function buangAntre(it) {
+  // Perubahan lanjutan pada tugas yang batal dibuat ikut dibuang.
+  const ikut = S.antre.filter((x) => x === it || (it.dibuang && it.isi.idBaru && x.isi.id === it.isi.idBaru));
+  for (const x of ikut) await db("antre", "delete", x.k);
+  S.antre = S.antre.filter((x) => !ikut.includes(x));
+  if (S.asli) S.data = gabung();
+}
+async function ubahData(aksi, isi, pesan) {
+  const bisa = S.db && S.asli.versi >= 2;
+  const antre = async () => {
+    await antrekan(aksi, isi);
+    kabar(S.online ? pesan || "Tersimpan" : "Tersimpan di " + PERANGKAT + ". Dikirim saat online.");
+    if (S.online) kirimAntrean();
+    return { antre: true };
+  };
+  if (bisa && (!S.online || S.antre.length)) return antre();
+  try { return await kerjakan(aksi, isi, pesan); }
+  catch (e) { if (!e.jaringan || !bisa) throw e; return antre(); }
+}
+async function kirimAntrean() {
+  if (S.mengirim || !S.online || !S.token || !S.antre.some((x) => !x.gagal)) return;
+  S.mengirim = true;
+  gambar();
+  let terkirim = 0;
+  try {
+    await kunciTab("ft_kirim", async () => {
+      await muatAntre();
+      let it;
+      while (S.token && (it = S.antre.find((x) => !x.gagal))) {
+        try {
+          await panggil(it.aksi, it.isi);
+          if (it.aksi === "kirimChat") await muatChat(true).catch(() => {});
+          await buangAntre(it);
+          if (it.aksi !== "kirimChat") terkirim++;
+          const f = it.aksi === "unggah" && S.asli && S.asli.file.find((x) => x.id === it.isi.idBaru);
+          if (f && S.offline[f.folderId] && !S.salinan.has(f.id) && await izinDisk()) await simpanSalinan(f, it.isi.file).catch(() => {});
+        } catch (e) {
+          if (e.jaringan || e.kode === "LOGIN" || e.kode === "SIBUK") break;
+          it.gagal = e.message;
+          await db("antre", "put", it);
+          if (S.asli) S.data = gabung();
+        }
+        gambar();
+      }
+    });
+  } finally { S.mengirim = false; }
+  gambar();
+  if (S.data && terkirim) kabar(terkirim + " perubahan terkirim");
+  sinkron();
+}
+function pulih() { if (S.data) { gambar(); kirimAntrean(); sinkron(); sinkronBagi(); } }
+const LABEL = {
+  kirimChat: (i) => "Pesan chat: " + (i.isi || "lampiran").slice(0, 80),
+  unggah: (i) => "Unggah file " + i.nama, komentar: (i) => "Komentar: " + i.isi, simpanTugas: (i) => (i.id ? "Ubah" : "Tambah") + " tugas " + i.judul,
+  ubahStatus: (i) => "Status " + ((S.data.tugas.find((t) => t.id === i.id) || {}).judul || "tugas") + " menjadi " + i.status
+};
+function dialogAntre() {
+  if (!S.antre.length) return tutup();
+  tampilDialog([h("h2", {}, "Belum terkirim"),
+    h("div", {}, S.antre.map((it) => h("div", { class: "komentar" }, h("strong", {}, LABEL[it.aksi](it.isi)),
+      h("div", { class: "kecil " + (it.gagal ? "galat" : "redup") }, it.gagal ? "Ditolak server: " + it.gagal : "Menunggu dikirim"),
+      h("div", {}, it.isi.file && h("button", { class: "btn polos", type: "button", onclick: () => simpanBlob(it.isi.file, it.isi.nama) }, "Simpan file"),
+        h("button", {
+          class: "btn polos bahaya", type: "button", disabled: S.mengirim, onclick: () => dialogYakin("Buang perubahan?", "\"" + LABEL[it.aksi](it.isi) + "\" tidak akan dikirim ke tim.", "Buang", async () => {
+            if (S.mengirim) throw new Error("Sedang dikirim. Tunggu sebentar.");
+            it.dibuang = true; await buangAntre(it); gambar();
+          })
+        }, "Buang"))))),
+    h("div", { class: "aksi" }, tombolTutup("Tutup"), h("button", {
+      class: "btn utama", type: "button", onclick: async () => {
+        for (const it of S.antre) if (it.gagal) { delete it.gagal; await db("antre", "put", it); }
+        S.data = gabung(); tutup(); gambar();
+        if (S.online) kirimAntrean(); else segarkan();
+      }
+    }, "Coba kirim lagi"))]);
+}
+
+/* ---------- Salinan offline ---------- */
+const amankan = (n) => {
+  n = n.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/^\.+/, "").replace(/[. ]+$/, "") || "Tanpa nama";
+  return /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(n) ? "_" + n : n;
+};
+async function ada(dir, n) {
+  try { await dir.getFileHandle(n); return true; }
+  catch (e) { if (e.name === "NotFoundError") return false; if (e.name === "TypeMismatchError") return true; throw e; }
+}
+async function tulisKe(dir, namaFile, blob) {
+  const t = namaFile.lastIndexOf("."), dasar = t > 0 ? namaFile.slice(0, t) : namaFile, akhir = t > 0 ? namaFile.slice(t) : "";
+  let n = namaFile;
+  for (let i = 2; await ada(dir, n); i++) n = dasar + " (" + i + ")" + akhir;
+  const fh = await dir.getFileHandle(n, { create: true });
+  try { const w = await fh.createWritable(); await w.write(blob); await w.close(); }
+  catch (e) { await dir.removeEntry(n).catch(() => {}); throw e; }
+  return { nama: n, lm: (await fh.getFile()).lastModified };
+}
+async function punyaIzin(dir, minta) {
+  const o = { mode: "readwrite" };
+  if (await dir.queryPermission(o) === "granted") return true;
+  try { return !!minta && await dir.requestPermission(o) === "granted"; } catch (e) { return false; }
+}
+async function izinDisk(minta) { return (S.izin = !S.disk || await punyaIzin(S.disk, minta)); }
+async function pilihDirektori() {
+  try { return await showDirectoryPicker({ id: "foldertim", mode: "readwrite", startIn: "documents" }); }
+  catch (e) { throw new Error(e.name === "AbortError" ? "Belum ada folder yang dipilih." : "Folder itu tidak bisa dipakai. Pilih folder lain."); }
+}
+async function simpanSalinan(f, blob) {
+  const rec = { id: f.id, folderId: f.folderId, nama: f.nama, ukuran: f.ukuran, oleh: f.oleh, waktu: f.waktu, disk: !!S.disk };
+  if (S.disk) {
+    rec.dir = amankan(S.offline[f.folderId]);
+    const r = await tulisKe(await S.disk.getDirectoryHandle(rec.dir, { create: true }), amankan(f.nama), blob);
+    rec.berkas = r.nama; rec.lm = r.lm;
+  } else await db("isi", "put", blob, f.id);
+  await db("salinan", "put", rec);
+  S.salinan.set(f.id, rec);
+}
+async function lupakan(rec) {
+  await db("salinan", "delete", rec.id);
+  await db("isi", "delete", rec.id);
+  S.salinan.delete(rec.id);
+}
+async function muatSalinan() { S.salinan = new Map((await db("salinan", "getAll")).map((r) => [r.id, r])); }
+// Salinan yang sudah dihapus lewat Finder atau File Explorer tidak dianggap ada lagi.
+async function periksaSalinan() {
+  if (!S.disk || !await izinDisk()) return;
+  for (const r of [...S.salinan.values()]) if (r.disk) {
+    try { if (!await ada(await S.disk.getDirectoryHandle(r.dir), r.berkas)) await lupakan(r); }
+    catch (e) { if (e.name === "NotFoundError") await lupakan(r); }
+  }
+}
+async function ambilSalinan(id) {
+  const r = S.salinan.get(id);
+  if (!r) return null;
+  if (!r.disk) {
+    const blob = await db("isi", "get", id);
+    if (blob) return { r, blob };
+    await lupakan(r);
+    return null;
+  }
+  if (!S.disk || !await izinDisk(true)) return null;
+  try {
+    const file = await (await (await S.disk.getDirectoryHandle(r.dir)).getFileHandle(r.berkas)).getFile();
+    return { r, blob: file, diedit: file.lastModified !== r.lm };
+  } catch (e) {
+    if (e.name === "NotFoundError") await lupakan(r);
+    return null;
+  }
+}
+async function hapusSalinan(r) {
+  if (r.disk) {
+    const s = await ambilSalinan(r.id);
+    if (s && s.diedit) return false; // hasil edit pengguna tidak dihapus
+    if (s) await (await S.disk.getDirectoryHandle(r.dir)).removeEntry(r.berkas);
+    else if (!S.izin) throw new Error("Browser belum diizinkan membuka folder di laptop.");
+  }
+  await lupakan(r);
+  return true;
+}
+const lewati = new Set();
+const basi = (f) => { const r = S.salinan.get(f.id); return r && r.waktu !== f.waktu; };
+const belumDisalin = () => S.asli.file.filter((f) => S.offline[f.folderId] && (!S.salinan.has(f.id) || basi(f)) && !lewati.has(f.id));
+async function sinkron() {
+  if (!S.db || !S.asli || !S.token || !S.online || S.menyalin || S.salah || !belumDisalin().length) return;
+  S.menyalin = true;
+  const disalin = [];
+  try {
+    await kunciTab("ft_salin", async () => {
+      await muatSalinan();
+      let f;
+      while (S.token && S.asli && (f = belumDisalin()[0])) {
+        if (!await izinDisk()) break;
+        try {
+          const blob = await ambilServer(f);
+          if (S.offline[f.folderId]) {
+            // Salinan lama diganti, kecuali yang sudah diedit pengguna: itu dibiarkan di foldernya.
+            const lama = S.salinan.get(f.id);
+            if (lama && !await hapusSalinan(lama)) await lupakan(lama);
+            await simpanSalinan(f, blob);
+            disalin.push(f.id);
+          }
+        } catch (e) {
+          if (e.jaringan || e.kode === "LOGIN") break;
+          if (e.name === "NotAllowedError") { S.izin = false; break; }
+          if (e.name === "NotFoundError") { S.salah = "Folder penyimpanan di laptop tidak ditemukan."; break; }
+          if (e.name === "QuotaExceededError") { S.salah = "Ruang penyimpanan di " + PERANGKAT + " penuh."; break; }
+          lewati.add(f.id); // satu file bermasalah tidak menghentikan yang lain
+        }
+        gambar();
+      }
+    });
+  } finally { S.menyalin = false; }
+  if (disalin.length) laporAktivitas({ jenis: "offline", ids: disalin });
+  gambar();
+}
+const simpanOffline = () => db("kv", "put", S.offline, "offline");
+async function nyalakan(folder) {
+  S.offline[folder.id] = folder.nama; S.salah = ""; lewati.clear();
+  await simpanOffline();
+  if (!S.disk && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  gambar();
+  kabar("Simpan offline aktif");
+  sinkron();
+}
+async function gantiDisk() {
+  const d = await pilihDirektori();
+  if (S.disk && !await S.disk.isSameEntry(d)) for (const r of [...S.salinan.values()]) if (r.disk) await lupakan(r);
+  S.disk = d; S.izin = true; S.salah = "";
+  await db("kv", "put", d, "disk");
+}
+const aturOffline = denganKabar(async (folder) => {
+  if (S.offline[folder.id]) return dialogHenti(folder);
+  if (!S.db) throw new Error("Browser ini tidak mengizinkan penyimpanan offline. Coba keluar dari mode penyamaran.");
+  if (!(S.asli.versi >= 2)) throw new Error(VERSI_LAMA);
+  if (!BISA_DISK || S.disk) { await izinDisk(true); return nyalakan(folder); }
+  formDialog("Simpan offline", [
+    h("p", {}, "Semua file di \"" + folder.nama + "\" akan disalin ke laptop. File baru ikut disalin selama aplikasi terbuka dan online."),
+    h("p", {}, "Pilih folder penyimpanannya. Sebaiknya buat folder baru di Documents, misalnya \"Folder Tim\"."),
+    h("p", { class: "redup" }, "Siapa pun yang memakai laptop ini bisa membuka salinannya.")
+  ], "Pilih folder", async () => { await gantiDisk(); await nyalakan(folder); },
+  h("button", { class: "btn kiri", type: "button", onclick: denganKabar(async () => { tutup(); await nyalakan(folder); }) }, "Simpan di browser saja"));
+});
+function dialogHenti(folder) {
+  const milik = [...S.salinan.values()].filter((r) => r.folderId === folder.id);
+  const henti = async () => { delete S.offline[folder.id]; await simpanOffline(); };
+  const adaDisk = milik.some((r) => r.disk);
+  formDialog("Matikan simpan offline?", [
+    h("p", {}, "File baru di \"" + folder.nama + "\" tidak akan disalin lagi. Ada " + milik.length + " salinan di " + PERANGKAT + "."),
+    adaDisk && h("p", { class: "redup" }, "Salinan yang sudah Anda edit tidak akan dihapus.")].filter(Boolean),
+  milik.length ? "Matikan dan hapus salinan" : "Matikan", async () => {
+    await henti();
+    let sisa = 0;
+    for (const r of milik) if (!await hapusSalinan(r)) sisa++;
+    gambar();
+    kabar(sisa ? sisa + " salinan yang sudah diedit dibiarkan" : "Simpan offline dimatikan");
+  }, adaDisk && h("button", { class: "btn kiri", type: "button", onclick: denganKabar(async () => { await henti(); tutup(); gambar(); kabar("Simpan offline dimatikan, salinan dibiarkan"); }) }, "Biarkan salinan"));
+}
+function pita() {
+  // Pesan chat yang sedang dikirim cukup terlihat di chat.
+  const n = S.antre.filter((x) => !S.online || x.gagal || x.aksi !== "kirimChat").length, gagal = S.antre.filter((x) => x.gagal).length, p = [];
+  const lihat = (t) => h("button", { onclick: dialogAntre }, t);
+  if (!S.online) p.push(h("div", { class: "pita", role: "status" }, h("span", {}, h("strong", {}, "Sedang offline. "), "Data terakhir diperbarui " + tanggal(S.waktu, true) + "."), n > 0 && lihat(n + " perubahan menunggu dikirim")));
+  else if (gagal) p.push(h("div", { class: "pita gagal", role: "status" }, gagal + " perubahan ditolak server", lihat("Lihat")));
+  else if (n) p.push(h("div", { class: "pita info", role: "status" }, (S.mengirim ? "Mengirim " : "Menunggu mengirim ") + n + " perubahan", lihat("Lihat")));
+  if (S.online && admin() && !(S.asli.versi >= 5)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
+  const aktif = K.jalan.filter((t) => t.aktif).length;
+  if (aktif && S.layar !== "kirim") p.push(h("div", { class: "pita info", role: "status" }, "Kirim cepat sedang berjalan", h("button", { onclick: () => pindah("kirim") }, "Lihat")));
+  if (Object.keys(S.offline).length) {
+    if (S.salah) p.push(h("div", { class: "pita gagal", role: "status" }, "Penyalinan berhenti. " + S.salah, h("button", {
+      onclick: denganKabar(async () => { if (S.disk) await gantiDisk(); S.salah = ""; gambar(); sinkron(); })
+    }, S.disk ? "Pilih folder lagi" : "Coba lagi")));
+    else if (!S.izin) p.push(h("div", { class: "pita info", role: "status" }, "Browser perlu izin untuk membuka salinan di laptop.", h("button", {
+      onclick: denganKabar(async () => { if (!await izinDisk(true)) throw new Error("Izin belum diberikan."); await periksaSalinan(); gambar(); sinkron(); })
+    }, "Izinkan")));
+  }
+  return p;
+}
+// Folder yang dihapus dari tim tetap tampil selama masih punya salinan offline.
+const semuaFolder = () => S.data.folder.concat(Object.entries(S.offline).filter(([id]) => !S.data.folder.some((f) => f.id === id)).map(([id, n]) => ({ id, nama: n, hilang: true })));
+
+/* ---------- Folder laptop ---------- */
+const simpanLaptop = () => db("kv", "put", S.laptop, "laptop");
+const dirKini = () => S.jalur[S.jalur.length - 1].handle;
+let urutMuat = 0;
+async function muatLaptop(minta) {
+  const u = ++urutMuat, dir = dirKini();
+  let isi;
+  try {
+    if (!await punyaIzin(S.jalur[0].handle, minta)) isi = { izin: true };
+    else {
+      isi = { folder: [], file: [] };
+      for await (const [n, x] of dir.entries()) {
+        if (n.startsWith(".") || n.startsWith("~$") || n.endsWith(".crswap")) continue;
+        if (x.kind === "directory") isi.folder.push({ nama: n, handle: x });
+        else { try { const f = await x.getFile(); isi.file.push({ nama: n, handle: x, ukuran: f.size, waktu: f.lastModified }); } catch (e) { /* file sedang dipindah */ } }
+      }
+      const urut = (a, b) => a.nama.localeCompare(b.nama, "id", { numeric: true });
+      isi.folder.sort(urut); isi.file.sort(urut);
+    }
+  } catch (e) { isi = { galat: e.name === "NotFoundError" ? "Folder ini tidak ditemukan. Mungkin sudah dipindah atau dihapus." : "Folder ini tidak bisa dibuka." }; }
+  if (u !== urutMuat) return;
+  S.isiLaptop = isi;
+  gambar();
+  sinkronBagi();
+}
+function bukaLaptop(l) { S.jalur = [{ nama: l.nama, handle: l.handle, id: l.id }]; S.isiLaptop = null; pindah("laptop"); return muatLaptop(true); }
+const masukSub = (jalur) => { S.jalur = jalur; S.isiLaptop = null; S.cari = ""; S.pilih.clear(); gambar(); return muatLaptop(true); };
+const hubungkan = denganKabar(async () => {
+  bukaMenu(false);
+  const d = await pilihDirektori();
+  let l = null;
+  for (const x of S.laptop) if (await x.handle.isSameEntry(d)) l = x;
+  if (!l) { l = { id: crypto.randomUUID(), nama: d.name, handle: d }; S.laptop.push(l); await simpanLaptop(); }
+  await bukaLaptop(l);
+});
+function layarLaptop() {
+  const isi = S.isiLaptop, akar = S.jalur[0];
+  const siap = isi && isi.file;
+  const daftar = h("div", { class: "kotak" });
+  const isiDaftar = () => {
+    if (!isi) return daftar.replaceChildren(h("p", { class: "kosong" }, "Membaca folder..."));
+    if (isi.galat) return daftar.replaceChildren(h("p", { class: "kosong" }, isi.galat));
+    if (isi.izin) return daftar.replaceChildren(h("div", { class: "kosong" }, h("p", { style: "margin-bottom:14px" }, "Browser perlu izin untuk membuka folder ini."), h("button", { class: "btn utama", onclick: denganKabar(() => muatLaptop(true)) }, "Izinkan")));
+    const q = S.cari.trim().toLowerCase(), cocok = (x) => x.nama.toLowerCase().includes(q);
+    const baris = isi.folder.filter(cocok).map((f) => h("div", { class: "berkas" }, h("button", { class: "nama", onclick: denganKabar(() => masukSub(S.jalur.concat(f))) }, f.nama), h("span", { class: "redup kecil", style: "padding-right:12px" }, "Subfolder")))
+      .concat(isi.file.filter(cocok).map((f) => h("div", { class: "berkas cek" + (S.pilih.has(f.nama) ? " terpilih" : "") }, centang(f.nama, f.nama),
+        h("div", { style: "min-width:0" }, h("button", { class: "nama", onclick: denganKabar(() => bukaLokal(f)) }, f.nama), h("div", { class: "redup kecil" }, tanggal(f.waktu) + ", " + ukuran(f.ukuran))),
+        h("span", { style: "padding-right:12px" }, chipBagi(akarLaptop(), f)))));
+    const tampil = isi.file.filter(cocok);
+    if (tampil.length) baris.unshift(centangSemua(tampil.map((f) => f.nama)));
+    daftar.replaceChildren(...(baris.length ? baris : [h("p", { class: "kosong" }, q ? "Tidak ada yang cocok." : "Folder ini masih kosong.")]));
+  };
+  isiDaftar();
+  return [
+    h("div", { class: "kepala" },
+      h("div", {}, h("h1", {}, S.jalur[S.jalur.length - 1].nama),
+        S.jalur.length > 1 && h("div", { class: "jalur" }, S.jalur.slice(0, -1).flatMap((j, i) => [h("button", { onclick: denganKabar(() => masukSub(S.jalur.slice(0, i + 1))) }, j.nama), " / "]), S.jalur[S.jalur.length - 1].nama)),
+      h("div", { class: "alat" },
+        siap && h("input", { id: "cari", class: "isian", type: "search", placeholder: "Cari di folder ini", "aria-label": "Cari di folder ini", value: S.cari, oninput: (e) => { S.cari = e.target.value; isiDaftar(); } }),
+        siap && h("button", { class: "btn", onclick: dialogSub }, "Subfolder baru"),
+        siap && S.jalur.length === 1 && !akarLaptop().bagi && S.data.folder.length > 0 && h("button", { class: "btn", onclick: denganKabar(dialogBagi) }, "Bagikan ke tim"),
+        siap && h("button", { class: "btn utama", onclick: () => $("#pilihFile").click() }, "Tambah file"),
+        h("button", {
+          class: "btn", onclick: () => dialogYakin("Lepas folder?", "\"" + akar.nama + "\" tidak ditampilkan lagi di aplikasi. Isinya di laptop tidak dihapus.", "Lepas folder", async () => {
+            S.laptop = S.laptop.filter((l) => l.id !== akar.id); await simpanLaptop(); pindah("folder"); kabar("Folder dilepas");
+          })
+        }, "Lepas"))),
+    pitaBagi(akarLaptop()), kotakMaju, siap && bilahLaptop(isi.file.filter((f) => S.pilih.has(f.nama))),
+    daftar, siap && h("div", { id: "jatuh" }, "Seret file ke sini untuk menyalinnya ke folder laptop")
+  ].filter(Boolean);
+}
+function dialogSub() {
+  const dir = dirKini();
+  formDialog("Subfolder baru", kolom("Nama subfolder", { name: "nama", maxlength: 60 }), "Simpan", async (e) => {
+    const n = amankan(e.nama.value.trim());
+    if (S.isiLaptop.folder.concat(S.isiLaptop.file).some((x) => x.nama.toLowerCase() === n.toLowerCase())) throw new Error("Nama itu sudah dipakai di folder ini.");
+    await dir.getDirectoryHandle(n, { create: true });
+    await muatLaptop();
+    kabar("Subfolder dibuat");
+  });
+}
+async function tambahLokal(files) {
+  const dir = dirKini(), gagal = [];
+  if (!await punyaIzin(S.jalur[0].handle, true)) return kabar("Izin folder belum diberikan.", true);
+  for (const f of files) {
+    kabar("Menyalin " + f.name, false, true);
+    try { await tulisKe(dir, amankan(f.name), f); } catch (e) { gagal.push(f.name + (e.name === "QuotaExceededError" ? ": ruang penuh" : "")); }
+  }
+  await muatLaptop();
+  setTimeout(sinkronBagi, 3500);
+  kabar(gagal.length ? "Gagal disalin: " + gagal.join("; ") : files.length + " file ditambahkan ke folder laptop", gagal.length > 0);
+}
+async function bukaLokal(f) {
+  const file = await f.handle.getFile().catch(() => { throw new Error("File tidak ditemukan. Mungkin sudah dipindah."); });
+  if (jenis(f.nama)) return tampilBlob(f.nama, file);
+  dialogLokasi(f.nama, S.jalur.map((j) => j.nama).concat(f.nama).join(" / "));
+}
+function dialogLokasi(n, jalur) {
+  tampilDialog([h("h2", {}, n), h("p", {}, "Browser tidak bisa membuka jenis file ini langsung. Buka lewat Finder atau File Explorer di:"),
+    h("p", { style: "overflow-wrap:anywhere" }, h("strong", {}, jalur)), h("div", { class: "aksi" }, tombolTutup("Tutup"))]);
+}
+const akarLaptop = () => S.laptop.find((l) => l.id === S.jalur[0].id) || {};
+function bilahLaptop(file) {
+  const muat = file.filter((f) => f.ukuran > 0 && f.ukuran <= S.data.maksMB * MB);
+  return bilah(file,
+    muat.length > 0 && S.data.folder.length > 0 && h("button", { class: "utama", onclick: () => dialogSalin(muat, file.length - muat.length) }, "Salin ke folder tim"),
+    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: () => f.handle.getFile() }))) }, "Kirim cepat"));
+}
+const pilihanFolder = () => h("label", { class: "kolom" }, "Folder tujuan", h("select", { class: "isian", name: "tujuan" }, S.data.folder.map((x) => h("option", { value: x.id }, x.nama))));
+function dialogSalin(file, lewat) {
+  formDialog("Salin ke folder tim", [h("p", {}, file.length + " file akan bisa dibuka oleh semua anggota." + (lewat ? " " + lewat + " file kosong atau lebih dari " + S.data.maksMB + " MB dilewati." : "")), pilihanFolder()], "Salin", async (e) => {
+    const folderId = e.tujuan.value;
+    for (const f of [...file]) {
+      const isi = await f.handle.getFile();
+      if (isi.size > S.data.maksMB * MB) throw new Error(f.nama + " lebih dari " + S.data.maksMB + " MB.");
+      await ubahData("unggah", { folderId, nama: f.nama, mime: isi.type, idBaru: crypto.randomUUID(), file: isi });
+      S.pilih.delete(f.nama);
+    }
+    selesaiPilih();
+    kabar(S.online ? file.length + " file disalin ke folder tim" : "Tersimpan di laptop. Dikirim saat online.");
+  });
+}
+
+/* ---------- Bagikan folder laptop otomatis ---------- */
+let bagiKini = "", membagi = false;
+const bagiSalah = new Map();
+const layakBagi = (n) => !/^(\.|~\$)|\.(crswap|tmp|part|crdownload)$/i.test(n);
+const milikBagi = (l) => l.bagi && l.bagi.username === pemakai();
+function pitaBagi(l) {
+  if (!l.bagi) return h("div", { class: "pita info" }, h("span", {}, h("strong", {}, "Hanya di laptop ini. "), "File tidak dikirim ke Google Drive dan tidak terlihat oleh anggota lain. Buat cadangan sendiri untuk file penting."));
+  const ada = S.data.folder.find((f) => f.id === l.bagi.folderId);
+  const ket = !milikBagi(l) ? "Pembagian ini diatur oleh " + nama(l.bagi.username) + " dan hanya berjalan saat akun itu masuk."
+    : !ada ? "Folder tim tujuan sudah dihapus, jadi pembagian berhenti." : "File baru dan hasil edit terkirim otomatis selama aplikasi terbuka. Subfolder tidak ikut.";
+  return h("div", { class: "pita" }, h("span", {}, h("strong", {}, "Dibagikan ke folder tim " + (ada ? ada.nama : l.bagi.nama) + ". "), ket),
+    h("button", {
+      onclick: () => dialogYakin("Berhenti membagikan?", "File baru tidak akan dikirim lagi. File yang sudah terkirim tetap ada di folder tim.", "Berhenti membagikan", async () => {
+        delete l.bagi; await simpanLaptop(); gambar(); kabar("Folder tidak dibagikan lagi");
+      })
+    }, "Berhenti membagikan"));
+}
+function chipBagi(l, f) {
+  const besar = f.ukuran > S.data.maksMB * MB;
+  if (!l.bagi || S.jalur.length > 1) return besar && h("span", { class: "redup kecil" }, "Lebih dari " + S.data.maksMB + " MB");
+  if (besar) return chip("tidak", "Terlalu besar");
+  if (!f.ukuran || !layakBagi(f.nama)) return chip("tidak", "Tidak dikirim");
+  if (bagiKini === l.id + "/" + f.nama) return chip("antre", "Sedang dikirim");
+  if (bagiSalah.has(l.id + "/" + f.nama)) return h("span", { class: "chip gagal", title: bagiSalah.get(l.id + "/" + f.nama) }, "Gagal dikirim");
+  const r = l.bagi.file[f.nama];
+  if (!r || !r.id) return chip("antre", "Menunggu dikirim");
+  if (!S.data.file.some((x) => x.id === r.id)) return chip("tidak", "Dihapus dari tim");
+  return r.lm === f.waktu ? chip("ada", "Sudah terkirim") : chip("antre", "Menunggu dikirim");
+}
+async function dialogBagi() {
+  const l = akarLaptop();
+  if (!(S.asli.versi >= 3)) throw new Error(VERSI_LAMA);
+  if (S.disk && await S.disk.resolve(l.handle)) throw new Error("Folder ini dipakai untuk Simpan offline, jadi isinya memang sudah dari folder tim.");
+  const kirim = S.isiLaptop.file.filter((f) => layakBagi(f.nama) && f.ukuran > 0 && f.ukuran <= S.data.maksMB * MB);
+  const besar = S.isiLaptop.file.filter((f) => f.ukuran > S.data.maksMB * MB).length;
+  formDialog("Bagikan ke tim", [
+    h("p", {}, h("strong", {}, kirim.length + " file (" + ukuran(total(kirim)) + ")"), " di \"" + l.nama + "\" akan dikirim ke Google Drive dan bisa dibuka oleh semua anggota. File yang Anda tambahkan atau edit nanti ikut terkirim."),
+    besar > 0 && h("p", { class: "redup" }, besar + " file lebih dari " + S.data.maksMB + " MB tidak dikirim."),
+    h("p", { class: "redup" }, "Menghapus file di laptop tidak menghapusnya dari tim. Subfolder tidak ikut dibagikan."), pilihanFolder()].filter(Boolean), "Bagikan", async (e) => {
+    const f = S.data.folder.find((x) => x.id === e.tujuan.value);
+    l.bagi = { folderId: f.id, nama: f.nama, username: pemakai(), file: {} };
+    await simpanLaptop();
+    gambar();
+    sinkronBagi();
+  });
+}
+async function sinkronBagi() {
+  if (membagi || !S.db || !S.asli || !S.online || !S.token || !(S.asli.versi >= 3) || !S.laptop.some(milikBagi)) return;
+  membagi = true;
+  try { await kunciTab("ft_bagi", async () => { for (const l of S.laptop.filter(milikBagi)) await bagikanFolder(l); }); }
+  catch (e) { if (!e.jaringan && e.kode !== "LOGIN") console.warn(e); }
+  finally { membagi = false; bagiKini = ""; }
+  if (S.data && S.layar === "laptop") gambar();
+}
+async function bagikanFolder(l) {
+  const b = l.bagi;
+  if (!await punyaIzin(l.handle) || (S.disk && await S.disk.resolve(l.handle))) return;
+  for await (const [n, x] of l.handle.entries()) {
+    if (x.kind !== "file" || !layakBagi(n)) continue;
+    if (!S.token || !l.bagi || !S.asli.folder.some((f) => f.id === b.folderId)) return;
+    let file;
+    try { file = await x.getFile(); } catch (e) { continue; }
+    const kunci = l.id + "/" + n;
+    // File yang baru saja berubah mungkin masih ditulis program lain. Tunggu putaran berikutnya.
+    if (!file.size || file.size > S.asli.maksMB * MB || Date.now() - file.lastModified < 3000) continue;
+    const r = b.file[n] = b.file[n] || {};
+    const tim = (id) => S.asli.file.find((f) => f.id === id);
+    if (!r.id && r.kirim && tim(r.kirim.id)) { r.id = r.kirim.id; r.lm = r.kirim.lm; delete r.kirim; }
+    if (!r.id) {
+      const sama = S.asli.file.find((f) => f.folderId === b.folderId && f.nama === n && f.ukuran === file.size && f.oleh === pemakai());
+      if (sama) { r.id = sama.id; r.lm = file.lastModified; await simpanLaptop(); continue; }
+    }
+    if (r.id && (r.lm === file.lastModified || !tim(r.id))) continue;
+    if (!r.kirim || r.kirim.lm !== file.lastModified) r.kirim = { id: crypto.randomUUID(), lm: file.lastModified };
+    await simpanLaptop();
+    bagiKini = kunci;
+    if (S.layar === "laptop") gambar();
+    try {
+      await panggil("unggah", { folderId: b.folderId, nama: n, mime: file.type, idBaru: r.kirim.id, ganti: r.id, file });
+      if (!r.id) r.id = r.kirim.id;
+      r.lm = r.kirim.lm; delete r.kirim;
+      bagiSalah.delete(kunci);
+    } catch (e) {
+      if (e.jaringan || e.kode === "LOGIN" || e.kode === "SIBUK") throw e;
+      bagiSalah.set(kunci, e.message);
+    }
+    bagiKini = "";
+    await simpanLaptop();
+    if (S.layar === "laptop" && S.data) gambar();
+  }
+}
+
+/* ---------- Kirim cepat: langsung antarperangkat (WebRTC) ---------- */
+const K = { id: crypto.randomUUID(), alat: [], file: [], tujuan: null, masuk: [], jalan: [], hasil: [], berdenyut: false };
+const IPHONE = /iPhone|iPad/.test(navigator.userAgent);
+const POTONG = 65536;
+function namaAlat() {
+  const u = navigator.userAgent;
+  return bacaLokal("ft_alat") || ((IPHONE ? "iPhone " : /Android/.test(u) ? "HP Android " : /Macintosh/.test(u) ? "MacBook " : /Windows/.test(u) ? "Laptop Windows " : "Laptop ") + S.data.saya.nama).slice(0, 40);
+}
+const negosiasi = () => K.jalan.some((t) => t.nego);
+async function denyutKirim() {
+  if (K.berdenyut) return;
+  K.berdenyut = true;
+  try {
+    while (S.token && S.data && S.online && !document.hidden && S.asli.versi >= 3 && (S.layar === "kirim" || negosiasi())) {
+      try {
+        const r = await panggil("hadir", { alat: K.id, nama: namaAlat() });
+        const berubah = JSON.stringify(r.alat) !== JSON.stringify(K.alat) || !K.siap;
+        K.alat = r.alat; K.siap = true;
+        if (K.tujuan && !r.alat.some((a) => a.id === K.tujuan)) K.tujuan = null;
+        for (const p of r.pesan) await terimaPesan(p).catch((e) => console.warn(e));
+        if (S.data && S.layar === "kirim" && (berubah || r.pesan.length)) gambar();
+      } catch (e) { if (e.jaringan) { if (S.data) gambar(); break; } await tidur(4000); }
+      await tidur(negosiasi() ? 1000 : 2500);
+    }
+  } finally { K.berdenyut = false; }
+}
+function tinggalkanKirim() { K.perantara = null; K.alat = []; K.tujuan = null; K.siap = false; if (S.token && S.online) panggil("pergi", { alat: K.id }).catch(() => {}); }
+const sinyal = (ke, isi) => panggil("sinyal", { dari: K.id, ke, isi });
+function siapkanKirim(file) {
+  K.file = file.filter((f) => f.ukuran > 0).map((f) => Object.assign({ pilih: true }, f));
+  pindah("kirim");
+}
+function tambahKirim(files) {
+  for (const f of files) if (f.size) K.file.push({ nama: f.name, ukuran: f.size, pilih: true, ambil: async () => f });
+  gambar();
+}
+function pekerjaan(t) {
+  Object.assign(t, { aktif: true, nego: true, b: batangMaju(t.judul), jumlah: total(t.file.filter((f, i) => t.pilih.includes(i))) });
+  t.b.ket(t.arah === "kirim" ? "Menunggu diterima di " + t.lawan.nama : "Menghubungkan...");
+  t.chip = h("span", { class: "chip", hidden: true, style: "justify-self:start" });
+  t.b.el.append(t.chip, h("button", { class: "btn", style: "justify-self:end", onclick: () => { sinyal(t.lawan.id, { j: "batal", id: t.id }).catch(() => {}); akhiri(t, "Dibatalkan."); } }, "Batalkan"));
+  K.jalan.push(t);
+  batasWaktu(t, 120, "Tidak ada jawaban dari " + t.lawan.nama + ".");
+  return t;
+}
+function batasWaktu(t, detik, pesan) { clearTimeout(t.batas); if (detik) t.batas = setTimeout(() => akhiri(t, pesan || takTerhubung(t)), detik * 1000); }
+// Menjelaskan kegagalan sesuai tahap yang macet, supaya jelas penyebabnya jaringan atau bukan.
+function takTerhubung(t) {
+  const saran = " Pakai WiFi yang sama atau hotspot HP, atau unggah filenya ke folder tim.";
+  if (t.menunggu) return t.menunggu;
+  if (t.alasan === "kosong") return "Kedua perangkat tidak bisa terhubung langsung, dan server perantara belum diisi oleh admin." + saran;
+  if (t.alasan === "habis") return "Kedua perangkat tidak bisa terhubung langsung, dan jatah perantara bulan ini tidak cukup." + saran;
+  if (t.alasan === "gagal") return "Kedua perangkat tidak bisa terhubung langsung, dan izin perantara gagal diambil. Admin perlu menjalankan cekIzin di Apps Script." + saran;
+  if (t.alasan === "lama") return "Kedua perangkat tidak bisa terhubung langsung." + saran;
+  if (!t.adaPerantara) return "Jaringan perangkat ini memblokir server perantara. Coba jaringan lain, atau unggah filenya ke folder tim.";
+  return "Tidak bisa terhubung, langsung maupun lewat perantara. Coba jaringan lain di salah satu perangkat, atau unggah filenya ke folder tim.";
+}
+async function siapkanJalur(t) {
+  t.alasan = "lama";
+  if (S.asli.versi >= 4) try {
+    const r = await panggil("jalur", { jumlah: t.jumlah });
+    t.alasan = r.alasan || "";
+    // Port 53 diblokir browser dan hanya memperlambat pencarian jalur.
+    if (r.ice) return r.ice.map((x) => Object.assign({}, x, { urls: [].concat(x.urls).filter((u) => !/:53(\?|$)/.test(u)) })).filter((x) => x.urls.length);
+  } catch (e) { t.alasan = "gagal"; }
+  return [];
+}
+async function periksaJalur(t) {
+  if (!t.pc || !t.pc.getStats) return;
+  const st = await t.pc.getStats().catch(() => null);
+  if (!st) return;
+  let p = null;
+  st.forEach((x) => { if (x.type === "transport" && x.selectedCandidatePairId) p = st.get(x.selectedCandidatePairId); });
+  if (!p) st.forEach((x) => { if (x.type === "candidate-pair" && (x.selected || (x.nominated && x.state === "succeeded"))) p = x; });
+  if (!p) return;
+  t.lewat = [p.localCandidateId, p.remoteCandidateId].some((id) => (st.get(id) || {}).candidateType === "relay");
+  t.chip.textContent = t.lewat ? "Lewat perantara" : "Langsung";
+  t.chip.className = "chip " + (t.lewat ? "antre" : "ada");
+  t.chip.hidden = false;
+}
+// Pengirim melaporkan pemakaian perantara, ditambah 5% untuk data teknis.
+async function laporPakai(t) {
+  const n = (t.terkirim || 0) - (t.dilapor || 0);
+  if (!t.lewat || t.arah !== "kirim" || n <= 0) return;
+  t.dilapor = t.terkirim;
+  try {
+    const r = await panggil("pakaiPerantara", { byte: Math.ceil(n * 1.05) });
+    if (r.habis && t.aktif) akhiri(t, "Jatah perantara bulan ini sudah habis, jadi pengiriman dihentikan. Unggah filenya ke folder tim.");
+  } catch (e) { t.dilapor -= n; }
+}
+async function muatPerantara() {
+  if (!S.data || !admin() || !(S.asli.versi >= 4) || !S.online || K.memuatPerantara) return;
+  K.memuatPerantara = true;
+  try { K.perantara = await panggil("statusPerantara"); if (S.data && S.layar === "kirim") gambar(); } catch (e) { /* tidak penting */ }
+  K.memuatPerantara = false;
+}
+function akhiri(t, pesan, beres) {
+  if (!t.aktif) return;
+  t.aktif = t.nego = false;
+  laporPakai(t).then(() => { if (t.lewat && t.arah === "kirim") muatPerantara(); });
+  clearTimeout(t.batas); clearTimeout(t.putus);
+  t.b.ket(pesan);
+  if (beres) t.b.atur(1);
+  const tombol = t.b.el.querySelector("button");
+  tombol.replaceWith(h("button", { class: "btn", style: "justify-self:end", onclick: () => { K.jalan = K.jalan.filter((x) => x !== t); gambar(); } }, "Tutup"));
+  if (t.bangun) { t.bangun(); t.bangun = null; }
+  if (t.wadah) { t.wadah.buang().catch(() => {}); t.wadah = null; }
+  if (t.pc && t.pc.close) setTimeout(() => t.pc.close(), beres ? 1500 : 0);
+  if (t.kunciLayar) t.kunciLayar.release().catch(() => {});
+  if (S.data) { kabar(pesan, !beres); gambar(); }
+}
+function buatPc(t, ice) {
+  const pc = t.pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }, ...ice] });
+  t.pakaiPerantara = ice.length > 0;
+  pc.addEventListener("icecandidate", (e) => { if (e.candidate && / typ relay/.test(e.candidate.candidate)) t.adaPerantara = true; });
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === "connected") { clearTimeout(t.putus); batasWaktu(t, 0); t.nego = false; }
+    if (pc.connectionState === "failed") akhiri(t, t.terhubung ? "Koneksi terputus. Kirim lagi dari awal." : takTerhubung(t));
+    if (pc.connectionState === "disconnected") t.putus = setTimeout(() => akhiri(t, "Koneksi terputus. Kirim lagi dari awal."), 12000);
+  };
+  return pc;
+}
+async function rampung(t, sdp) {
+  const pc = t.pc, habis = Date.now() + (t.pakaiPerantara ? 8000 : 2500);
+  await pc.setLocalDescription(sdp);
+  // Tunggu alamat perantara ikut tercatat, karena alamatnya dikirim sekaligus.
+  while (t.aktif && pc.iceGatheringState !== "complete" && Date.now() < habis) {
+    if (t.adaPerantara) { await tidur(400); break; }
+    await tidur(100);
+  }
+  return { type: pc.localDescription.type, sdp: pc.localDescription.sdp };
+}
+function pasangSaluran(t, dc) {
+  t.dc = dc;
+  dc.binaryType = "arraybuffer";
+  dc.onclose = () => akhiri(t, "Koneksi terputus. Kirim lagi dari awal.");
+}
+const terhubung = (t) => { t.terhubung = true; periksaJalur(t); setTimeout(() => t.aktif && periksaJalur(t), 3000); t.nego = false; batasWaktu(t, 0); if (navigator.wakeLock) navigator.wakeLock.request("screen").then((k) => { t.kunciLayar = k; }).catch(() => {}); };
+
+async function kirimKe(alat) {
+  const file = K.file.filter((f) => f.pilih);
+  if (K.jalan.some((t) => t.aktif && t.arah === "kirim")) throw new Error("Tunggu sampai pengiriman sebelumnya selesai.");
+  const t = pekerjaan({ id: crypto.randomUUID(), arah: "kirim", lawan: alat, file, pilih: file.map((_, i) => i), judul: file.length + " file ke " + alat.nama });
+  gambar();
+  try { await sinyal(alat.id, { j: "minta", id: t.id, file: file.map((f) => ({ nama: f.nama, ukuran: f.ukuran })) }); }
+  catch (e) { akhiri(t, e.message); }
+}
+async function terimaPesan(p) {
+  const m = p.isi || {}, t = K.jalan.find((x) => x.id === m.id && x.lawan.id === p.dari && x.aktif);
+  if (m.j === "minta" && Array.isArray(m.file) && m.file.length && !K.masuk.some((x) => x.id === m.id)) {
+    K.masuk.push({ id: String(m.id), lawan: { id: p.dari, nama: p.nama, orang: p.orang }, file: m.file.slice(0, 500).map((f) => ({ nama: String(f.nama).slice(0, 200), ukuran: Math.max(0, Number(f.ukuran) || 0), pilih: true })) });
+    kabar(p.orang + " ingin mengirim file");
+  }
+  if (m.j === "batal") { K.masuk = K.masuk.filter((x) => !(x.id === m.id && x.lawan.id === p.dari)); if (t) akhiri(t, "Dibatalkan oleh " + p.nama + "."); }
+  if (!t) return;
+  if (m.j === "tolak" && t.arah === "kirim") akhiri(t, p.nama + " menolak file ini.");
+  if (m.j === "terima" && t.arah === "kirim" && !t.pc) {
+    t.pilih = [...new Set(m.pilih)].filter((i) => t.file[i]);
+    t.jumlah = total(t.pilih.map((i) => t.file[i]));
+    t.b.ket("Menghubungkan...");
+    batasWaktu(t, 60);
+    t.pc = true; // mencegah permintaan ganda selama jalur disiapkan
+    const ice = await siapkanJalur(t);
+    if (!t.aktif) return;
+    const pc = buatPc(t, ice);
+    pc.ondatachannel = (e) => { pasangSaluran(t, e.channel); const mulai = () => { terhubung(t); alirkan(t).catch((x) => akhiri(t, x.message)); }; if (e.channel.readyState === "open") mulai(); else e.channel.onopen = mulai; };
+    try { await pc.setRemoteDescription(m.sdp); await sinyal(p.dari, { j: "jawab", id: t.id, sdp: await rampung(t, await pc.createAnswer()) }); }
+    catch (e) { akhiri(t, "Gagal menghubungkan: " + e.message); }
+  }
+  if (m.j === "jawab" && t.arah === "terima") { t.menunggu = ""; try { await t.pc.setRemoteDescription(m.sdp); } catch (e) { akhiri(t, "Gagal menghubungkan: " + e.message); } }
+}
+async function terimaMasuk(m) {
+  const pilih = m.file.flatMap((f, i) => (f.pilih ? [i] : []));
+  K.masuk = K.masuk.filter((x) => x !== m);
+  const t = pekerjaan({ id: m.id, arah: "terima", lawan: m.lawan, file: m.file, pilih, judul: pilih.length + " file dari " + m.lawan.nama });
+  t.menunggu = m.lawan.nama + " tidak menjawab. Pastikan halaman Kirim cepat di sana masih terbuka.";
+  batasWaktu(t, 60);
+  gambar();
+  const ice = await siapkanJalur(t);
+  if (!t.aktif) return;
+  const pc = buatPc(t, ice), dc = pc.createDataChannel("file");
+  pasangSaluran(t, dc);
+  dc.onopen = () => terhubung(t);
+  let rantai = Promise.resolve();
+  dc.onmessage = (e) => { rantai = rantai.then(() => t.aktif && olah(t, e.data)).catch((x) => { sinyal(t.lawan.id, { j: "batal", id: t.id }).catch(() => {}); akhiri(t, x.name === "QuotaExceededError" ? "Ruang penyimpanan tidak cukup." : x.message); }); };
+  try { await sinyal(m.lawan.id, { j: "terima", id: m.id, pilih, sdp: await rampung(t, await pc.createOffer()) }); }
+  catch (e) { akhiri(t, e.message); }
+}
+async function tolakMasuk(m) { K.masuk = K.masuk.filter((x) => x !== m); gambar(); await sinyal(m.lawan.id, { j: "tolak", id: m.id }).catch(() => {}); }
+
+// Pengirim: berhenti sejenak kalau penerima belum selesai menulis, supaya memori tidak penuh.
+async function alirkan(t) {
+  const dc = t.dc;
+  let kirim = 0, tulis = 0, beres = false;
+  const potong = Math.min(POTONG, (t.pc.sctp && t.pc.sctp.maxMessageSize) || POTONG);
+  dc.bufferedAmountLowThreshold = MB;
+  const bangun = () => { if (t.bangun) { const f = t.bangun; t.bangun = null; f(); } };
+  dc.onbufferedamountlow = bangun;
+  dc.onmessage = (e) => { const m = JSON.parse(e.data); if (m.m === "ok") { tulis = m.n; if (t.jumlah) t.b.atur(Math.min(1, tulis / t.jumlah)); } if (m.m === "beres") beres = true; bangun(); };
+  const tunggu = async (syarat) => { while (t.aktif && syarat()) await new Promise((ok) => { t.bangun = ok; }); if (!t.aktif) throw new Error("Berhenti"); };
+  for (const [ke, i] of t.pilih.entries()) {
+    t.b.ket("File " + (ke + 1) + " dari " + t.pilih.length + ": " + t.file[i].nama + ". Jangan tutup halaman di kedua perangkat.");
+    let blob;
+    try { blob = await t.file[i].ambil(); } catch (e) { throw new Error(t.file[i].nama + " tidak bisa dibaca."); }
+    await tunggu(() => false);
+    dc.send(JSON.stringify({ m: "mulai", i, ukuran: blob.size }));
+    for (let p = 0; p < blob.size; p += MB) {
+      const isi = await blob.slice(p, p + MB).arrayBuffer();
+      for (let q = 0; q < isi.byteLength; q += potong) {
+        await tunggu(() => dc.bufferedAmount > 4 * MB || kirim - tulis > 32 * MB);
+        const x = isi.slice(q, q + potong);
+        dc.send(x); kirim += x.byteLength; t.terkirim = kirim;
+      }
+      if (t.lewat && kirim - (t.dilapor || 0) >= 100 * MB) laporPakai(t);
+    }
+    dc.send(JSON.stringify({ m: "selesai" }));
+  }
+  dc.send(JSON.stringify({ m: "habis" }));
+  await tunggu(() => !beres);
+  laporAktivitas({ jenis: "kirim", jumlah: t.pilih.length, byte: kirim, ke: t.lawan.orang ? t.lawan.orang + ", " + t.lawan.nama : t.lawan.nama });
+  akhiri(t, t.pilih.length + " file terkirim ke " + t.lawan.nama + ".", true);
+}
+// Penerima
+async function olah(t, data) {
+  if (typeof data !== "string") {
+    const w = t.wadah;
+    if (!w || w.isi + data.byteLength > w.ukuran) throw new Error("Data yang diterima tidak sesuai.");
+    await w.tulis(data);
+    w.isi += data.byteLength; t.terima = (t.terima || 0) + data.byteLength;
+    if (t.terima - (t.lapor || 0) >= MB) { t.lapor = t.terima; t.dc.send(JSON.stringify({ m: "ok", n: t.terima })); if (t.jumlah) t.b.atur(Math.min(1, t.terima / t.jumlah)); }
+    return;
+  }
+  const m = JSON.parse(data);
+  if (m.m === "mulai") {
+    if (!t.pilih.includes(m.i) || t.wadah) throw new Error("Data yang diterima tidak sesuai.");
+    t.ke = (t.ke || 0) + 1;
+    t.wadah = Object.assign(await buatWadah(m.ukuran), { ukuran: m.ukuran, isi: 0, nama: t.file[m.i].nama });
+    t.b.ket("File " + t.ke + " dari " + t.pilih.length + ": " + t.wadah.nama + ". Jangan tutup halaman di kedua perangkat.");
+  }
+  if (m.m === "selesai") {
+    const w = t.wadah;
+    if (!w || w.isi !== w.ukuran) throw new Error("File tidak diterima lengkap.");
+    const blob = await w.tutup();
+    t.wadah = null;
+    K.hasil.unshift({ nama: amankan(w.nama), blob, dari: t.lawan.nama });
+    if (PERANGKAT === "laptop") simpanBlob(blob, amankan(w.nama));
+  }
+  if (m.m === "habis") {
+    t.dc.send(JSON.stringify({ m: "beres" }));
+    akhiri(t, t.pilih.length + " file diterima dari " + t.lawan.nama + ".", true);
+  }
+}
+// File besar ditulis ke ruang sementara browser supaya tidak memenuhi memori.
+async function buatWadah(ukuran) {
+  if (ukuran > 50 * MB && navigator.storage && navigator.storage.getDirectory) try {
+    const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("ft_kirim", { create: true });
+    const n = crypto.randomUUID(), fh = await dir.getFileHandle(n, { create: true });
+    if (fh.createWritable) {
+      const w = await fh.createWritable();
+      return { tulis: (x) => w.write(x), tutup: async () => { await w.close(); return fh.getFile(); }, buang: async () => { await w.abort().catch(() => {}); await dir.removeEntry(n); } };
+    }
+    await dir.removeEntry(n);
+  } catch (e) { /* pakai memori */ }
+  let bagian = [], kecil = [], n = 0;
+  return {
+    tulis: async (x) => { kecil.push(x); n += x.byteLength; if (n >= BAGIAN) { bagian.push(new Blob(kecil)); kecil = []; n = 0; } },
+    tutup: async () => new Blob([...bagian, ...kecil]), buang: async () => { bagian = kecil = []; }
+  };
+}
+async function bersihkanSementara() {
+  try {
+    const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle("ft_kirim");
+    for await (const [n, x] of dir.entries()) if (Date.now() - (await x.getFile()).lastModified > 86400000) await dir.removeEntry(n);
+  } catch (e) { /* belum ada */ }
+}
+function daftarCentang(file, awalan) {
+  return file.map((f, i) => h("label", { class: "baris-kirim" }, h("input", { type: "checkbox", "data-f": awalan + i, checked: f.pilih, onchange: (e) => { f.pilih = e.target.checked; gambar(); } }), h("span", {}, f.nama), h("span", { class: "redup" }, ukuran(f.ukuran))));
+}
+function layarKirim() {
+  if (!(S.asli.versi >= 3)) return [h("h1", {}, "Kirim cepat"), h("p", { class: "kotak kosong" }, "Fitur ini belum aktif. " + VERSI_LAMA)];
+  const pilih = K.file.filter((f) => f.pilih), tujuan = K.alat.find((a) => a.id === K.tujuan);
+  return [
+    h("div", { class: "kepala" },
+      h("div", {}, h("h1", {}, "Kirim cepat"), h("p", { class: "redup" }, "Perangkat ini: ", h("strong", { style: "color:var(--ink)" }, namaAlat()), ". File terkirim langsung dan tidak disimpan di folder tim.")),
+      h("div", { class: "alat" }, h("button", {
+        class: "btn", onclick: () => formDialog("Nama perangkat", kolom("Nama yang dilihat anggota lain", { name: "nama", maxlength: 40, value: namaAlat() }), "Simpan", async (e) => { if (!e.nama.value.trim()) throw new Error("Nama harus diisi."); simpanLokal("ft_alat", e.nama.value.trim()); gambar(); })
+      }, "Ubah nama perangkat"))),
+    ...K.masuk.map((m) => {
+      const p = m.file.filter((f) => f.pilih);
+      return h("section", { class: "panel masuk" }, h("h2", {}, m.lawan.orang + " ingin mengirim " + m.file.length + " file"),
+        h("p", { class: "redup kecil" }, "Dari " + m.lawan.nama + ". Hilangkan centang pada file yang tidak ingin diterima."), daftarCentang(m.file, "m:" + m.id + ":"),
+        IPHONE && total(p) > 500 * MB && h("p", { class: "galat kecil" }, "File sebesar ini mungkin gagal di iPhone. Terima di laptop kalau bisa."),
+        h("div", { class: "aksi" }, h("button", { class: "btn", onclick: () => tolakMasuk(m) }, "Tolak"), h("button", { class: "btn utama", disabled: !p.length, onclick: denganKabar(() => terimaMasuk(m)) }, "Terima " + p.length + " file")));
+    }),
+    ...K.jalan.map((t) => t.b.el),
+    K.hasil.length > 0 && h("section", { class: "panel" }, h("h2", {}, "File diterima"),
+      h("p", { class: "redup kecil" }, PERANGKAT === "HP" ? "Tekan Simpan untuk memindahkan file ke HP. Daftar ini hilang kalau halaman ditutup." : "File otomatis masuk ke folder Downloads. Kalau ada yang belum, tekan Simpan."),
+      K.hasil.map((r) => h("div", { class: "baris-kirim" }, h("span", { hidden: true }), h("span", {}, r.nama), h("span", { class: "redup" }, ukuran(r.blob.size)), h("button", { class: "btn polos", "aria-label": "Simpan " + r.nama, onclick: () => simpanBlob(r.blob, r.nama) }, "Simpan")))),
+    h("div", { class: "dua rata" },
+      h("section", { class: "panel" }, h("h2", {}, "1. File yang dikirim"), daftarCentang(K.file, "k:"),
+        h("button", { id: "jatuh", style: "width:100%;background:transparent;font-weight:700", onclick: () => $("#pilihFile").click() }, "Tambah file, atau seret ke sini"),
+        K.file.length > 0 && h("button", { class: "btn polos", style: "justify-self:start", onclick: () => { K.file = []; gambar(); } }, "Kosongkan daftar")),
+      h("section", { class: "panel" }, h("h2", {}, "2. Perangkat yang sedang online"),
+        !S.online ? h("p", { class: "redup" }, "Kirim cepat perlu internet untuk mempertemukan perangkat.")
+          : !K.alat.length ? h("p", { class: "redup" }, K.siap ? "Belum ada perangkat lain. Buka menu Kirim cepat di perangkat tujuan, boleh dengan internet yang berbeda kalau perantara aktif." : "Mencari perangkat...")
+          : K.alat.map((a) => h("button", { class: "alat-tujuan", "data-f": "a:" + a.id, "aria-pressed": String(a.id === K.tujuan), onclick: () => { K.tujuan = a.id; gambar(); } }, a.nama, h("span", {}, a.id === K.tujuan ? a.orang + ", dipilih" : a.orang))),
+        K.perantara && h("p", { class: "redup kecil" }, !K.perantara.aktif ? "Perantara belum diisi. Pengiriman antarjaringan yang berbeda bisa gagal. Lihat PANDUAN.md."
+          : "Perantara aktif. Terpakai bulan ini sekitar " + (K.perantara.terpakai / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " GB dari " + K.perantara.batas / 1e9 + " GB." + (K.perantara.terpakai >= K.perantara.batas ? " Batas tercapai, jadi hanya jalur langsung yang dipakai." : "")),
+        h("button", { class: "btn utama", disabled: !tujuan || !pilih.length || !S.online, onclick: denganKabar(() => kirimKe(tujuan)) }, !pilih.length ? "Pilih file dulu" : !tujuan ? "Pilih perangkat dulu" : "Kirim " + pilih.length + " file ke " + tujuan.nama)))
+  ].filter(Boolean);
+}
+
+/* ---------- Masuk dan keluar ---------- */
+function layarMasuk(pesan) {
+  $("#app").hidden = true;
+  $("#masuk").hidden = false;
+  const g = $("#formMasuk .galat");
+  g.textContent = pesan || "";
+  g.hidden = !pesan;
+}
+function keluar(pesan) {
+  for (const t of [...K.jalan]) akhiri(t, "Dibatalkan.");
+  if (S.layar === "kirim") tinggalkanKirim();
+  Object.assign(K, { alat: [], file: [], tujuan: null, masuk: [], jalan: [], hasil: [], siap: false });
+  S.pilih.clear();
+  S.token = null; S.data = null; S.asli = null; S.antre = []; S.jalur = []; S.isiLaptop = null; S.layar = "folder"; S.folderId = null; S.cari = "";
+  simpanLokal("ft_token", null);
+  if (S.db) for (const k of ["data", "chat"]) db("kv", "delete", k).catch(() => {});
+  resetChat(); R.isi = null; R.oleh = R.jenis = R.dari = R.sampai = "";
+  if ($("#dlg").open) $("#dlg").close();
+  layarMasuk(pesan);
+}
+$("#formMasuk").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, b = f.querySelector("button");
+  b.disabled = true; b.textContent = "Memeriksa...";
+  try {
+    await panggil("masuk", { username: f.username.value, pin: f.pin.value });
+    await panggil("data");
+    await muatAntre();
+    f.reset();
+    buka();
+    pulih();
+  } catch (e) { layarMasuk(e.message); }
+  b.disabled = false; b.textContent = "Masuk";
+});
+function buka() {
+  $("#masuk").hidden = true;
+  $("#app").hidden = false;
+  gambar();
+}
+
+/* ---------- Tampilan utama ---------- */
+function bukaMenu(ya) {
+  $("#app").classList.toggle("terbuka", ya);
+  $("#bukaMenu").setAttribute("aria-expanded", ya);
+}
+$("#bukaMenu").onclick = () => bukaMenu(true);
+$("#tirai").onclick = () => bukaMenu(false);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") bukaMenu(false); });
+
+function pindah(layar, folderId) {
+  if (document.activeElement) document.activeElement.blur();
+  if (S.layar === "kirim" && layar !== "kirim" && !K.jalan.some((t) => t.aktif)) tinggalkanKirim();
+  S.layar = layar; S.cari = ""; S.pilih.clear();
+  if (folderId) S.folderId = folderId;
+  bukaMenu(false);
+  gambar();
+  scrollTo(0, 0);
+}
+function gambar() {
+  if (!S.data) return;
+  // Jangan menggambar ulang saat orang sedang mengetik pesan: keyboard HP akan tertutup.
+  if (sedangMengetik()) { C.tunda = true; gambarChat(); return; }
+  C.tunda = false;
+  const turun = C.daftar && C.daftar.isConnected ? jarakBawah() : null;
+  const d = S.data;
+  const daftar = semuaFolder();
+  if (!daftar.some((f) => f.id === S.folderId)) S.folderId = daftar[0] ? daftar[0].id : null;
+  const fokus = document.activeElement && document.activeElement.dataset.f;
+  const kursor = document.activeElement && document.activeElement.id === "cari" ? document.activeElement.selectionStart : null;
+
+  $("#menu").replaceChildren(
+    h("div", { class: "merek" }, "Folder Tim"),
+    ...(BISA_KIRIM ? [h("button", { "aria-current": String(S.layar === "kirim"), onclick: () => pindah("kirim") }, "Kirim cepat")] : []),
+    h("div", { class: "judul" }, BISA_DISK ? "Folder tim (online)" : "Folder"),
+    ...daftar.map((f) => h("button", { "aria-current": String(S.layar === "folder" && f.id === S.folderId), onclick: () => pindah("folder", f.id) }, h("div", { class: "ada-angka" }, f.nama, angkaChat(f.id)),
+      S.offline[f.id] && h("div", { style: "font-size:12px;font-weight:500;opacity:.85" }, f.hilang ? "Sudah dihapus dari tim" : "Simpan offline aktif"))),
+    ...(S.online ? [h("button", { class: "baru", onclick: () => { bukaMenu(false); dialogFolder(); } }, "+ Folder baru")] : []),
+    ...(BISA_DISK && S.db ? [h("div", { class: "judul" }, "Folder"),
+      ...S.laptop.map((l) => h("button", { "aria-current": String(S.layar === "laptop" && S.jalur[0].id === l.id), onclick: denganKabar(() => bukaLaptop(l)) }, l.nama,
+        l.bagi && h("div", { style: "font-size:12px;font-weight:500;opacity:.85" }, "Dibagikan ke tim"))),
+      h("button", { class: "baru", onclick: hubungkan }, "+ Hubungkan folder")] : []),
+    h("div", { class: "bawah" },
+      h("div", { class: "judul" }, "Masuk sebagai " + d.saya.nama),
+      S.asli.versi >= 5 && h("button", { "aria-current": String(S.layar === "riwayat"), onclick: () => { pindah("riwayat"); muatRiwayat(); } }, "Riwayat"),
+      admin() && h("button", { "aria-current": String(S.layar === "anggota"), onclick: () => pindah("anggota") }, "Kelola anggota"),
+      h("button", { onclick: () => { bukaMenu(false); dialogPin(); } }, "Ganti PIN"),
+      h("button", {
+        onclick: () => {
+          bukaMenu(false);
+          if (!S.antre.length) return keluar();
+          dialogYakin("Keluar sekarang?", S.antre.length + " perubahan belum terkirim. Perubahan itu tetap tersimpan di " + PERANGKAT + " ini dan dikirim saat Anda masuk lagi.", "Keluar", async () => keluar());
+        }
+      }, "Keluar"))
+  );
+  const folder = daftar.find((f) => f.id === S.folderId);
+  $("#judulAtas").textContent = S.layar === "anggota" ? "Anggota" : S.layar === "riwayat" ? "Riwayat" : S.layar === "kirim" ? "Kirim cepat" : S.layar === "laptop" ? S.jalur[0].nama : folder ? folder.nama : "Folder Tim";
+  $("#isi").replaceChildren(...pita(), ...(S.layar === "anggota" ? layarAnggota() : S.layar === "riwayat" ? layarRiwayat() : S.layar === "kirim" ? layarKirim() : S.layar === "laptop" ? layarLaptop() : folder ? layarFolder(folder) : [
+    h("div", { class: "kotak kosong" }, h("h1", { style: "font-size:20px;color:var(--ink);margin-bottom:6px" }, "Belum ada folder"),
+      h("p", { style: "margin-bottom:18px" }, "Buat folder pertama untuk mulai berbagi file dan tugas."),
+      h("button", { class: "btn utama", onclick: () => dialogFolder() }, "Buat folder"))
+  ]));
+  if (kursor !== null && $("#cari")) { $("#cari").focus(); $("#cari").setSelectionRange(kursor, kursor); }
+  else if (fokus) { const e = document.querySelector('[data-f="' + CSS.escape(fokus) + '"]'); if (e) e.focus({ preventScroll: true }); }
+  $("#isi").dataset.tab = S.layar === "folder" && folder && !folder.hilang ? S.tab : "";
+  if (chatTampil()) { gambarChat(); if (turun !== null) C.daftar.scrollTop = C.daftar.scrollHeight - C.daftar.clientHeight - turun; denyutChat(); }
+  if (S.layar === "kirim") { denyutKirim(); if (!K.perantara) muatPerantara(); }
+}
+
+function layarFolder(folder) {
+  const d = S.data;
+  const jumlah = d.anggota.filter((a) => a.aktif).length;
+  let tampil = [];
+  const daftarFile = h("div", { class: "kotak" }), daftarTugas = h("div", { style: "display:grid;gap:12px" });
+  const isiDaftar = () => {
+    const q = S.cari.trim().toLowerCase();
+    const cocok = (t) => t.toLowerCase().includes(q);
+    const file = d.file.filter((f) => f.folderId === folder.id && cocok(f.nama))
+      .concat([...S.salinan.values()].filter((r) => r.folderId === folder.id && cocok(r.nama) && !d.file.some((f) => f.id === r.id)).map((r) => Object.assign({ hilang: true }, r)))
+      .sort((a, b) => b.waktu.localeCompare(a.waktu));
+    const tugas = d.tugas.filter((t) => t.folderId === folder.id && cocok(t.judul + " " + (t.pj ? nama(t.pj) : "")))
+      .sort((a, b) => (a.status === "Selesai") - (b.status === "Selesai") || (a.tenggat || "9").localeCompare(b.tenggat || "9"));
+    tampil = file.filter((f) => !f.tunggu);
+    daftarFile.replaceChildren(...(file.length ? [tampil.length > 0 && centangSemua(tampil.map((f) => f.id)), ...file.map(barisFile)].filter(Boolean) : [h("p", { class: "kosong" }, q ? "Tidak ada file yang cocok." : "Belum ada file di folder ini.")]));
+    daftarTugas.replaceChildren(...(tugas.length ? tugas.map(kartuTugas) : [h("p", { class: "kotak kosong" }, q ? "Tidak ada tugas yang cocok." : "Belum ada tugas di folder ini.")]));
+  };
+  isiDaftar();
+  const punyaFile = d.file.filter((f) => f.folderId === folder.id && !f.tunggu);
+  const tersalin = punyaFile.filter((f) => S.salinan.has(f.id)).length;
+  const sakelar = h("button", { class: "btn sakelar", role: "switch", "aria-checked": String(!!S.offline[folder.id]), onclick: () => aturOffline(folder) }, "Simpan offline", h("i", { "aria-hidden": "true" }));
+  if (folder.hilang) return [
+    h("div", { class: "kepala folder" }, h("div", {}, h("h1", {}, folder.nama), h("p", { class: "redup" }, "Folder ini sudah dihapus dari tim. Yang tampil adalah salinan di " + PERANGKAT + ".")), h("div", { class: "alat" }, sakelar)),
+    bilahTim(folder), daftarFile].filter(Boolean);
+  const dua = h("div", { class: "dua", "data-tab": S.tab },
+    h("section", { class: "sek-file" }, h("div", { class: "baris-judul" }, h("h2", {}, "File")), kotakMaju, bilahTim(folder), daftarFile, zonaJatuh()),
+    h("section", { class: "sek-tugas" },
+      h("div", { class: "tab2" }, ...["tugas", "chat"].map((x) => h("button", { "aria-pressed": String(S.kanan === x), "data-f": "k2:" + x, onclick: () => pilihTab(x) }, x === "tugas" ? "Tugas" : "Chat ", x === "chat" && angkaChat(folder.id)))),
+      S.kanan === "chat" ? wadahChat(folder)
+        : h("div", { style: "display:grid;gap:12px" }, h("button", { class: "btn polos hanya-besar", style: "justify-self:end;margin:-6px 0", onclick: () => dialogTugas(null) }, "+ Tugas"), daftarTugas)));
+  const tombolTab = (id, label) => h("button", { "aria-pressed": String(S.tab === id), "data-f": "t:" + id, onclick: () => pilihTab(id) }, label, id === "chat" && angkaChat(folder.id));
+  return [
+    h("div", { class: "kepala folder" },
+      h("div", {}, h("h1", {}, folder.nama), h("p", { class: "redup" }, "Bisa dibuka oleh " + jumlah + " anggota"),
+        S.offline[folder.id] && h("p", { class: "redup kecil" }, tersalin + " dari " + punyaFile.length + " file tersalin ke " + (S.disk ? "laptop: " + S.disk.name + " / " + amankan(folder.nama) : PERANGKAT + " (di dalam browser)"))),
+      h("div", { class: "alat" },
+        h("input", { id: "cari", class: "isian", type: "search", placeholder: "Cari file atau tugas", "aria-label": "Cari file atau tugas", value: S.cari, oninput: (e) => { S.cari = e.target.value; isiDaftar(); } }),
+        h("button", { class: "btn utama hanya-besar", onclick: () => $("#pilihFile").click() }, "Unggah file"),
+        sakelar,
+        admin() && S.online && h("button", { class: "btn", onclick: () => dialogFolder(folder) }, "Atur folder"))),
+    h("div", { class: "tab" }, tombolTab("file", "File"), tombolTab("tugas", "Tugas"), tombolTab("chat", "Chat ")),
+    dua,
+    h("div", { class: "mengapung file-baru" }, h("button", { class: "btn utama", onclick: () => $("#pilihFile").click() }, "Unggah file atau foto")),
+    h("div", { class: "mengapung tugas-baru" }, h("button", { class: "btn utama", onclick: () => dialogTugas(null) }, "Tambah tugas"))
+  ];
+}
+const chip = (k, t) => h("span", { class: "chip " + k }, t);
+function chipTunggu(x) { return x.tunggu && (x.tunggu === "gagal" ? chip("gagal", "Ditolak server") : chip("antre", "Menunggu dikirim")); }
+function chipFile(f) {
+  if (f.tunggu) return chipTunggu(f);
+  if (f.hilang) return chip("tidak", "Sudah dihapus dari tim");
+  if (S.salinan.has(f.id)) return chip("ada", "Ada di " + PERANGKAT);
+  if (!S.online) return chip("tidak", "Perlu internet");
+  return S.offline[f.folderId] && (lewati.has(f.id) ? chip("tidak", "Tidak bisa disalin") : S.menyalin && chip("antre", "Sedang disalin"));
+}
+function barisFile(f) {
+  const it = f.tunggu && S.antre.find((x) => x.isi.idBaru === f.id);
+  return h("div", { class: "berkas cek" + (S.pilih.has(f.id) ? " terpilih" : "") }, it ? h("span", { style: "width:20px" }) : centang(f.id, f.nama),
+    h("div", { style: "min-width:0" },
+      h("button", { class: "nama", onclick: denganKabar(() => bukaFile(f)) }, f.nama),
+      h("div", { class: "redup kecil", style: "display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center" }, nama(f.oleh) + ", " + tanggal(f.waktu) + ", " + ukuran(f.ukuran), chipFile(f))),
+    h("div", { style: "display:flex" },
+      it ? h("button", { class: "btn polos", onclick: dialogAntre }, "Lihat") : h("button", { class: "btn polos hanya-besar", "aria-label": "Unduh " + f.nama, onclick: denganKabar(() => unduh(f)) }, "Unduh"),
+      f.hilang ? h("button", {
+        class: "btn polos bahaya", onclick: () => dialogYakin("Hapus salinan?", "\"" + f.nama + "\" sudah tidak ada di folder tim. Kalau salinan ini dihapus, file tidak bisa dibuka lagi dari sini.", "Hapus salinan", async () => {
+          if (!await hapusSalinan(S.salinan.get(f.id))) throw new Error("Salinan ini sudah Anda edit, jadi tidak dihapus otomatis. Hapus lewat Finder atau File Explorer.");
+          gambar(); kabar("Salinan dihapus");
+        })
+      }, "Hapus salinan") : null));
+}
+
+/* ---------- Memilih beberapa file ---------- */
+function centang(kunci, label) {
+  return h("label", {}, h("input", {
+    type: "checkbox", "aria-label": "Pilih " + label, "data-f": "p:" + kunci, checked: S.pilih.has(kunci),
+    onchange: (e) => { if (e.target.checked) S.pilih.add(kunci); else S.pilih.delete(kunci); gambar(); }
+  }));
+}
+function centangSemua(kunci) {
+  const n = kunci.filter((k) => S.pilih.has(k)).length;
+  const c = h("input", {
+    type: "checkbox", "data-f": "semua", checked: n === kunci.length,
+    onchange: () => { for (const k of kunci) if (n === kunci.length) S.pilih.delete(k); else S.pilih.add(k); gambar(); }
+  });
+  c.indeterminate = n > 0 && n < kunci.length;
+  return h("label", { class: "pilih-semua" }, c, "Pilih semua");
+}
+const total = (file) => file.reduce((a, f) => a + f.ukuran, 0);
+function bilah(file, ...tombol) {
+  if (!file.length) return null;
+  return h("div", { class: "bilah", role: "toolbar", "aria-label": "Tindakan untuk file terpilih" }, h("strong", {}, file.length + " file dipilih, " + ukuran(total(file))), ...tombol,
+    h("button", { onclick: () => { S.pilih.clear(); gambar(); } }, "Batal"));
+}
+const selesaiPilih = () => { S.pilih.clear(); gambar(); };
+function bilahTim(folder) {
+  const d = S.data;
+  const file = d.file.filter((f) => f.folderId === folder.id && !f.tunggu)
+    .concat([...S.salinan.values()].filter((r) => r.folderId === folder.id && !d.file.some((f) => f.id === r.id)).map((r) => Object.assign({ hilang: true }, r)))
+    .filter((f) => S.pilih.has(f.id));
+  const adaTim = file.filter((f) => !f.hilang);
+  const tugas = d.tugas.filter((t) => t.folderId === folder.id);
+  return bilah(file,
+    h("button", { class: "utama", onclick: denganKabar(() => unduhBanyak(file, folder.nama)) }, "Unduh"),
+    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: async () => (await ambil(f)).blob }))) }, "Kirim cepat"),
+    adaTim.length > 0 && tugas.length > 0 && h("button", { onclick: () => dialogLampirkan(adaTim, tugas) }, "Lampirkan ke tugas"),
+    S.online && adaTim.some(milikku) && h("button", { class: "hapus", onclick: () => dialogHapusFile(adaTim) }, "Hapus"));
+}
+function dialogHapusFile(file) {
+  const boleh = file.filter(milikku), lewat = file.length - boleh.length;
+  dialogYakin("Hapus " + boleh.length + " file?", boleh.map((f) => "\"" + f.nama + "\"").slice(0, 5).join(", ") + (boleh.length > 5 ? " dan " + (boleh.length - 5) + " lainnya" : "") + " akan dihapus untuk semua anggota." +
+    (lewat ? " " + lewat + " file milik anggota lain dilewati." : ""), "Hapus file", async () => {
+    const ids = boleh.map((f) => f.id);
+    if (S.asli.versi >= 3) await kerjakan("hapusFile", { ids });
+    else for (const id of ids) await kerjakan("hapusFile", { id });
+    selesaiPilih(); kabar(ids.length + " file dihapus");
+  });
+}
+function dialogLampirkan(file, tugas) {
+  formDialog("Lampirkan ke tugas", [h("p", {}, file.length + " file akan dilampirkan."),
+    h("label", { class: "kolom" }, "Tugas", h("select", { class: "isian", name: "tugas" }, tugas.map((t) => h("option", { value: t.id }, t.judul))))], "Lampirkan", async (e) => {
+    const t = S.data.tugas.find((x) => x.id === e.tugas.value);
+    if (!t) throw new Error("Tugas sudah dihapus.");
+    await ubahData("simpanTugas", { id: t.id, folderId: t.folderId, judul: t.judul, pj: t.pj, tenggat: t.tenggat, status: t.status, lampiran: [...new Set(t.lampiran.concat(file.map((f) => f.id)))] }, "File dilampirkan");
+    selesaiPilih();
+  });
+}
+async function unduhBanyak(file, namaZip) {
+  if (file.length === 1) { await unduh(file[0]); return selesaiPilih(); }
+  if (total(file) > 1024 * MB) throw new Error("Total file lebih dari 1 GB. Pilih lebih sedikit file.");
+  const isi = [];
+  for (const f of file) isi.push({ nama: f.nama, blob: (await ambil(f)).blob });
+  kabar("Menyusun ZIP...", false, true);
+  simpanBlob(await buatZip(isi), amankan(namaZip) + ".zip");
+  catatUnduh(file);
+  selesaiPilih();
+  kabar(file.length + " file diunduh dalam satu ZIP");
+}
+const TABEL_CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+async function buatZip(file) {
+  const bagian = [], pusat = [], dipakai = new Set(), enc = new TextEncoder();
+  const angka = (...x) => { const u = new Uint8Array(x.reduce((a, [, n]) => a + n, 0)); let p = 0; for (const [v, n] of x) for (let i = 0; i < n; i++) u[p++] = Math.floor(v / 2 ** (8 * i)) & 255; return u; };
+  const w = new Date(), jam = (w.getHours() << 11) | (w.getMinutes() << 5) | (w.getSeconds() >> 1), tgl = ((w.getFullYear() - 1980) << 9) | ((w.getMonth() + 1) << 5) | w.getDate();
+  let geser = 0;
+  for (const { nama: asal, blob } of file) {
+    const t = asal.lastIndexOf("."), bersih = amankan(asal);
+    let n = bersih;
+    for (let i = 2; dipakai.has(n.toLowerCase()); i++) n = amankan(t > 0 ? asal.slice(0, t) + " (" + i + ")" + asal.slice(t) : asal + " (" + i + ")");
+    dipakai.add(n.toLowerCase());
+    let crc = 0xFFFFFFFF;
+    for (let p = 0; p < blob.size; p += BAGIAN) for (const b of new Uint8Array(await blob.slice(p, p + BAGIAN).arrayBuffer())) crc = TABEL_CRC[(crc ^ b) & 255] ^ (crc >>> 8);
+    crc = (crc ^ 0xFFFFFFFF) >>> 0;
+    const nb = enc.encode(n), umum = [[20, 2], [0x800, 2], [0, 2], [jam, 2], [tgl, 2], [crc, 4], [blob.size, 4], [blob.size, 4], [nb.length, 2], [0, 2]];
+    const kepala = angka([0x04034b50, 4], ...umum);
+    bagian.push(kepala, nb, blob);
+    pusat.push(angka([0x02014b50, 4], [20, 2], ...umum, [0, 2], [0, 2], [0, 2], [0, 4], [geser, 4]), nb);
+    geser += kepala.length + nb.length + blob.size;
+  }
+  const besar = pusat.reduce((a, x) => a + x.length, 0);
+  return new Blob([...bagian, ...pusat, angka([0x06054b50, 4], [0, 2], [0, 2], [file.length, 2], [file.length, 2], [besar, 4], [geser, 4], [0, 2])], { type: "application/zip" });
+}
+function pilihanStatus(t) {
+  return h("select", {
+    class: "status s" + Math.max(0, STATUS.indexOf(t.status)), "aria-label": "Status " + t.judul,
+    onchange: async (e) => {
+      const s = e.target; s.disabled = true;
+      try { await ubahData("ubahStatus", { id: t.id, status: s.value }, "Status diperbarui"); }
+      catch (x) { s.value = t.status; s.disabled = false; kabar(x.message, true); }
+    }
+  }, STATUS.map((s) => h("option", { selected: s === t.status }, s)));
+}
+function infoTugas(t) {
+  const lewat = t.tenggat && t.status !== "Selesai" && new Date(t.tenggat + "T23:59:59") < new Date();
+  return h("div", { class: "kecil " + (lewat ? "galat" : "redup") },
+    [t.pj ? nama(t.pj) : "Belum ada penanggung jawab", t.tenggat && (lewat ? "lewat tenggat " : "tenggat ") + tanggal(t.tenggat)].filter(Boolean).join(", "));
+}
+function kartuTugas(t) {
+  const lamp = S.data.file.filter((f) => t.lampiran.includes(f.id)).length;
+  const kom = S.data.komentar.filter((k) => k.tugasId === t.id).length;
+  const ket = [lamp && lamp + " lampiran", kom && kom + " komentar"].filter(Boolean).join(", ");
+  return h("article", { class: "tugas" }, pilihanStatus(t), h("button", { class: "buka", onclick: () => detailTugas(t.id) }, t.judul), infoTugas(t), ket && h("div", { class: "redup kecil" }, ket), chipTunggu(t));
+}
+function layarAnggota() {
+  return [
+    h("div", { class: "kepala" }, h("div", {}, h("h1", {}, "Anggota"), h("p", { class: "redup" }, "Semua anggota aktif bisa membuka semua folder")),
+      h("div", { class: "alat" }, h("button", { class: "btn utama", onclick: dialogAnggota }, "Tambah anggota"))),
+    h("div", { class: "kotak" }, S.data.anggota.map((a) => h("div", { class: "orang" },
+      h("div", {}, h("strong", {}, a.nama), h("div", { class: "redup kecil" }, a.username + (a.peran === "admin" ? ", admin" : "") + (a.aktif ? "" : ", nonaktif"))),
+      a.username !== S.data.saya.username && a.username !== "admin" && h("div", {},
+        S.asli.versi >= 5 && a.aktif && h("button", {
+          class: "btn polos", onclick: () => a.peran === "admin"
+            ? dialogYakin("Jadikan " + a.nama + " anggota biasa?", "Akun ini tidak bisa lagi mengelola anggota atau menghapus file dan folder milik orang lain.", "Jadikan anggota", () => kerjakan("ubahPeran", { username: a.username, admin: false }, "Peran diubah"))
+            : dialogYakin("Jadikan " + a.nama + " admin?", "Admin bisa menghapus semua file dan folder, mereset PIN, menonaktifkan anggota, dan melihat riwayat semua orang.", "Jadikan admin", () => kerjakan("ubahPeran", { username: a.username, admin: true }, "Peran diubah"))
+        }, a.peran === "admin" ? "Jadikan anggota" : "Jadikan admin"),
+        h("button", { class: "btn polos", onclick: () => dialogReset(a) }, "Reset PIN"),
+        h("button", {
+          class: "btn polos" + (a.aktif ? " bahaya" : ""), onclick: () => a.aktif
+            ? dialogYakin("Nonaktifkan " + a.nama + "?", "Anggota ini langsung keluar dan tidak bisa masuk lagi. File dan tugasnya tetap ada.", "Nonaktifkan", () => kerjakan("aturAktif", { username: a.username, aktif: false }, "Anggota dinonaktifkan"))
+            : denganKabar(() => kerjakan("aturAktif", { username: a.username, aktif: true }, "Anggota diaktifkan"))()
+        }, a.aktif ? "Nonaktifkan" : "Aktifkan")))))
+  ];
+}
+
+/* ---------- Unggah, unduh, pratinjau ---------- */
+function zonaJatuh() {
+  return h("div", { id: "jatuh" }, "Seret file ke sini untuk mengunggah ke folder ini");
+}
+addEventListener("dragover", (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) { e.preventDefault(); const z = $("#jatuh"); if (z) z.classList.add("aktif"); } });
+addEventListener("dragleave", (e) => { if (!e.relatedTarget && $("#jatuh")) $("#jatuh").classList.remove("aktif"); });
+addEventListener("drop", (e) => {
+  if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  if ($("#jatuh")) $("#jatuh").classList.remove("aktif");
+  if (S.data && $("#jatuh") && !$("#dlg").open) tambahkan([...e.dataTransfer.files]);
+});
+$("#pilihFile").addEventListener("change", (e) => { const f = [...e.target.files]; e.target.value = ""; if (f.length) tambahkan(f); });
+const tambahkan = (files) => S.layar === "laptop" ? tambahLokal(files) : S.layar === "kirim" ? tambahKirim(files) : unggah(files);
+
+let mengunggah = false;
+function kePangkalan64(file) {
+  return new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1));
+    r.onerror = () => no(new Error("File tidak bisa dibaca."));
+    r.readAsDataURL(file);
+  });
+}
+async function unggah(files) {
+  if (mengunggah) return kabar("Tunggu sampai unggahan sebelumnya selesai.", true);
+  mengunggah = true;
+  const folderId = S.folderId, gagal = [];
+  let berhasil = 0, antre = 0;
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    if (!S.token) break;
+    if (!f.size) { gagal.push(f.name + ": file kosong atau berupa folder"); continue; }
+    if (f.size > S.data.maksMB * 1048576) { gagal.push(f.name + ": lebih dari " + S.data.maksMB + " MB"); continue; }
+    kabar("Mengunggah " + (i + 1) + " dari " + files.length + ": " + f.name, false, true);
+    try { const r = await ubahData("unggah", { folderId, nama: f.name, mime: f.type, idBaru: crypto.randomUUID(), file: f }); berhasil++; if (r.antre && !S.online) antre++; }
+    catch (e) { gagal.push(f.name + ": " + e.message); }
+  }
+  mengunggah = false;
+  if (gagal.length) kabar((berhasil ? berhasil + " file berhasil. " : "") + "Gagal: " + gagal.join("; "), true);
+  else kabar(antre ? berhasil + " file tersimpan di " + PERANGKAT + ". Dikirim saat online." : berhasil + " file berhasil diunggah");
+}
+const JENIS = {
+  pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", txt: "text/plain",
+  mp4: "video/mp4", mov: "video/quicktime", webm: "video/webm", mp3: "audio/mpeg", m4a: "audio/mp4", wav: "audio/wav"
+};
+const jenis = (n) => JENIS[n.split(".").pop().toLowerCase()];
+async function ambilServer(f, maju) {
+  if (f.ukuran > BAGIAN && S.asli.versi >= 3) {
+    try { return await unduhBertahap(f, maju); }
+    catch (e) { if (e.kode !== "API" || f.ukuran > 20 * MB) throw e; }
+  }
+  const r = await panggil("unduh", { id: f.id });
+  return new Blob([dariPangkalan64(r.isi)], { type: jenis(f.nama) || "application/octet-stream" });
+}
+async function ambil(f) {
+  if (f.tunggu) return { blob: S.antre.find((x) => x.isi.idBaru === f.id).isi.file };
+  const s = await ambilSalinan(f.id);
+  if (f.hilang && !s) { gambar(); throw new Error("Salinan file ini tidak bisa dibuka."); }
+  if (s && (f.hilang || !S.online || (!s.diedit && !basi(f)))) return s;
+  kabar("Mengambil " + f.nama + "...", false, true);
+  try { return { blob: await ambilServer(f, (x) => kabar("Mengambil " + f.nama + " " + Math.floor(x * 100) + "%", false, true)) }; }
+  catch (e) {
+    if (!e.jaringan) throw e;
+    gambar();
+    if (s) return s;
+    throw new Error("File ini belum disalin ke " + PERANGKAT + ". Perlu internet untuk membukanya.");
+  }
+}
+function simpanBlob(blob, namaFile) {
+  const url = URL.createObjectURL(blob);
+  const a = h("a", { href: url, download: namaFile });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+async function unduh(f) { simpanBlob((await ambil(f)).blob, f.nama); catatUnduh([f]); kabar("File diunduh"); }
+async function bukaFile(f) {
+  const { blob, r } = await ambil(f);
+  if (!S.data) return;
+  if (jenis(f.nama)) { kabar("File dibuka"); return tampilBlob(f.nama, blob, () => catatUnduh([f])); }
+  if (r && r.disk) return dialogLokasi(f.nama, [S.disk.name, r.dir, r.berkas].join(" / "));
+  simpanBlob(blob, f.nama);
+  catatUnduh([f]);
+  kabar("File diunduh");
+}
+let urlPratinjau = null;
+function tampilBlob(n, isi, saatUnduh) {
+  const j = jenis(n), blob = isi.type === j ? isi : isi.slice(0, isi.size, j);
+  if (urlPratinjau) URL.revokeObjectURL(urlPratinjau);
+  const url = urlPratinjau = URL.createObjectURL(blob);
+  tampilDialog([h("h2", {}, n),
+    h("div", { class: "pratinjau" }, j.startsWith("image/") ? h("img", { src: url, alt: n }) : /^(video|audio)/.test(j) ? h(j.slice(0, 5), { src: url, controls: true, playsinline: true }) : h("iframe", { src: url, title: n })),
+    h("div", { class: "aksi" }, tombolTutup("Tutup"), h("button", { class: "btn utama", type: "button", onclick: () => { simpanBlob(blob, n); if (saatUnduh) saatUnduh(); } }, "Unduh"))], true);
+}
+
+/* ---------- Dialog ---------- */
+const tutup = () => $("#dlg").close();
+const tombolTutup = (label) => h("button", { class: "btn", type: "button", onclick: tutup }, label || "Batal");
+function tampilDialog(isi, lebar) {
+  const d = $("#dlg");
+  for (const m of d.querySelectorAll("video,audio")) m.pause();
+  if (d.open) d.close();
+  d.classList.toggle("lebar", !!lebar);
+  d.replaceChildren(h("div", { class: "isi" }, isi));
+  d.setAttribute("aria-label", d.querySelector("h2").textContent);
+  d.showModal();
+}
+function formDialog(judul, kolom, tombol, kirim, kiri) {
+  const g = h("p", { class: "galat", role: "alert", hidden: true });
+  const b = h("button", { class: "btn utama" }, tombol);
+  tampilDialog(h("form", {
+    class: "isi", onsubmit: async (e) => {
+      e.preventDefault();
+      b.disabled = true; g.hidden = true;
+      try { await kirim(e.target.elements); if (S.data) tutup(); }
+      catch (x) { g.textContent = x.message; g.hidden = false; }
+      b.disabled = false;
+    }
+  }, h("h2", {}, judul), kolom, g, h("div", { class: "aksi" }, kiri, tombolTutup(), b)));
+}
+const kolom = (label, attr) => h("label", { class: "kolom" }, label, h("input", Object.assign({ class: "isian", required: true }, attr)));
+const kolomPin = (label, name, ac) => kolom(label, { name, type: "password", inputmode: "numeric", pattern: "[0-9]{6}", maxlength: 6, title: "6 angka", autocomplete: ac || "new-password" });
+function dialogYakin(judul, pesan, tombol, fn) {
+  formDialog(judul, h("p", {}, pesan), tombol, fn);
+}
+function dialogFolder(f) {
+  formDialog(f ? "Atur folder" : "Folder baru", kolom("Nama folder", { name: "nama", maxlength: 60, value: f ? f.nama : "" }), "Simpan", async (e) => {
+    const r = await kerjakan(f ? "ubahFolder" : "buatFolder", { id: f && f.id, nama: e.nama.value }, "Folder disimpan");
+    if (r.id) pindah("folder", r.id);
+  }, f && h("button", {
+    class: "btn bahaya kiri", type: "button", onclick: () => dialogYakin("Hapus folder?", "\"" + f.nama + "\" beserta semua file, tugas, dan komentarnya akan dihapus untuk semua anggota.", "Hapus folder", () => kerjakan("hapusFolder", { id: f.id }, "Folder dihapus"))
+  }, "Hapus folder"));
+}
+function dialogPin() {
+  formDialog("Ganti PIN", [kolomPin("PIN lama", "lama", "current-password"), kolomPin("PIN baru (6 angka)", "baru"), kolomPin("Ulangi PIN baru", "ulang")], "Simpan", async (e) => {
+    if (e.baru.value !== e.ulang.value) throw new Error("PIN baru tidak sama.");
+    await kerjakan("gantiPin", { lama: e.lama.value, baru: e.baru.value }, "PIN diganti");
+  });
+}
+function dialogAnggota() {
+  formDialog("Tambah anggota", [kolom("Nama", { name: "nama", maxlength: 40 }),
+    kolom("Username", { name: "username", pattern: "[a-z0-9_]{3,20}", title: "3 sampai 20 huruf kecil, angka, atau garis bawah", autocapitalize: "none", autocomplete: "off" }),
+    kolomPin("PIN awal (6 angka)", "pin")], "Tambah",
+    (e) => kerjakan("tambahAnggota", { nama: e.nama.value, username: e.username.value, pin: e.pin.value }, "Anggota ditambahkan"));
+}
+function dialogReset(a) {
+  formDialog("Reset PIN " + a.nama, [h("p", {}, "Anggota ini harus masuk lagi dengan PIN baru."), kolomPin("PIN baru (6 angka)", "pin")], "Simpan",
+    (e) => kerjakan("resetPin", { username: a.username, pin: e.pin.value }, "PIN direset"));
+}
+function dialogTugas(t) {
+  const folderId = t ? t.folderId : S.folderId;
+  const file = S.data.file.filter((f) => f.folderId === folderId);
+  const orang = S.data.anggota.filter((a) => a.aktif || (t && a.username === t.pj));
+  formDialog(t ? "Ubah tugas" : "Tugas baru", [
+    kolom("Judul", { name: "judul", maxlength: 150, value: t ? t.judul : "" }),
+    h("label", { class: "kolom" }, "Penanggung jawab", h("select", { class: "isian", name: "pj" }, h("option", { value: "" }, "Belum ditentukan"),
+      orang.map((a) => h("option", { value: a.username, selected: !!t && t.pj === a.username }, a.nama)))),
+    kolom("Tenggat (boleh kosong)", { name: "tenggat", type: "date", required: false, value: t ? t.tenggat : "" }),
+    h("label", { class: "kolom" }, "Status", h("select", { class: "isian", name: "status" }, STATUS.map((s) => h("option", { selected: !!t && t.status === s }, s)))),
+    file.length > 0 && h("fieldset", {}, h("legend", {}, "Lampiran dari folder ini"),
+      file.map((f) => h("label", { class: "pilih" }, h("input", { type: "checkbox", class: "lamp", value: f.id, checked: !!t && t.lampiran.includes(f.id) }), f.nama)))
+  ].filter(Boolean), "Simpan", (e) => ubahData("simpanTugas", {
+    id: t ? t.id : undefined, idBaru: t ? undefined : crypto.randomUUID(), folderId, judul: e.judul.value, pj: e.pj.value, tenggat: e.tenggat.value, status: e.status.value,
+    lampiran: [...document.querySelectorAll("#dlg .lamp:checked")].map((c) => c.value)
+  }, "Tugas disimpan"));
+}
+function detailTugas(id) {
+  const t = S.data.tugas.find((x) => x.id === id);
+  if (!t) return tutup();
+  const lamp = S.data.file.filter((f) => t.lampiran.includes(f.id));
+  const kom = S.data.komentar.filter((k) => k.tugasId === id);
+  tampilDialog([
+    h("h2", {}, t.judul), h("div", {}, h("strong", {}, t.status), infoTugas(t)),
+    lamp.length > 0 && h("div", {}, h("h3", { style: "font-size:15px" }, "Lampiran"), lamp.map((f) => h("div", {}, h("button", { class: "btn polos", type: "button", style: "padding:0;text-align:left;overflow-wrap:anywhere", onclick: denganKabar(() => bukaFile(f)) }, f.nama)))),
+    h("div", {}, h("h3", { style: "font-size:15px" }, "Komentar"),
+      kom.length ? kom.map((k) => h("div", { class: "komentar" }, h("div", { class: "kecil redup" }, nama(k.oleh) + ", " + tanggal(k.waktu, true) + " ", chipTunggu(k)), k.isi)) : h("p", { class: "redup" }, "Belum ada komentar.")),
+    h("form", {
+      style: "display:grid;gap:8px", onsubmit: async (e) => {
+        e.preventDefault();
+        const b = e.target.querySelector("button"), isi = e.target.elements.isi.value;
+        b.disabled = true;
+        try { await ubahData("komentar", { id, isi, idBaru: crypto.randomUUID() }); detailTugas(id); } catch (x) { kabar(x.message, true); b.disabled = false; }
+      }
+    }, h("label", { class: "kolom" }, "Tulis komentar", h("textarea", { class: "isian", name: "isi", rows: 2, maxlength: 1000, required: true })), h("button", { class: "btn", style: "justify-self:end" }, "Kirim komentar")),
+    h("div", { class: "aksi" },
+      S.online && !t.tunggu && milikku(t) && h("button", { class: "btn bahaya kiri", type: "button", onclick: () => dialogYakin("Hapus tugas?", "\"" + t.judul + "\" beserta komentarnya akan dihapus.", "Hapus tugas", () => kerjakan("hapusTugas", { id }, "Tugas dihapus")) }, "Hapus"),
+      tombolTutup("Tutup"), h("button", { class: "btn utama", type: "button", onclick: () => dialogTugas(t) }, "Ubah"))
+  ].filter(Boolean));
+}
+
+$("#dlg").addEventListener("close", () => { if (!$("#dlg").open) for (const m of document.querySelectorAll("#dlg video,#dlg audio")) m.pause(); });
+
+/* ---------- Chat per folder ---------- */
+const C = { folderId: null, pesan: [], lagi: false, cap: "", simpanan: {}, lampiran: [], daftar: null, wadah: null, berdenyut: false, tunda: false };
+const LEBAR = matchMedia("(min-width:821px)");
+LEBAR.addEventListener("change", () => gambar());
+const chatTampil = () => !!S.data && S.layar === "folder" && S.kanan === "chat" && (LEBAR.matches || S.tab === "chat") && S.data.folder.some((f) => f.id === S.folderId);
+const sedangMengetik = () => { const e = document.activeElement; return !!(e && e.closest(".tulis") && e.tagName === "TEXTAREA" && C.folderId === S.folderId && chatTampil() && !$("#dlg").open); };
+const jarakBawah = () => C.daftar.scrollHeight - C.daftar.clientHeight - C.daftar.scrollTop;
+function angkaChat(folderId) {
+  const n = (S.data.chat || {})[folderId];
+  return n ? h("span", { class: "angka", "aria-label": n + " pesan belum dibaca" }, n > 99 ? "99+" : n) : null;
+}
+function pilihTab(x) {
+  if (document.activeElement) document.activeElement.blur();
+  S.tab = x;
+  if (x !== "file") S.kanan = x;
+  gambar();
+}
+function resetChat() { Object.assign(C, { folderId: null, pesan: [], lagi: false, cap: "", simpanan: {}, lampiran: [], daftar: null, wadah: null }); }
+function wadahChat(folder) {
+  if (!(S.asli.versi >= 5)) return h("p", { class: "kotak kosong" }, "Chat belum aktif. " + VERSI_LAMA);
+  if (C.folderId === folder.id && C.wadah) return C.wadah;
+  Object.assign(C, { folderId: folder.id, pesan: C.simpanan[folder.id] || [], lagi: false, cap: "", lampiran: [], siap: false });
+  C.daftar = h("div", { class: "pesan-chat", tabindex: 0, role: "log", "aria-label": "Pesan di " + folder.nama });
+  const isi = h("textarea", {
+    class: "isian", rows: 1, maxlength: 2000, placeholder: "Tulis pesan", "aria-label": "Tulis pesan",
+    oninput: () => { isi.style.height = "auto"; isi.style.height = isi.scrollHeight + 2 + "px"; },
+    onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && PERANGKAT === "laptop") { e.preventDefault(); kirim(); } },
+    onblur: () => setTimeout(() => { if (C.tunda && S.data && !sedangMengetik()) gambar(); }, 150)
+  });
+  const kirim = denganKabar(async () => {
+    const teks = isi.value.trim(), lampiran = C.lampiran;
+    if (!teks && !lampiran.length) return;
+    isi.value = ""; isi.style.height = "auto"; C.lampiran = []; gambarLampiran();
+    try { await kirimPesan(folder.id, teks, lampiran); }
+    catch (e) { if (!isi.value) isi.value = teks; C.lampiran = lampiran; gambarLampiran(); throw e; }
+  });
+  C.dilampirkan = h("div", { class: "dilampirkan", hidden: true });
+  const klip = h("button", { class: "btn klip", type: "button", "aria-label": "Lampirkan file dari folder ini", onclick: dialogLampiran });
+  klip.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>';
+  C.wadah = h("div", { class: "kotak-chat" }, C.daftar, h("form", { class: "tulis", onsubmit: (e) => { e.preventDefault(); kirim(); } }, C.dilampirkan, klip, isi,
+    // pointerdown dicegah supaya fokus tetap di kotak tulis dan keyboard HP tidak turun naik.
+    h("button", { class: "btn utama", onpointerdown: (e) => e.preventDefault(), onmousedown: (e) => e.preventDefault() }, "Kirim")));
+  C.gulung = true;
+  return C.wadah;
+}
+function gambarLampiran() {
+  C.dilampirkan.hidden = !C.lampiran.length;
+  C.dilampirkan.replaceChildren(h("span", { class: "kecil" }, C.lampiran.length + " file dilampirkan"), h("button", { class: "btn polos", type: "button", onclick: () => { C.lampiran = []; gambarLampiran(); } }, "Batalkan"));
+}
+function dialogLampiran() {
+  const file = S.data.file.filter((f) => f.folderId === C.folderId).sort((a, b) => b.waktu.localeCompare(a.waktu));
+  if (!file.length) return kabar("Belum ada file di folder ini. Unggah dulu lewat bagian File.", true);
+  formDialog("Lampirkan file", h("fieldset", { style: "max-height:50vh" }, h("legend", {}, "File di folder ini, maksimal 10"),
+    file.map((f) => h("label", { class: "pilih" }, h("input", { type: "checkbox", class: "lamp", value: f.id, checked: C.lampiran.includes(f.id) }), f.nama))), "Lampirkan", async () => {
+    const p = [...document.querySelectorAll("#dlg .lamp:checked")].map((x) => x.value);
+    if (p.length > 10) throw new Error("Maksimal 10 file per pesan.");
+    C.lampiran = p; gambarLampiran();
+  });
+}
+async function kirimPesan(folderId, isi, lampiran) {
+  const d = { folderId, isi, lampiran, idBaru: crypto.randomUUID() };
+  C.gulung = true;
+  if (S.db) { await antrekan("kirimChat", d); kirimAntrean(); }
+  else { await kerjakan("kirimChat", d); await muatChat(true); }
+}
+const urutanFetch = { n: 0 };
+async function muatChat(paksa) {
+  if (!(S.asli.versi >= 5) || !C.folderId) return;
+  const id = C.folderId, n = ++urutanFetch.n, akhir = C.pesan[C.pesan.length - 1];
+  const r = await panggil("chat", { folderId: id, cap: paksa ? "" : C.cap, baca: C.siap && akhir && chatTampil() && !document.hidden ? akhir.waktu : undefined });
+  if (id !== C.folderId || n !== urutanFetch.n || !S.data) return;
+  if (chatTampil() && S.data.chat && S.data.chat[id]) { delete S.data.chat[id]; delete S.asli.chat[id]; C.siap = true; if (r.sama && !sedangMengetik()) gambar(); }
+  if (r.sama) return;
+  const pertama = r.pesan[0], ke = pertama ? C.pesan.findIndex((p) => p.id === pertama.id) : -1;
+  // Pesan lama yang sudah dimuat dipertahankan selama masih bersambung.
+  if (ke > 0 && C.siap) C.pesan = C.pesan.slice(0, ke).concat(r.pesan); else { C.pesan = r.pesan; C.lagi = r.lagi; }
+  C.cap = r.cap; C.siap = true;
+  C.simpanan[id] = r.pesan;
+  if (S.db) db("kv", "put", C.simpanan, "chat").catch(() => {});
+  if (chatTampil()) gambar();
+}
+async function muatLama() {
+  const id = C.folderId, r = await panggil("chat", { folderId: id, sebelum: C.pesan[0].id });
+  if (id !== C.folderId) return;
+  const j = jarakBawah();
+  C.pesan = r.pesan.concat(C.pesan); C.lagi = r.lagi;
+  gambarChat();
+  C.daftar.scrollTop = C.daftar.scrollHeight - C.daftar.clientHeight - j;
+}
+async function denyutChat() {
+  if (C.berdenyut) return;
+  C.berdenyut = true;
+  try {
+    while (S.token && S.data && S.online && !document.hidden && S.asli.versi >= 5 && chatTampil()) {
+      const id = C.folderId;
+      try { await muatChat(); } catch (e) { if (e.jaringan) { if (S.data) gambar(); break; } }
+      for (let i = 0; i < 16 && id === C.folderId && chatTampil(); i++) await tidur(250);
+    }
+  } finally { C.berdenyut = false; }
+}
+function gambarChat() {
+  if (!C.daftar) return;
+  const bawah = C.gulung || jarakBawah() < 80, lama = C.daftar.scrollTop, aku = S.data.saya.username;
+  const antre = S.antre.filter((x) => x.aksi === "kirimChat" && x.isi.folderId === C.folderId && !C.pesan.some((p) => p.id === x.isi.idBaru))
+    .map((x) => ({ id: x.isi.idBaru, isi: x.isi.isi, lampiran: x.isi.lampiran, oleh: aku, waktu: x.waktu, tunggu: x.gagal ? "gagal" : "antre" }));
+  const el = [];
+  if (C.lagi && S.online) el.push(h("button", { class: "btn polos", style: "align-self:center;flex-shrink:0", onclick: denganKabar(muatLama) }, "Muat pesan sebelumnya"));
+  let hari = "";
+  for (const p of C.pesan.concat(antre)) {
+    const t = tanggal(p.waktu);
+    if (t !== hari) { hari = t; el.push(h("div", { class: "hari" }, t[0].toUpperCase() + t.slice(1))); }
+    el.push(h("div", { class: "pesan" + (p.oleh === aku ? " saya" : "") },
+      p.oleh !== aku && h("strong", { style: "font-size:13px;color:#084C3E" }, nama(p.oleh)),
+      p.hapus ? h("em", { class: "redup" }, "Pesan dihapus") : p.isi && h("div", { class: "isi-pesan" }, p.isi),
+      ...(p.lampiran || []).map((id) => {
+        const f = S.data.file.find((x) => x.id === id);
+        return f ? h("button", { class: "lampiran", type: "button", onclick: denganKabar(() => bukaFile(f)) }, f.nama, h("span", {}, ukuran(f.ukuran))) : h("em", { class: "redup kecil" }, "File sudah dihapus");
+      }),
+      h("div", { class: "bawah-pesan" }, p.tunggu && (p.tunggu === "gagal" || !S.online ? chipTunggu(p) : h("span", {}, "Mengirim...")),
+        new Date(p.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+        !p.tunggu && !p.hapus && S.online && (p.oleh === aku || admin()) && h("button", {
+          type: "button", "aria-label": "Hapus pesan", onclick: () => dialogYakin("Hapus pesan?", "Pesan akan diganti tulisan \"Pesan dihapus\" untuk semua anggota.", "Hapus pesan", async () => {
+            await kerjakan("hapusChat", { id: p.id });
+            Object.assign(p, { isi: "", lampiran: [], hapus: true });
+            gambarChat(); muatChat(true).catch(() => {});
+          })
+        }, "Hapus"))));
+  }
+  if (!C.pesan.length && !antre.length) el.push(h("p", { class: "kosong", style: "margin:auto" }, C.siap ? "Belum ada pesan. Mulai percakapan tentang folder ini." : S.online ? "Memuat pesan..." : "Pesan belum tersimpan di " + PERANGKAT + ". Perlu internet."));
+  C.daftar.replaceChildren(...el);
+  if (bawah) { C.daftar.scrollTop = C.daftar.scrollHeight; if (C.siap && C.daftar.isConnected) C.gulung = false; } else C.daftar.scrollTop = lama;
+}
+
+/* ---------- Riwayat aktivitas ---------- */
+const R = { isi: null, lagi: false, baris: 0, oleh: "", jenis: "", dari: "", sampai: "", n: 0 };
+const JENIS_LOG = ["File", "Folder", "Tugas", "Chat", "Kirim cepat", "Akun"];
+function laporAktivitas(d) { if (S.token && S.online && S.asli && S.asli.versi >= 5) panggil("catatAktivitas", d).catch(() => {}); }
+const catatUnduh = (file) => laporAktivitas({ jenis: "unduh", ids: file.map((f) => f.id) });
+const saringan = () => ({ oleh: R.oleh, jenis: R.jenis, dari: R.dari, sampai: R.sampai });
+const muatRiwayat = denganKabar(async (lanjut) => {
+  const n = ++R.n;
+  if (!lanjut) { R.isi = null; gambar(); }
+  try {
+    const r = await panggil("riwayat", Object.assign(saringan(), lanjut === true ? { baris: R.baris } : {}));
+    if (n !== R.n) return;
+    R.isi = (lanjut === true ? R.isi : []).concat(r.isi); R.lagi = r.lagi; R.baris = r.baris; R.galat = "";
+  } catch (e) { if (n === R.n) { R.isi = R.isi || []; R.galat = e.jaringan ? "Riwayat perlu internet." : e.message; } }
+  if (S.data && S.layar === "riwayat") gambar();
+});
+const waktuLog = (t) => new Date(t).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+async function unduhCsv() {
+  kabar("Menyiapkan CSV...", false, true);
+  let baris = 0, isi = [];
+  for (let i = 0; i < 20; i++) {
+    const r = await panggil("riwayat", Object.assign(saringan(), { maks: 2000 }, baris ? { baris } : {}));
+    isi = isi.concat(r.isi); baris = r.baris;
+    if (!r.lagi) break;
+  }
+  // Tanda petik di depan mencegah Excel menjalankan teks sebagai rumus.
+  const sel = (v) => '"' + (/^[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""') + '"';
+  const teks = [["Waktu", "Nama", "Username", "Aktivitas", "Keterangan"]].concat(isi.map((r) => [waktuLog(r.waktu), nama(r.oleh), r.oleh, r.aksi, r.keterangan])).map((b) => b.map(sel).join(";")).join("\r\n");
+  simpanBlob(new Blob(["\ufeff" + teks], { type: "text/csv;charset=utf-8" }), "Riwayat Folder Tim.csv");
+  kabar(isi.length + " catatan diunduh");
+}
+function layarRiwayat() {
+  const ubah = (k) => (e) => { R[k] = e.target.value; muatRiwayat(); };
+  const pilih = (label, k, opsi) => h("label", { class: "kolom" }, label, h("select", { class: "isian", "data-f": "r:" + k, onchange: ubah(k) }, h("option", { value: "" }, "Semua"), opsi.map(([v, t]) => h("option", { value: v, selected: R[k] === v }, t))));
+  const tgl = (label, k) => h("label", { class: "kolom" }, label, h("input", { class: "isian", type: "date", "data-f": "r:" + k, value: R[k], onchange: ubah(k) }));
+  return [
+    h("div", { class: "kepala" }, h("div", {}, h("h1", {}, "Riwayat"), h("p", { class: "redup" }, admin() ? "Aktivitas semua anggota, disimpan 1 tahun" : "Aktivitas Anda, disimpan 1 tahun")),
+      h("div", { class: "alat" }, h("button", { class: "btn", onclick: () => muatRiwayat() }, "Muat ulang"), h("button", { class: "btn utama", disabled: !R.isi || !R.isi.length, onclick: denganKabar(unduhCsv) }, "Unduh CSV"))),
+    h("div", { class: "saring" }, admin() && pilih("Anggota", "oleh", S.data.anggota.map((a) => [a.username, a.nama])), pilih("Jenis", "jenis", JENIS_LOG.map((x) => [x, x])), tgl("Dari", "dari"), tgl("Sampai", "sampai")),
+    h("div", { class: "kotak" }, !R.isi ? h("p", { class: "kosong" }, "Memuat riwayat...") : R.galat ? h("p", { class: "kosong" }, R.galat) : !R.isi.length ? h("p", { class: "kosong" }, "Tidak ada aktivitas yang cocok.")
+      : [h("div", { class: "catatan kepala-log" }, ...["Waktu", "Nama", "Aktivitas", "Keterangan"].map((x) => h("div", {}, x))),
+        ...R.isi.map((r) => h("div", { class: "catatan" }, h("div", { class: "redup kecil" }, waktuLog(r.waktu)), h("div", {}, nama(r.oleh)), h("div", {}, r.aksi === "Gagal masuk" ? chip("gagal", r.aksi) : r.aksi), h("div", { class: "redup" }, r.keterangan)))]),
+    R.isi && R.lagi && h("button", { class: "btn", style: "justify-self:center", onclick: () => muatRiwayat(true) }, "Muat lebih banyak")
+  ].filter(Boolean);
+}
+
+/* ---------- Mulai ---------- */
+async function segarkan() {
+  if (!S.token || !S.data || document.hidden || S.sibuk || S.mengirim) return;
+  const lama = JSON.stringify(S.asli), online = S.online;
+  try { await panggil("data"); } catch (e) { if (online !== S.online) gambar(); return; }
+  if (!S.data) return;
+  if (!S.sibuk && !$("#dlg").open && JSON.stringify(S.asli) !== lama) gambar();
+  kirimAntrean();
+  sinkron();
+  sinkronBagi();
+}
+setInterval(segarkan, 30000);
+document.addEventListener("visibilitychange", () => {
+  segarkan();
+  if (!document.hidden && S.layar === "kirim") denyutKirim();
+  if (!document.hidden && S.data && chatTampil()) denyutChat();
+  if (!document.hidden && S.layar === "laptop" && S.isiLaptop && S.isiLaptop.file) muatLaptop();
+});
+addEventListener("online", segarkan);
+addEventListener("offline", () => { S.online = false; if (S.data) gambar(); });
+
+(async function mulai() {
+  if (!/^https?:\/\//.test(API_URL)) return layarMasuk("API_URL di index.html belum diisi. Lihat PANDUAN.md langkah 3.");
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  let simpanan = null;
+  S.token = bacaLokal("ft_token");
+  try {
+    S.db = await bukaDb();
+    S.offline = await db("kv", "get", "offline") || {};
+    S.disk = await db("kv", "get", "disk") || null;
+    S.laptop = await db("kv", "get", "laptop") || [];
+    await muatSalinan();
+    await periksaSalinan();
+    simpanan = await db("kv", "get", "data");
+    C.simpanan = await db("kv", "get", "chat") || {};
+    bersihkanSementara();
+  } catch (e) { console.warn("Penyimpanan offline tidak tersedia", e); }
+  if (!S.token) return layarMasuk();
+  if (simpanan && simpanan.data.saya.username === pemakai()) {
+    S.asli = simpanan.data; S.waktu = simpanan.waktu; S.online = navigator.onLine !== false;
+    await muatAntre();
+    buka();
+    return segarkan();
+  }
+  try { await panggil("data"); await muatAntre(); buka(); pulih(); }
+  catch (e) { if (S.token) layarMasuk(e.message + " Muat ulang halaman untuk mencoba lagi."); }
+})();
+</script>
+</body>
+</html>
