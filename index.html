@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Folder Tim</title>
+<title>Web Sharing</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#14241F;--muted:#55655F;--line:#DCE3E0;--edge:#A9B8B2;--bg:#F3F6F5;--accent:#0B6B57;--deep:#0F3B31;--deep2:#1D5246;--tint:#DDEFE9;--red:#A3261B}
@@ -235,7 +235,7 @@ legend{font-weight:600;padding:0 6px}
 <body>
 <div id="masuk" hidden>
   <form id="formMasuk">
-    <div><h1 style="font-size:24px">Folder Tim</h1><p class="redup">Masuk dengan akun dari admin</p></div>
+    <div><h1 style="font-size:24px">Web Sharing</h1><p class="redup">Masuk dengan akun dari admin</p></div>
     <label class="kolom">Username<input class="isian" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label class="kolom">PIN<input class="isian" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required></label>
     <p class="galat" role="alert" hidden></p>
@@ -715,7 +715,7 @@ const aturOffline = denganKabar(async (folder) => {
   if (!BISA_DISK || S.disk) { await izinDisk(true); return nyalakan(folder); }
   formDialog("Simpan offline", [
     h("p", {}, "Semua file di \"" + folder.nama + "\" akan disalin ke laptop. File baru ikut disalin selama aplikasi terbuka dan online."),
-    h("p", {}, "Pilih folder penyimpanannya. Sebaiknya buat folder baru di Documents, misalnya \"Folder Tim\"."),
+    h("p", {}, "Pilih folder penyimpanannya. Sebaiknya buat folder baru di Documents, misalnya \"Web Sharing\"."),
     h("p", { class: "redup" }, "Siapa pun yang memakai laptop ini bisa membuka salinannya.")
   ], "Pilih folder", async () => { await gantiDisk(); await nyalakan(folder); },
   h("button", { class: "btn kiri", type: "button", onclick: denganKabar(async () => { tutup(); await nyalakan(folder); }) }, "Simpan di browser saja"));
@@ -744,7 +744,7 @@ function pita() {
   else if (n) p.push(h("div", { class: "pita info", role: "status" }, (S.mengirim ? "Mengirim " : "Menunggu mengirim ") + n + " perubahan", lihat("Lihat")));
   if (S.online && admin() && !(S.asli.versi >= 7)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
   const aktif = K.jalan.filter((t) => t.aktif).length;
-  if (aktif && S.layar !== "kirim") p.push(h("div", { class: "pita info", role: "status" }, "Kirim cepat sedang berjalan", h("button", { onclick: () => pindah("kirim") }, "Lihat")));
+  if (aktif && S.layar !== "kirim") p.push(h("div", { class: "pita info", role: "status" }, "KIRIM CEPAT sedang berjalan", h("button", { onclick: () => pindah("kirim") }, "Lihat")));
   if (Object.keys(S.offline).length) {
     if (S.salah) p.push(h("div", { class: "pita gagal", role: "status" }, "Penyalinan berhenti. " + S.salah, h("button", {
       onclick: denganKabar(async () => { if (S.disk) await gantiDisk(); S.salah = ""; gambar(); sinkron(); })
@@ -864,7 +864,7 @@ function bilahLaptop(file) {
   const muat = file.filter((f) => f.ukuran > 0 && f.ukuran <= S.data.maksMB * MB);
   return bilah(file,
     muat.length > 0 && S.data.folder.length > 0 && h("button", { class: "utama", onclick: () => dialogSalin(muat, file.length - muat.length) }, "Salin ke folder tim"),
-    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: () => f.handle.getFile() }))) }, "Kirim cepat"));
+    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: () => f.handle.getFile() }))) }, "KIRIM CEPAT"));
 }
 const pilihanFolder = () => h("label", { class: "kolom" }, "Folder tujuan", h("select", { class: "isian", name: "tujuan" }, S.data.folder.map((x) => h("option", { value: x.id }, x.nama))));
 function dialogSalin(file, lewat) {
@@ -1148,7 +1148,7 @@ async function terimaMasuk(m) {
   const pilih = m.file.flatMap((f, i) => (f.pilih ? [i] : []));
   K.masuk = K.masuk.filter((x) => x !== m);
   const t = pekerjaan({ id: m.id, arah: "terima", lawan: m.lawan, file: m.file, pilih, judul: pilih.length + " file dari " + m.lawan.nama });
-  t.menunggu = m.lawan.nama + " tidak menjawab. Pastikan halaman Kirim cepat di sana masih terbuka.";
+  t.menunggu = m.lawan.nama + " tidak menjawab. Pastikan halaman KIRIM CEPAT di sana masih terbuka.";
   batasWaktu(t, 60);
   gambar();
   const ice = await siapkanJalur(t);
@@ -1252,11 +1252,11 @@ function daftarCentang(file, awalan) {
   return file.map((f, i) => h("label", { class: "baris-kirim" }, h("input", { type: "checkbox", "data-f": awalan + i, checked: f.pilih, onchange: (e) => { f.pilih = e.target.checked; gambar(); } }), h("span", {}, f.nama), h("span", { class: "redup" }, ukuran(f.ukuran))));
 }
 function layarKirim() {
-  if (!(S.asli.versi >= 3)) return [h("h1", {}, "Kirim cepat"), h("p", { class: "kotak kosong" }, "Fitur ini belum aktif. " + VERSI_LAMA)];
+  if (!(S.asli.versi >= 3)) return [h("h1", {}, "KIRIM CEPAT"), h("p", { class: "kotak kosong" }, "Fitur ini belum aktif. " + VERSI_LAMA)];
   const pilih = K.file.filter((f) => f.pilih), tujuan = K.alat.find((a) => a.id === K.tujuan);
   return [
     h("div", { class: "kepala" },
-      h("div", {}, h("h1", {}, "Kirim cepat"), h("p", { class: "redup" }, "Perangkat ini: ", h("strong", { style: "color:var(--ink)" }, namaAlat()), ". File terkirim langsung dan tidak disimpan di folder tim.")),
+      h("div", {}, h("h1", {}, "KIRIM CEPAT"), h("p", { class: "redup" }, "Perangkat ini: ", h("strong", { style: "color:var(--ink)" }, namaAlat()), ". File terkirim langsung dan tidak disimpan di folder tim.")),
       h("div", { class: "alat" }, h("button", {
         class: "btn", onclick: () => formDialog("Nama perangkat", kolom("Nama yang dilihat anggota lain", { name: "nama", maxlength: 40, value: namaAlat() }), "Simpan", async (e) => { if (!e.nama.value.trim()) throw new Error("Nama harus diisi."); simpanLokal("ft_alat", e.nama.value.trim()); gambar(); })
       }, "Ubah nama perangkat"))),
@@ -1276,8 +1276,8 @@ function layarKirim() {
         h("button", { id: "jatuh", style: "width:100%;background:transparent;font-weight:700", onclick: () => $("#pilihFile").click() }, "Tambah file, atau seret ke sini"),
         K.file.length > 0 && h("button", { class: "btn polos", style: "justify-self:start", onclick: () => { K.file = []; gambar(); } }, "Kosongkan daftar")),
       h("section", { class: "panel" }, h("h2", {}, "2. Perangkat yang sedang online"),
-        !S.online ? h("p", { class: "redup" }, "Kirim cepat perlu internet untuk mempertemukan perangkat.")
-          : !K.alat.length ? h("p", { class: "redup" }, K.siap ? "Belum ada perangkat lain. Buka menu Kirim cepat di perangkat tujuan, boleh dengan internet yang berbeda kalau perantara aktif." : "Mencari perangkat...")
+        !S.online ? h("p", { class: "redup" }, "KIRIM CEPAT perlu internet untuk mempertemukan perangkat.")
+          : !K.alat.length ? h("p", { class: "redup" }, K.siap ? "Belum ada perangkat lain. Buka menu KIRIM CEPAT di perangkat tujuan, boleh dengan internet yang berbeda kalau perantara aktif." : "Mencari perangkat...")
           : K.alat.map((a) => h("button", { class: "alat-tujuan", "data-f": "a:" + a.id, "aria-pressed": String(a.id === K.tujuan), onclick: () => { K.tujuan = a.id; gambar(); } }, a.nama, h("span", {}, a.id === K.tujuan ? a.orang + ", dipilih" : a.orang))),
         K.perantara && h("p", { class: "redup kecil" }, !K.perantara.aktif ? "Perantara belum diisi. Pengiriman antarjaringan yang berbeda bisa gagal. Lihat PANDUAN.md."
           : "Perantara aktif. Terpakai bulan ini sekitar " + (K.perantara.terpakai / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " GB dari " + K.perantara.batas / 1e9 + " GB." + (K.perantara.terpakai >= K.perantara.batas ? " Batas tercapai, jadi hanya jalur langsung yang dipakai." : "")),
@@ -1372,8 +1372,8 @@ function gambar() {
   const kursor = document.activeElement && document.activeElement.id === "cari" ? document.activeElement.selectionStart : null;
 
   $("#menu").replaceChildren(
-    h("div", { class: "merek" }, "Folder Tim"),
-    ...(BISA_KIRIM ? [h("button", { "aria-current": String(S.layar === "kirim"), onclick: () => pindah("kirim") }, "Kirim cepat")] : []),
+    h("div", { class: "merek" }, "Web Sharing"),
+    ...(BISA_KIRIM ? [h("button", { "aria-current": String(S.layar === "kirim"), onclick: () => pindah("kirim") }, "KIRIM CEPAT")] : []),
     h("div", { class: "judul" }, BISA_DISK ? "Folder tim (online)" : "Folder"),
     ...daftar.map((f) => h("button", { "aria-current": String(S.layar === "folder" && f.id === S.folderId), onclick: () => pindah("folder", f.id) }, f.nama,
       S.offline[f.id] && h("div", { style: "font-size:12px;font-weight:500;opacity:.85" }, f.hilang ? "Sudah dihapus dari tim" : "Simpan offline aktif"))),
@@ -1396,7 +1396,7 @@ function gambar() {
       }, "Keluar"))
   );
   const folder = daftar.find((f) => f.id === S.folderId);
-  $("#judulAtas").textContent = S.layar === "anggota" ? "Anggota" : S.layar === "riwayat" ? "Riwayat" : S.layar === "kirim" ? "Kirim cepat" : S.layar === "laptop" ? S.jalur[0].nama : folder ? folder.nama : "Folder Tim";
+  $("#judulAtas").textContent = S.layar === "anggota" ? "Anggota" : S.layar === "riwayat" ? "Riwayat" : S.layar === "kirim" ? "KIRIM CEPAT" : S.layar === "laptop" ? S.jalur[0].nama : folder ? folder.nama : "Web Sharing";
   $("#isi").replaceChildren(...pita(), ...(S.layar === "anggota" ? layarAnggota() : S.layar === "riwayat" ? layarRiwayat() : S.layar === "kirim" ? layarKirim() : S.layar === "laptop" ? layarLaptop() : folder ? layarFolder(folder) : [
     h("div", { class: "kotak kosong" }, h("h1", { style: "font-size:20px;color:var(--ink);margin-bottom:6px" }, "Belum ada folder"),
       h("p", { style: "margin-bottom:18px" }, "Buat folder pertama untuk mulai berbagi file."),
@@ -1503,7 +1503,7 @@ function bilahTim(folder) {
   const tugas = d.tugas.filter((t) => t.folderId === folder.id);
   return bilah(file,
     h("button", { class: "utama", onclick: denganKabar(() => unduhBanyak(file, folder.nama)) }, "Unduh"),
-    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: async () => (await ambil(f)).blob }))) }, "Kirim cepat"),
+    BISA_KIRIM && S.online && h("button", { onclick: () => siapkanKirim(file.map((f) => ({ nama: f.nama, ukuran: f.ukuran, ambil: async () => (await ambil(f)).blob }))) }, "KIRIM CEPAT"),
     adaTim.length > 0 && tugas.length > 0 && h("button", { onclick: () => dialogLampirkan(adaTim, tugas) }, "Lampirkan ke tugas"),
     S.online && adaTim.some(milikku) && h("button", { class: "hapus", onclick: () => dialogHapusFile(adaTim) }, "Hapus"));
 }
@@ -1843,14 +1843,14 @@ function resetChat() {
   if (S.db) db("isi", "getAllKeys").then((k) => k.filter((x) => String(x).startsWith("foto:")).forEach((x) => db("isi", "delete", x))).catch(() => {});
   $("#panelChat").hidden = $("#tombolChat").hidden = true;
   $("#panelChat").replaceChildren();
-  document.title = "Folder Tim";
+  document.title = "Web Sharing";
 }
 function gambarAngka() {
   const n = C.buka ? 0 : belumDibaca(), t = $("#tombolChat");
   t.querySelectorAll(".angka").forEach((x) => x.remove());
   if (n) t.append(h("span", { class: "angka" }, n >= 50 ? "50+" : n));
   t.setAttribute("aria-label", "Buka chat tim" + (n ? ", " + n + " pesan belum dibaca" : ""));
-  document.title = (n ? "(" + (n >= 50 ? "50+" : n) + ") " : "") + "Folder Tim";
+  document.title = (n ? "(" + (n >= 50 ? "50+" : n) + ") " : "") + "Web Sharing";
 }
 $("#tombolChat").onclick = () => bukaChat();
 function bukaChat() {
@@ -2099,7 +2099,7 @@ async function unduhCsv() {
   // Tanda petik di depan mencegah Excel menjalankan teks sebagai rumus.
   const sel = (v) => '"' + (/^[=+\-@\t\r]/.test(v) ? "'" + v : v).replace(/"/g, '""') + '"';
   const teks = [["Waktu", "Nama", "Username", "Aktivitas", "Keterangan"]].concat(isi.map((r) => [waktuLog(r.waktu), nama(r.oleh), r.oleh, r.aksi, r.keterangan])).map((b) => b.map(sel).join(";")).join("\r\n");
-  simpanBlob(new Blob(["\ufeff" + teks], { type: "text/csv;charset=utf-8" }), "Riwayat Folder Tim.csv");
+  simpanBlob(new Blob(["\ufeff" + teks], { type: "text/csv;charset=utf-8" }), "Riwayat Web Sharing.csv");
   kabar(isi.length + " catatan diunduh");
 }
 function layarRiwayat() {
@@ -2109,10 +2109,10 @@ function layarRiwayat() {
   return [
     h("div", { class: "kepala" }, h("div", {}, h("h1", {}, "Riwayat"), h("p", { class: "redup" }, admin() ? "Aktivitas semua anggota, disimpan 1 tahun" : "Aktivitas Anda, disimpan 1 tahun")),
       h("div", { class: "alat" }, h("button", { class: "btn", onclick: () => muatRiwayat() }, "Muat ulang"), h("button", { class: "btn utama", disabled: !R.isi || !R.isi.length, onclick: denganKabar(unduhCsv) }, "Unduh CSV"))),
-    h("div", { class: "saring" }, admin() && pilih("Anggota", "oleh", S.data.anggota.map((a) => [a.username, a.nama])), pilih("Jenis", "jenis", JENIS_LOG.map((x) => [x, x])), tgl("Dari", "dari"), tgl("Sampai", "sampai")),
+    h("div", { class: "saring" }, admin() && pilih("Anggota", "oleh", S.data.anggota.map((a) => [a.username, a.nama])), pilih("Jenis", "jenis", JENIS_LOG.map((x) => [x, x === "Kirim cepat" ? "KIRIM CEPAT" : x])), tgl("Dari", "dari"), tgl("Sampai", "sampai")),
     h("div", { class: "kotak" }, !R.isi ? h("p", { class: "kosong" }, "Memuat riwayat...") : R.galat ? h("p", { class: "kosong" }, R.galat) : !R.isi.length ? h("p", { class: "kosong" }, "Tidak ada aktivitas yang cocok.")
       : [h("div", { class: "catatan kepala-log" }, ...["Waktu", "Nama", "Aktivitas", "Keterangan"].map((x) => h("div", {}, x))),
-        ...R.isi.map((r) => h("div", { class: "catatan" }, h("div", { class: "redup kecil" }, waktuLog(r.waktu)), h("div", {}, nama(r.oleh)), h("div", {}, r.aksi === "Gagal masuk" ? chip("gagal", r.aksi) : r.aksi), h("div", { class: "redup" }, r.keterangan)))]),
+        ...R.isi.map((r) => h("div", { class: "catatan" }, h("div", { class: "redup kecil" }, waktuLog(r.waktu)), h("div", {}, nama(r.oleh)), h("div", {}, r.aksi === "Gagal masuk" ? chip("gagal", r.aksi) : r.aksi === "Kirim cepat" ? "KIRIM CEPAT" : r.aksi), h("div", { class: "redup" }, r.keterangan)))]),
     R.isi && R.lagi && h("button", { class: "btn", style: "justify-self:center", onclick: () => muatRiwayat(true) }, "Muat lebih banyak")
   ].filter(Boolean);
 }
