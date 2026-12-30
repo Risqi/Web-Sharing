@@ -742,7 +742,7 @@ function pita() {
   if (!S.online) p.push(h("div", { class: "pita", role: "status" }, h("span", {}, h("strong", {}, "Sedang offline. "), "Data terakhir diperbarui " + tanggal(S.waktu, true) + "."), n > 0 && lihat(n + " perubahan menunggu dikirim")));
   else if (gagal) p.push(h("div", { class: "pita gagal", role: "status" }, gagal + " perubahan ditolak server", lihat("Lihat")));
   else if (n) p.push(h("div", { class: "pita info", role: "status" }, (S.mengirim ? "Mengirim " : "Menunggu mengirim ") + n + " perubahan", lihat("Lihat")));
-  if (S.online && admin() && !(S.asli.versi >= 7)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
+  if (S.online && admin() && !(S.asli.versi >= 8)) p.push(h("div", { class: "pita info", role: "status" }, "Code.gs di Apps Script belum versi terbaru, jadi fitur baru belum aktif. Lihat PANDUAN.md bagian Memperbarui."));
   const aktif = K.jalan.filter((t) => t.aktif).length;
   if (aktif && S.layar !== "kirim") p.push(h("div", { class: "pita info", role: "status" }, "KIRIM CEPAT sedang berjalan", h("button", { onclick: () => pindah("kirim") }, "Lihat")));
   if (Object.keys(S.offline).length) {
@@ -976,7 +976,6 @@ async function bagikanFolder(l) {
 /* ---------- Kirim cepat: langsung antarperangkat (WebRTC) ---------- */
 const K = { id: crypto.randomUUID(), alat: [], file: [], tujuan: null, masuk: [], jalan: [], hasil: [], berdenyut: false };
 const IPHONE = /iPhone|iPad/.test(navigator.userAgent);
-const POTONG = 65536;
 function namaAlat() {
   const u = navigator.userAgent;
   return bacaLokal("ft_alat") || ((IPHONE ? "iPhone " : /Android/.test(u) ? "HP Android " : /Macintosh/.test(u) ? "MacBook " : /Windows/.test(u) ? "Laptop Windows " : "Laptop ") + S.data.saya.nama).slice(0, 40);
@@ -987,15 +986,18 @@ async function denyutKirim() {
   K.berdenyut = true;
   try {
     while (S.token && S.data && S.online && !document.hidden && S.asli.versi >= 3 && (S.layar === "kirim" || negosiasi())) {
+      let cepat = false;
       try {
-        const r = await panggil("hadir", { alat: K.id, nama: namaAlat() });
+        cepat = K.siap && (negosiasi() || K.alat.length < 8);
+        const r = await panggil("hadir", { alat: K.id, nama: namaAlat(), tunggu: cepat || undefined });
         const berubah = JSON.stringify(r.alat) !== JSON.stringify(K.alat) || !K.siap;
         K.alat = r.alat; K.siap = true;
         if (K.tujuan && !r.alat.some((a) => a.id === K.tujuan)) K.tujuan = null;
         for (const p of r.pesan) await terimaPesan(p).catch((e) => console.warn(e));
         if (S.data && S.layar === "kirim" && (berubah || r.pesan.length)) gambar();
       } catch (e) { if (e.jaringan) { if (S.data) gambar(); break; } await tidur(4000); }
-      await tidur(negosiasi() ? 1000 : 2500);
+      // Server versi 8 menahan jawaban sendiri selama menyambung, jadi tidak perlu jeda lagi.
+      await Promise.race([tidur(S.asli && S.asli.versi >= 8 && cepat ? 100 : negosiasi() ? 700 : 1500), new Promise((ok) => { K.bangun = ok; })]);
     }
   } finally { K.berdenyut = false; }
 }
@@ -1011,9 +1013,11 @@ function tambahKirim(files) {
 }
 function pekerjaan(t) {
   Object.assign(t, { aktif: true, nego: true, b: batangMaju(t.judul), jumlah: total(t.file.filter((f, i) => t.pilih.includes(i))) });
-  t.b.ket(t.arah === "kirim" ? "Menunggu diterima di " + t.lawan.nama : "Menghubungkan...");
-  t.chip = h("span", { class: "chip", hidden: true, style: "justify-self:start" });
-  t.b.el.append(t.chip, h("button", { class: "btn", style: "justify-self:end", onclick: () => { sinyal(t.lawan.id, { j: "batal", id: t.id }).catch(() => {}); akhiri(t, "Dibatalkan."); } }, "Batalkan"));
+  t.b.ket(t.arah === "kirim" ? "Menunggu diterima di " + t.lawan.nama : "Menyambungkan...");
+  t.chip = h("span", { class: "chip", hidden: true });
+  t.laju = h("span", { class: "kecil", style: "font-weight:600" });
+  if (K.bangun) K.bangun();
+  t.b.el.append(h("div", { style: "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center" }, t.chip, t.laju), h("button", { class: "btn", style: "justify-self:end", onclick: () => { sinyal(t.lawan.id, { j: "batal", id: t.id }).catch(() => {}); akhiri(t, "Dibatalkan."); } }, "Batalkan"));
   K.jalan.push(t);
   batasWaktu(t, 120, "Tidak ada jawaban dari " + t.lawan.nama + ".");
   return t;
@@ -1030,15 +1034,22 @@ function takTerhubung(t) {
   if (!t.adaPerantara) return "Jaringan perangkat ini memblokir server perantara. Coba jaringan lain, atau unggah filenya ke folder tim.";
   return "Tidak bisa terhubung, langsung maupun lewat perantara. Coba jaringan lain di salah satu perangkat, atau unggah filenya ke folder tim.";
 }
-async function siapkanJalur(t) {
-  t.alasan = "lama";
-  if (S.asli.versi >= 4) try {
-    const r = await panggil("jalur", { jumlah: t.jumlah });
-    t.alasan = r.alasan || "";
+// Izin perantara diambil sejak menu dibuka, lalu dipakai ulang sampai 1 jam.
+function izinPerantara() {
+  if (!(S.asli.versi >= 4)) return Promise.resolve({ alasan: "lama" });
+  if (K.izin && Date.now() - K.izin.waktu < 3600000) return K.izin.isi;
+  const izin = K.izin = { waktu: Date.now(), isi: panggil("jalur", {}).then((r) => {
     // Port 53 diblokir browser dan hanya memperlambat pencarian jalur.
-    if (r.ice) return r.ice.map((x) => Object.assign({}, x, { urls: [].concat(x.urls).filter((u) => !/:53(\?|$)/.test(u)) })).filter((x) => x.urls.length);
-  } catch (e) { t.alasan = "gagal"; }
-  return [];
+    const ice = (r.ice || []).map((x) => Object.assign({}, x, { urls: [].concat(x.urls).filter((u) => !/:53(\?|$)/.test(u)) })).filter((x) => x.urls.length);
+    if (r.alasan && K.izin === izin) K.izin = null;
+    return { ice, alasan: r.alasan || "", sisa: r.sisa };
+  }).catch(() => { if (K.izin === izin) K.izin = null; return { alasan: "gagal" }; }) };
+  return izin.isi;
+}
+async function siapkanJalur(t) {
+  const r = await izinPerantara();
+  t.alasan = r.sisa !== undefined && t.jumlah >= r.sisa ? "habis" : r.alasan;
+  return t.alasan ? [] : r.ice || [];
 }
 async function periksaJalur(t) {
   if (!t.pc || !t.pc.getStats) return;
@@ -1073,7 +1084,8 @@ function akhiri(t, pesan, beres) {
   if (!t.aktif) return;
   t.aktif = t.nego = false;
   laporPakai(t).then(() => { if (t.lewat && t.arah === "kirim") muatPerantara(); });
-  clearTimeout(t.batas); clearTimeout(t.putus);
+  clearTimeout(t.batas); clearTimeout(t.putus); clearInterval(t.hitung);
+  t.laju.textContent = "";
   t.b.ket(pesan);
   if (beres) t.b.atur(1);
   const tombol = t.b.el.querySelector("button");
@@ -1085,7 +1097,7 @@ function akhiri(t, pesan, beres) {
   if (S.data) { kabar(pesan, !beres); gambar(); }
 }
 function buatPc(t, ice) {
-  const pc = t.pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }, ...ice] });
+  const pc = t.pc = new RTCPeerConnection({ iceCandidatePoolSize: 1, iceServers: [{ urls: "stun:stun.l.google.com:19302" }, ...ice] });
   t.pakaiPerantara = ice.length > 0;
   pc.addEventListener("icecandidate", (e) => { if (e.candidate && / typ relay/.test(e.candidate.candidate)) t.adaPerantara = true; });
   pc.onconnectionstatechange = () => {
@@ -1096,12 +1108,12 @@ function buatPc(t, ice) {
   return pc;
 }
 async function rampung(t, sdp) {
-  const pc = t.pc, habis = Date.now() + (t.pakaiPerantara ? 8000 : 2500);
+  const pc = t.pc, habis = Date.now() + (t.pakaiPerantara ? 5000 : 1500);
   await pc.setLocalDescription(sdp);
   // Tunggu alamat perantara ikut tercatat, karena alamatnya dikirim sekaligus.
   while (t.aktif && pc.iceGatheringState !== "complete" && Date.now() < habis) {
-    if (t.adaPerantara) { await tidur(400); break; }
-    await tidur(100);
+    if (t.adaPerantara) { await tidur(150); break; }
+    await tidur(40);
   }
   return { type: pc.localDescription.type, sdp: pc.localDescription.sdp };
 }
@@ -1110,68 +1122,98 @@ function pasangSaluran(t, dc) {
   dc.binaryType = "arraybuffer";
   dc.onclose = () => akhiri(t, "Koneksi terputus. Kirim lagi dari awal.");
 }
-const terhubung = (t) => { t.terhubung = true; periksaJalur(t); setTimeout(() => t.aktif && periksaJalur(t), 3000); t.nego = false; batasWaktu(t, 0); if (navigator.wakeLock) navigator.wakeLock.request("screen").then((k) => { t.kunciLayar = k; }).catch(() => {}); };
+const lamaTeks = (d) => d < 60 ? Math.max(1, Math.round(d)) + " detik" : d < 3600 ? Math.round(d / 60) + " menit" : Math.floor(d / 3600) + " jam " + Math.round(d % 3600 / 60) + " menit";
+// Kecepatan rata-rata 5 detik terakhir, dihitung dari data yang sudah benar-benar diterima.
+function hitungLaju(t) {
+  const catat = [[Date.now(), 0]];
+  t.hitung = setInterval(() => {
+    const n = t.sampai || 0, w = Date.now();
+    catat.push([w, n]);
+    while (catat.length > 6) catat.shift();
+    if (catat.length < 2) return;
+    const laju = (n - catat[0][1]) / ((w - catat[0][0]) / 1000);
+    t.laju.textContent = !n ? "" : laju < 1 ? "Menunggu jaringan..." : (laju / MB).toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB/detik, sisa " + lamaTeks((t.jumlah - n) / laju);
+  }, 1000);
+}
+const terhubung = (t) => { hitungLaju(t); t.terhubung = true; periksaJalur(t); setTimeout(() => t.aktif && periksaJalur(t), 3000); t.nego = false; batasWaktu(t, 0); if (navigator.wakeLock) navigator.wakeLock.request("screen").then((k) => { t.kunciLayar = k; }).catch(() => {}); };
 
 async function kirimKe(alat) {
   const file = K.file.filter((f) => f.pilih);
   if (K.jalan.some((t) => t.aktif && t.arah === "kirim")) throw new Error("Tunggu sampai pengiriman sebelumnya selesai.");
   const t = pekerjaan({ id: crypto.randomUUID(), arah: "kirim", lawan: alat, file, pilih: file.map((_, i) => i), judul: file.length + " file ke " + alat.nama });
   gambar();
+  t.siap = siapkanJalur(t).then((ice) => { if (t.aktif) buatPc(t, ice); });
   try { await sinyal(alat.id, { j: "minta", id: t.id, file: file.map((f) => ({ nama: f.nama, ukuran: f.ukuran })) }); }
   catch (e) { akhiri(t, e.message); }
 }
 async function terimaPesan(p) {
   const m = p.isi || {}, t = K.jalan.find((x) => x.id === m.id && x.lawan.id === p.dari && x.aktif);
   if (m.j === "minta" && Array.isArray(m.file) && m.file.length && !K.masuk.some((x) => x.id === m.id)) {
-    K.masuk.push({ id: String(m.id), lawan: { id: p.dari, nama: p.nama, orang: p.orang }, file: m.file.slice(0, 500).map((f) => ({ nama: String(f.nama).slice(0, 200), ukuran: Math.max(0, Number(f.ukuran) || 0), pilih: true })) });
+    K.masuk.push({ id: String(m.id), lawan: { id: p.dari, nama: p.nama, orang: p.orang }, file: m.file.slice(0, 500).map((f) => ({ nama: String(f.nama).slice(0, 200), ukuran: Math.max(0, Number(f.ukuran) || 0), pilih: true })), waktu: Date.now() });
+    siapkanTerima(K.masuk[K.masuk.length - 1]);
     kabar(p.orang + " ingin mengirim file");
   }
-  if (m.j === "batal") { K.masuk = K.masuk.filter((x) => !(x.id === m.id && x.lawan.id === p.dari)); if (t) akhiri(t, "Dibatalkan oleh " + p.nama + "."); }
+  if (m.j === "batal") { K.masuk.filter((x) => x.id === m.id && x.lawan.id === p.dari).forEach(buangSiap); K.masuk = K.masuk.filter((x) => !(x.id === m.id && x.lawan.id === p.dari)); if (t) akhiri(t, "Dibatalkan oleh " + p.nama + "."); }
   if (!t) return;
   if (m.j === "tolak" && t.arah === "kirim") akhiri(t, p.nama + " menolak file ini.");
-  if (m.j === "terima" && t.arah === "kirim" && !t.pc) {
+  if (m.j === "terima" && t.arah === "kirim" && !t.menjawab) {
+    t.menjawab = true;
     t.pilih = [...new Set(m.pilih)].filter((i) => t.file[i]);
     t.jumlah = total(t.pilih.map((i) => t.file[i]));
-    t.b.ket("Menghubungkan...");
+    t.b.ket("Menyambungkan...");
     batasWaktu(t, 60);
-    t.pc = true; // mencegah permintaan ganda selama jalur disiapkan
-    const ice = await siapkanJalur(t);
+    await t.siap;
     if (!t.aktif) return;
-    const pc = buatPc(t, ice);
+    const pc = t.pc;
     pc.ondatachannel = (e) => { pasangSaluran(t, e.channel); const mulai = () => { terhubung(t); alirkan(t).catch((x) => akhiri(t, x.message)); }; if (e.channel.readyState === "open") mulai(); else e.channel.onopen = mulai; };
     try { await pc.setRemoteDescription(m.sdp); await sinyal(p.dari, { j: "jawab", id: t.id, sdp: await rampung(t, await pc.createAnswer()) }); }
     catch (e) { akhiri(t, "Gagal menghubungkan: " + e.message); }
   }
   if (m.j === "jawab" && t.arah === "terima") { t.menunggu = ""; try { await t.pc.setRemoteDescription(m.sdp); } catch (e) { akhiri(t, "Gagal menghubungkan: " + e.message); } }
 }
+// Alamat jaringan dicari selagi penerima membaca permintaan, jadi setelah Terima ditekan bisa langsung menyambung.
+function siapkanTerima(m) {
+  const t = m.t = { id: m.id, arah: "terima", lawan: m.lawan, file: m.file, jumlah: total(m.file), aktif: true };
+  m.siap = (async () => {
+    const ice = await siapkanJalur(t);
+    if (!t.aktif) throw new Error("batal");
+    pasangSaluran(t, buatPc(t, ice).createDataChannel("file"));
+    return rampung(t, await t.pc.createOffer());
+  })();
+  m.siap.catch(() => {});
+}
+function buangSiap(m) { m.t.aktif = false; if (m.t.pc) m.t.pc.close(); }
 async function terimaMasuk(m) {
   const pilih = m.file.flatMap((f, i) => (f.pilih ? [i] : []));
   K.masuk = K.masuk.filter((x) => x !== m);
-  const t = pekerjaan({ id: m.id, arah: "terima", lawan: m.lawan, file: m.file, pilih, judul: pilih.length + " file dari " + m.lawan.nama });
+  // Persiapan yang sudah lama dibuat ulang karena alamat jaringannya bisa kedaluwarsa.
+  if (Date.now() - m.waktu > 90000) { buangSiap(m); siapkanTerima(m); }
+  const t = pekerjaan(Object.assign(m.t, { pilih, judul: pilih.length + " file dari " + m.lawan.nama }));
   t.menunggu = m.lawan.nama + " tidak menjawab. Pastikan halaman KIRIM CEPAT di sana masih terbuka.";
   batasWaktu(t, 60);
   gambar();
-  const ice = await siapkanJalur(t);
+  let sdp;
+  try { sdp = await m.siap; } catch (e) { return akhiri(t, "Gagal menyiapkan sambungan: " + e.message); }
   if (!t.aktif) return;
-  const pc = buatPc(t, ice), dc = pc.createDataChannel("file");
-  pasangSaluran(t, dc);
+  const dc = t.dc;
   dc.onopen = () => terhubung(t);
   let rantai = Promise.resolve();
   dc.onmessage = (e) => { rantai = rantai.then(() => t.aktif && olah(t, e.data)).catch((x) => { sinyal(t.lawan.id, { j: "batal", id: t.id }).catch(() => {}); akhiri(t, x.name === "QuotaExceededError" ? "Ruang penyimpanan tidak cukup." : x.message); }); };
-  try { await sinyal(m.lawan.id, { j: "terima", id: m.id, pilih, sdp: await rampung(t, await pc.createOffer()) }); }
+  try { await sinyal(m.lawan.id, { j: "terima", id: m.id, pilih, sdp }); }
   catch (e) { akhiri(t, e.message); }
 }
-async function tolakMasuk(m) { K.masuk = K.masuk.filter((x) => x !== m); gambar(); await sinyal(m.lawan.id, { j: "tolak", id: m.id }).catch(() => {}); }
+async function tolakMasuk(m) { buangSiap(m); K.masuk = K.masuk.filter((x) => x !== m); gambar(); await sinyal(m.lawan.id, { j: "tolak", id: m.id }).catch(() => {}); }
 
 // Pengirim: berhenti sejenak kalau penerima belum selesai menulis, supaya memori tidak penuh.
 async function alirkan(t) {
   const dc = t.dc;
   let kirim = 0, tulis = 0, beres = false;
-  const potong = Math.min(POTONG, (t.pc.sctp && t.pc.sctp.maxMessageSize) || POTONG);
-  dc.bufferedAmountLowThreshold = MB;
+  // Potongan lebih besar lebih ringan untuk prosesor, dipakai kalau kedua browser mendukung.
+  const maks = (t.pc.sctp && t.pc.sctp.maxMessageSize) || 65536, potong = maks >= 262144 ? 262144 : Math.min(65536, maks);
+  dc.bufferedAmountLowThreshold = 3 * MB;
   const bangun = () => { if (t.bangun) { const f = t.bangun; t.bangun = null; f(); } };
   dc.onbufferedamountlow = bangun;
-  dc.onmessage = (e) => { const m = JSON.parse(e.data); if (m.m === "ok") { tulis = m.n; if (t.jumlah) t.b.atur(Math.min(1, tulis / t.jumlah)); } if (m.m === "beres") beres = true; bangun(); };
+  dc.onmessage = (e) => { const m = JSON.parse(e.data); if (m.m === "ok") { tulis = t.sampai = m.n; if (t.jumlah) t.b.atur(Math.min(1, tulis / t.jumlah)); } if (m.m === "beres") beres = true; bangun(); };
   const tunggu = async (syarat) => { while (t.aktif && syarat()) await new Promise((ok) => { t.bangun = ok; }); if (!t.aktif) throw new Error("Berhenti"); };
   for (const [ke, i] of t.pilih.entries()) {
     t.b.ket("File " + (ke + 1) + " dari " + t.pilih.length + ": " + t.file[i].nama + ". Jangan tutup halaman di kedua perangkat.");
@@ -1179,10 +1221,14 @@ async function alirkan(t) {
     try { blob = await t.file[i].ambil(); } catch (e) { throw new Error(t.file[i].nama + " tidak bisa dibaca."); }
     await tunggu(() => false);
     dc.send(JSON.stringify({ m: "mulai", i, ukuran: blob.size }));
+    const baca = (p) => p < blob.size ? blob.slice(p, p + MB).arrayBuffer() : null;
+    let berikut = baca(0);
     for (let p = 0; p < blob.size; p += MB) {
-      const isi = await blob.slice(p, p + MB).arrayBuffer();
+      const isi = await berikut;
+      berikut = baca(p + MB); // bagian selanjutnya dibaca selagi yang ini dikirim
+      if (berikut) berikut.catch(() => {});
       for (let q = 0; q < isi.byteLength; q += potong) {
-        await tunggu(() => dc.bufferedAmount > 4 * MB || kirim - tulis > 32 * MB);
+        await tunggu(() => dc.bufferedAmount > 8 * MB || kirim - tulis > 32 * MB);
         const x = isi.slice(q, q + potong);
         dc.send(x); kirim += x.byteLength; t.terkirim = kirim;
       }
@@ -1201,7 +1247,7 @@ async function olah(t, data) {
     const w = t.wadah;
     if (!w || w.isi + data.byteLength > w.ukuran) throw new Error("Data yang diterima tidak sesuai.");
     await w.tulis(data);
-    w.isi += data.byteLength; t.terima = (t.terima || 0) + data.byteLength;
+    w.isi += data.byteLength; t.terima = t.sampai = (t.terima || 0) + data.byteLength;
     if (t.terima - (t.lapor || 0) >= MB) { t.lapor = t.terima; t.dc.send(JSON.stringify({ m: "ok", n: t.terima })); if (t.jumlah) t.b.atur(Math.min(1, t.terima / t.jumlah)); }
     return;
   }
@@ -1297,8 +1343,10 @@ function keluar(pesan) {
   if (S.token && S.online && S.asli && S.asli.versi >= 6 && !pesan) panggil("keluar").catch(() => {});
   for (const t of [...K.jalan]) akhiri(t, "Dibatalkan.");
   if (S.layar === "kirim") tinggalkanKirim();
+  K.masuk.forEach(buangSiap);
   Object.assign(K, { alat: [], file: [], tujuan: null, masuk: [], jalan: [], hasil: [], siap: false });
   S.pilih.clear();
+  K.izin = null;
   S.token = null; S.data = null; S.asli = null; S.antre = []; S.jalur = []; S.isiLaptop = null; S.layar = "folder"; S.folderId = null; S.cari = "";
   simpanLokal("ft_token", null);
   if (S.db) for (const k of ["data", "chat", "chat2"]) db("kv", "delete", k).catch(() => {});
@@ -1408,7 +1456,7 @@ function gambar() {
   gambarOnline(true);
   denyutChat();
   if (C.buka) gambarChat();
-  if (S.layar === "kirim") { denyutKirim(); if (!K.perantara) muatPerantara(); }
+  if (S.layar === "kirim") { denyutKirim(); if (S.online && BISA_KIRIM) izinPerantara(); if (!K.perantara) muatPerantara(); }
 }
 
 function layarFolder(folder) {
